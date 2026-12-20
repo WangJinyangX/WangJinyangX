@@ -23,9 +23,9 @@
 <table>
   <thead>
     <tr>
-      <th align="left" width="15%">项目</th>
-      <th align="left">项目介绍</th>
-      <th align="left" width="30%">技术栈</th>
+      <th align="center" width="15%">项目</th>
+      <th align="center">项目介绍</th>
+      <th align="center" width="30%">技术栈</th>
     </tr>
   </thead>
   <tbody>

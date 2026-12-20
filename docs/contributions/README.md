@@ -21,7 +21,7 @@
 | **防止模型反复纠错绕过调用上限**<br>　　模型返回的内容不符合指定格式时，框架会要求它重答。原先一次调用里的多次纠错可能绕过限额。我让纠错、切换输出策略和压缩上下文后的重试共用预算，并将用量写入检查点。本地同步和流式测试中，限额为 1 时请求从 3 次降至 1 次，校验失败后恢复也不会重置会话用量。<br>🟣&nbsp;Merged · [PR #5210](https://github.com/alibaba/spring-ai-alibaba/pull/5210) · [Issue #5209](https://github.com/alibaba/spring-ai-alibaba/issues/5209) |
 | **防止同一会话的两次运行互相覆盖**<br>　　两个请求同时读到旧消息，各自写回后，最后一次写入会覆盖另一轮对话。我让保存会话版本的 `VersionedMemorySaver` 向底层存储申请独占执行权，在执行节点前就拒绝同一会话的冲突请求。测试中，另一个会话仍能完成，等首个请求结束后重试，三条消息顺序完整。<br>🟣&nbsp;Merged · [PR #5208](https://github.com/alibaba/spring-ai-alibaba/pull/5208) |
 
-[返回项目目录](#按项目查看)
+[返回项目目录](#按项目查看)<br><br>
 
 <h2 align="center">RAGFlow</h2>
 
@@ -34,7 +34,7 @@
 | **把推理过程和最终答案分开返回**<br>　　在兼容 OpenAI 的接口里，模型先输出推理草稿 `draft`，再回答 `42`，客户端却拿到了 `draft42`。我让流式和非流式响应共用消息解析逻辑，把推理放入 `reasoning_content`，正文放入 `content`，保留结构化结果里的原始文本。本地模型替身验证了两种模式，答案字段都只包含 `42`。<br>🟣&nbsp;Merged · [PR #23767](https://github.com/infiniflow/ragflow/pull/23767) · [Issue #23740](https://github.com/infiniflow/ragflow/issues/23740) |
 | **两个并行输出共享一次 Agent 执行**<br>　　两个消息节点分别读取同一份延迟生成的结果时，原来会各自启动一次 Agent。我用 Go 的 `sync.Once` 让它只执行一次，两个节点共用结果或错误，再各自渲染消息。本地模拟模型的请求从 2 次降到 1 次。共享输出要等消息完整后才发送，单个输出仍能逐段返回。<br>🟣&nbsp;Merged · [PR #23717](https://github.com/infiniflow/ragflow/pull/23717) · [Issue #23705](https://github.com/infiniflow/ragflow/issues/23705) |
 
-[返回项目目录](#按项目查看)
+[返回项目目录](#按项目查看)<br><br>
 
 <h2 align="center">Haystack Core Integrations</h2>
 
