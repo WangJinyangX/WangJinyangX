@@ -20,14 +20,47 @@
 
 ## 🧩 Featured Projects
 
-| 项目 | 项目介绍 | 技术栈 |
-| :---: | --- | :---: |
-| **[Deep&#8203;Research](https://github.com/WangJinyangX/DeepResearch)** | 将公开网页和授权资料整理成带引用的研究报告。<br>读者可以回查原文，针对证据缺口单独补查，再将草稿交给管理员审核发布。 | Lang&#8203;Graph<br>Spring Boot<br>Milvus |
-| **[AI 旅行规&#8288;划](https://github.com/WangJinyangX/langchain-trip-planner)** | 根据目的地、预算和偏好规划每日行程，结合路程、预约和游览时长安排景点。<br>计划有变时，可用自然语言调整指定日期，预览差异后再确认。 | Lang&#8203;Graph<br>高德 MCP<br>Java |
-| **[Cause&#8203;lume](https://github.com/WangJinyangX/Causelume)** | 从告警创建工单，保留故障时的指标和脱敏日志。<br>值班人员可对照快照核查助手的诊断，记录处理措施并验证服务是否恢复。 | Holmes&#8203;GPT<br>Prome&#8203;theus<br>Loki |
-| **[Till&#8203;Weave](https://github.com/WangJinyangX/TillWeave)** | 总部可比较各门店同一时段的净销售额，分清收款与退款各自的影响。<br>运营人员结合库存和分时销量排查异常，再交给店长跟进。 | Spring Boot<br>Python<br>Postgre&#8203;SQL |
-| **[Manu&#8203;Lattice](https://github.com/WangJinyangX/ManuLattice)** | 围绕客户订单跟踪备料、生产和分批发货。<br>计划员可提前发现缺料和交期风险，质检员可沿原料批次追查受影响的交付。 | Spring Boot<br>FastAPI<br>Postgre&#8203;SQL |
-| **[Shop&#8203;Mate-AI](https://github.com/WangJinyangX/ShopMate-AI)** | 根据预算、配送地区和多仓库存推荐商品，引用商家政策解答退换货问题。<br>顾客确认后，助手可加购商品或提交售后申请。 | Type&#8203;Script<br>Vue&nbsp;3<br>SQLite FTS5 |
+<table>
+  <thead>
+    <tr>
+      <th width="16%">项目</th>
+      <th>项目介绍</th>
+      <th width="16%">技术栈</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><strong><a href="https://github.com/WangJinyangX/DeepResearch">Deep&#8203;Research</a></strong></td>
+      <td>Agent 检索公开网页或授权资料，起草带引用的研究报告。读者可回查原文、定向补查未回答的问题，审核通过后冻结正文、证据与发布范围。</td>
+      <td align="center">Lang&#8203;Graph<br>Spring Boot<br>Milvus</td>
+    </tr>
+    <tr>
+      <td align="center"><strong><a href="https://github.com/WangJinyangX/langchain-trip-planner">AI 旅行规&#8288;划</a></strong></td>
+      <td>通过高德 MCP 查询候选地点，模型按偏好拟定草案，求解器按预约和到离时间排程。支持自然语言局部改排与带引用的攻略问答。</td>
+      <td align="center">Lang&#8203;Graph<br>高德 MCP<br>Java</td>
+    </tr>
+    <tr>
+      <td align="center"><strong><a href="https://github.com/WangJinyangX/Causelume">Cause&#8203;lume</a></strong></td>
+      <td>冻结 Prometheus 指标和 Loki 日志，供 HolmesGPT 只读分析。值班人员核查推断依据并验证恢复，评测时可回放固定证据对比模型。</td>
+      <td align="center">Holmes&#8203;GPT<br>Prome&#8203;theus<br>Loki</td>
+    </tr>
+    <tr>
+      <td align="center"><strong><a href="https://github.com/WangJinyangX/TillWeave">Till&#8203;Weave</a></strong></td>
+      <td>总部对比同店净销售，单列数据不全的门店。只读 Agent 按权限核对交易、商品和库存证据，店长接手异常并跟踪处理效果。</td>
+      <td align="center">Spring Boot<br>Python<br>Postgre&#8203;SQL</td>
+    </tr>
+    <tr>
+      <td align="center"><strong><a href="https://github.com/WangJinyangX/ManuLattice">Manu&#8203;Lattice</a></strong></td>
+      <td>从客户订单追踪备料、生产和分批交付。调查助手依据授权业务记录分析缺料、交期风险和质量异常，可沿批次关系回查证据。</td>
+      <td align="center">Spring Boot<br>FastAPI<br>Postgre&#8203;SQL</td>
+    </tr>
+    <tr>
+      <td align="center"><strong><a href="https://github.com/WangJinyangX/ShopMate-AI">Shop&#8203;Mate-AI</a></strong></td>
+      <td>Agent 按预算、配送地区和多仓库存筛选商品，通过混合检索引用商家政策。加购、取消待付款订单和申请售后均需顾客确认。</td>
+      <td align="center">Type&#8203;Script<br>Vue&nbsp;3<br>SQLite FTS5</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 🔭 Focus
 
@@ -43,7 +76,7 @@
 - **[RAGFlow](https://github.com/infiniflow/ragflow)** · An open-source platform for building AI agents that answer questions using your documents.
 - **[Haystack Core Integrations](https://github.com/deepset-ai/haystack-core-integrations)** · Python packages that connect Haystack to models, vector databases, and tools.
 
-[**查看我的 PR 和 Issue**](docs/contributions/README.md)
+[**查看已合并的开源贡献**](docs/contributions/README.md)
 
 ## 🛠 Tech Stack
 
