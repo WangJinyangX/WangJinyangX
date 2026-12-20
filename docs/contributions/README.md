@@ -1,11 +1,3 @@
-# 🌱 Open Source Contributions
-
-我参与了 **7 个开源项目**，已有 **8 个 PR 被上游合并**。另有 24 个开放中的 PR 和 6 项问题报告与技术讨论。
-
-**Merged** 表示 PR 已合并，**Open** 表示 PR 或 Issue 仍开放。**Closed** 只表示 Issue 已关闭。每条记录末尾都附有上游链接。
-
-[返回 GitHub 主页](https://github.com/WangJinyangX)
-
 ## 按项目查看
 
 - [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、任务恢复与并发控制
@@ -144,4 +136,4 @@
 | **定位 Windows 上流式测试的偶发误判**<br>　　两次更新都正常到达，测试却要求时间戳相差超过 10 毫秒，而复现机器的时钟分辨率约为 15.6 毫秒。我提出用 `asyncio.Event` 协调生产者与接收方，在 Windows 上验证新测试既能通过正常流程，也能识别故意把消息攒到最后才发送的情况。<br>🟢&nbsp;Open · [Issue #9966](https://github.com/langchain-ai/langgraph/issues/9966) · [我的回复](https://github.com/langchain-ai/langgraph/issues/9966#issuecomment-7760707571) |
 | **补充异步节点发送自定义进度事件的跨版本复现**<br>　　在异步工具的讨论中，我另测了给图节点显式传入 `StreamWriter` 事件写入器的场景。同一张图在 Python 3.10 中找不到运行上下文，在 3.11 中能收到父图和子图的事件。我在本地调整写入器的注入方式，验证两个版本都能通过区分父图和子图事件的回归测试。<br>🟢&nbsp;Open · [Issue #6447](https://github.com/langchain-ai/langgraph/issues/6447) · [我的回复](https://github.com/langchain-ai/langgraph/issues/6447#issuecomment-7311439611) |
 
-[返回项目目录](#按项目查看) · [返回 GitHub 主页](https://github.com/WangJinyangX)
+[返回项目目录](#按项目查看)
