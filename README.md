@@ -22,12 +22,12 @@
 
 | 项目 | 解决的问题 | 技术栈 |
 | :---: | --- | :---: |
-| **[Deep<wbr>Research](https://github.com/WangJinyangX/DeepResearch)** | 研究结论难以核实时，读者可回查引用原文，针对证据缺口单独补查。 | <sub>LangGraph · Spring Boot · Milvus</sub> |
+| **[Deep&#8203;Research](https://github.com/WangJinyangX/DeepResearch)** | 研究结论难以核实时，读者可回查引用原文，针对证据缺口单独补查。 | <sub>LangGraph · Spring Boot · Milvus</sub> |
 | **[AI 旅行规&#8288;划](https://github.com/WangJinyangX/langchain-trip-planner)** | 临时改行程时，按预约和交通耗时重排指定日期，保留其余安排。 | <sub>LangGraph · 高德 MCP · Java</sub> |
-| **[Cause<wbr>lume](https://github.com/WangJinyangX/Causelume)** | 故障恢复后，值班人员仍能用事发时的指标和日志复核诊断结论。 | <sub>HolmesGPT · Prometheus · Loki</sub> |
-| **[Till<wbr>Weave](https://github.com/WangJinyangX/TillWeave)** | 门店销售下滑时，运营人员可对照库存和分时销量，排查缺货的影响。 | <sub>Spring Boot · Python · PostgreSQL</sub> |
-| **[Manu<wbr>Lattice](https://github.com/WangJinyangX/ManuLattice)** | 原料出现质量问题时，质检员可按批次查出哪些客户收到了相关产品。 | <sub>Spring Boot · FastAPI · PostgreSQL</sub> |
-| **[Shop<wbr>Mate-AI](https://github.com/WangJinyangX/ShopMate-AI)** | 顾客可按预算和配送地区筛选有货的商品，并核对商家的退换政策。 | <sub>TypeScript · Vue&nbsp;3 · SQLite FTS5</sub> |
+| **[Cause&#8203;lume](https://github.com/WangJinyangX/Causelume)** | 故障恢复后，值班人员仍能用事发时的指标和日志复核诊断结论。 | <sub>HolmesGPT · Prometheus · Loki</sub> |
+| **[Till&#8203;Weave](https://github.com/WangJinyangX/TillWeave)** | 门店销售下滑时，运营人员可对照库存和分时销量，排查缺货的影响。 | <sub>Spring Boot · Python · PostgreSQL</sub> |
+| **[Manu&#8203;Lattice](https://github.com/WangJinyangX/ManuLattice)** | 原料出现质量问题时，质检员可按批次查出哪些客户收到了相关产品。 | <sub>Spring Boot · FastAPI · PostgreSQL</sub> |
+| **[Shop&#8203;Mate-AI](https://github.com/WangJinyangX/ShopMate-AI)** | 顾客可按预算和配送地区筛选有货的商品，并核对商家的退换政策。 | <sub>TypeScript · Vue&nbsp;3 · SQLite FTS5</sub> |
 
 ## 🔭 Focus
 
