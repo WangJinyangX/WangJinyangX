@@ -25,39 +25,39 @@
     <tr>
       <th align="left" width="15%">项目</th>
       <th align="left">项目介绍</th>
-      <th align="left" width="23%">技术栈</th>
+      <th align="left" width="30%">技术栈</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td align="left"><strong><a href="https://github.com/WangJinyangX/DeepResearch">Deep&#8203;Research</a></strong></td>
-      <td align="left">团队可以在同一工作台撰写、审核和发布研究报告。Agent 检索网页或授权资料，为结论标明出处，读者可回查原文或补查未解答的问题。</td>
-      <td align="left">Lang&#8203;Graph · Spring Boot · Milvus</td>
+      <td align="left"><strong><a href="https://github.com/WangJinyangX/DeepResearch">DeepResearch</a></strong></td>
+      <td align="left">团队在同一工作台撰写、审核和发布研究报告。Agent 检索网页或授权资料，读者可回查引用原文，针对未解答的问题单独补查。</td>
+      <td align="left">LangGraph · Spring&nbsp;Boot · Milvus</td>
     </tr>
     <tr>
-      <td align="left"><strong><a href="https://github.com/WangJinyangX/langchain-trip-planner">AI 旅行规&#8288;划</a></strong></td>
-      <td align="left">自由行助手从高德地图查找景点和餐厅，结合出行偏好、预约时间和路程安排每日行程。想改某一天时，用自然语言提出要求，预览后再确认。</td>
-      <td align="left">Lang&#8203;Graph · 高德 MCP · Java</td>
+      <td align="left"><strong><a href="https://github.com/WangJinyangX/langchain-trip-planner">AI&nbsp;旅行规划</a></strong></td>
+      <td align="left">自由行助手用高德地图查找景点和餐厅，按偏好、预约和路程规划每日行程。想改某一天时，说出新要求，预览后再确认。</td>
+      <td align="left">LangGraph · 高德&nbsp;MCP · Java</td>
     </tr>
     <tr>
-      <td align="left"><strong><a href="https://github.com/WangJinyangX/Causelume">Cause&#8203;lume</a></strong></td>
-      <td align="left">告警转为工单后，HolmesGPT 通过只读工具分析当时的监控指标和脱敏日志。值班人员可以核对诊断依据、记录处理过程并验证服务是否恢复。</td>
-      <td align="left">Holmes&#8203;GPT · Prome&#8203;theus · Loki</td>
+      <td align="left"><strong><a href="https://github.com/WangJinyangX/Causelume">Causelume</a></strong></td>
+      <td align="left">告警转为工单后，HolmesGPT 分析当时的指标和脱敏日志。值班人员可核对诊断依据、记录处理过程并验证服务是否恢复。</td>
+      <td align="left">HolmesGPT · Prometheus · Loki</td>
     </tr>
     <tr>
-      <td align="left"><strong><a href="https://github.com/WangJinyangX/TillWeave">Till&#8203;Weave</a></strong></td>
-      <td align="left">连锁企业总部可以比较各门店的销售表现，单独查看数据不全的门店。销售额下降时，调查助手核对收款和退款，对照缺货前后的销量排查原因。</td>
-      <td align="left">Spring Boot · Python · Postgre&#8203;SQL</td>
+      <td align="left"><strong><a href="https://github.com/WangJinyangX/TillWeave">TillWeave</a></strong></td>
+      <td align="left">总部可以比较各门店的销售表现，单独查看数据不全的门店。销售额下降时，助手核对收款和退款，对照缺货前后的销量排查原因。</td>
+      <td align="left">Spring&nbsp;Boot · Python · PostgreSQL</td>
     </tr>
     <tr>
-      <td align="left"><strong><a href="https://github.com/WangJinyangX/ManuLattice">Manu&#8203;Lattice</a></strong></td>
-      <td align="left">多工厂协作平台，围绕客户订单跟踪备料、生产和分批发货。调查助手根据订单和库存记录解释延期风险，质检员可从原料批次追查受影响的订单。</td>
-      <td align="left">Spring Boot · FastAPI · Postgre&#8203;SQL</td>
+      <td align="left"><strong><a href="https://github.com/WangJinyangX/ManuLattice">ManuLattice</a></strong></td>
+      <td align="left">多家工厂围绕客户订单协同备料、生产和发货。调查助手根据订单和库存记录解释延期风险，质检员可按原料批次追查受影响的订单。</td>
+      <td align="left">Spring&nbsp;Boot · FastAPI · PostgreSQL</td>
     </tr>
     <tr>
-      <td align="left"><strong><a href="https://github.com/WangJinyangX/ShopMate-AI">Shop&#8203;Mate-AI</a></strong></td>
-      <td align="left">自营商城的导购助手按预算、收货地区和库存筛选商品，引用商家政策解答退换货问题。加购、取消待付款订单或申请售后前，都需顾客确认。</td>
-      <td align="left">Type&#8203;Script · Vue&nbsp;3 · SQLite FTS5</td>
+      <td align="left"><strong><a href="https://github.com/WangJinyangX/ShopMate-AI">ShopMate-AI</a></strong></td>
+      <td align="left">自营商城的导购助手按预算、配送地区和库存筛选商品，引用商家政策解答退换货问题。加购、取消待付款订单或申请售后均需顾客确认。</td>
+      <td align="left">TypeScript · Vue&nbsp;3 · SQLite&nbsp;FTS5</td>
     </tr>
   </tbody>
 </table>
