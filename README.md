@@ -41,7 +41,7 @@
     </tr>
     <tr>
       <td align="left"><strong><a href="https://github.com/WangJinyangX/Causelume">Causelume</a></strong></td>
-      <td align="left">告警转为工单后，HolmesGPT 分析当时的指标和脱敏日志。值班人员可核对诊断依据、记录处理过程并验证服务是否恢复。</td>
+      <td align="left">值班人员从告警工单发起调查，可借助 HolmesGPT 分析监控指标和脱敏日志，核对诊断依据、记录处理措施并验证服务是否恢复。</td>
       <td align="left">HolmesGPT · Prometheus · Loki</td>
     </tr>
     <tr>
@@ -51,7 +51,7 @@
     </tr>
     <tr>
       <td align="left"><strong><a href="https://github.com/WangJinyangX/ManuLattice">ManuLattice</a></strong></td>
-      <td align="left">多家工厂围绕客户订单协同备料、生产和发货。调查助手根据订单和库存记录解释延期风险，质检员可按原料批次追查受影响的订单。</td>
+      <td align="left">面向多工厂的生产管理平台，支持备料、生产和分批交付。调查助手分析缺料与交期风险，质检员可按原料批次追查受影响的订单。</td>
       <td align="left">Spring&nbsp;Boot · FastAPI · PostgreSQL</td>
     </tr>
     <tr>

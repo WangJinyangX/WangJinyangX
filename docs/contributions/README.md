@@ -8,7 +8,7 @@
 
 　　[Spring AI Alibaba](https://github.com/alibaba/spring-ai-alibaba) 是用 Java 构建智能助手和工作流的框架。以订单助手为例，它可能先调用工具查订单，再等待用户确认，最后执行下一步。框架用 Agent 协调模型与工具，用图中的节点和分支安排执行顺序，并把中间状态存为检查点，让任务暂停后能从原处继续。
 
-　　我主要改进了**模型调用和任务恢复**，修复了重试绕过调用上限、上下文超限后选错备用模型等问题。为了让任务从正确的位置继续执行，我还处理了工具调用被拒后对话无法接续、循环未按配置暂停以及并发请求覆盖会话记录的情况。
+　　我主要参与了**模型调用与 Agent 执行机制**的改进，修复了重试绕过调用上限、上下文超限后选错备用模型等问题。工作流方面，我完善了循环逐轮暂停和工具调用超限后的对话恢复机制，也解决了同一会话中并发请求互相覆盖消息的问题。
 
 | 已合并的 PR |
 | --- |
@@ -32,7 +32,7 @@
 | 已合并的 PR |
 | --- |
 | **把推理过程和最终答案分开返回**<br>　　兼容 OpenAI 的接口曾把推理草稿 `draft` 和答案 `42` 拼成 `draft42` 返回给客户端。原先，接口直接读取消息正文，忽略了标明推理起止位置的事件。流式和非流式响应现在共用 `openAICompatDecoder`，根据标记和独立的推理字段区分两类内容，分别写入 `reasoning_content` 和 `content`。解析结构化输出时，JSON 字符串里的 `<think>` 会按原文保留。本地模拟测试中，两种模式的答案字段都只包含 `42`。<br>🟣&nbsp;Merged · [PR #23767](https://github.com/infiniflow/ragflow/pull/23767) · [Issue #23740](https://github.com/infiniflow/ragflow/issues/23740) |
-| **两个并行输出共享一次 Agent 执行**<br>　　工作流末尾的两个消息节点读取同一个 Agent 的输出，却可能得到不同答案。这个 Agent 延迟到读取时才执行，每次调用 `Open` 都会重新启动它。每个延迟对象现在用 `sync.Once` 保证只执行一次，并缓存结果或错误供本次运行的两个节点复用。本地模拟测试中，模型请求从 2 次降至 1 次。为避免片段交错，共享结果的节点等整条消息生成后再发送，单个节点仍可逐段输出。<br>🟣&nbsp;Merged · [PR #23717](https://github.com/infiniflow/ragflow/pull/23717) · [Issue #23705](https://github.com/infiniflow/ragflow/issues/23705) |
+| **两个并行输出共享一次 Agent 执行**<br>　　工作流末尾的两个消息节点各自调用 `Open` 读取同一个 Agent 的输出，原先会触发两次执行，甚至拿到不同的答案。引入 Go 的 `sync.Once` 后，Agent 在首次读取时才执行，后续节点直接复用这次执行的结果或错误。共享范围仅限本次工作流运行。本地模拟测试中，模型请求从 2 次降至 1 次。为避免片段交错，共享结果的节点等整条消息生成后再发送，单个节点仍可逐段输出。<br>🟣&nbsp;Merged · [PR #23717](https://github.com/infiniflow/ragflow/pull/23717) · [Issue #23705](https://github.com/infiniflow/ragflow/issues/23705) |
 
 [返回项目目录](#按项目查看)<br><br>
 
