@@ -20,14 +20,14 @@
 
 ## 🧩 Featured Projects
 
-| 项目与技术栈 |
-| --- |
-| **[DeepResearch](https://github.com/WangJinyangX/DeepResearch)**　<sub>LangGraph · Milvus</sub><br>研究助手检索网页和授权资料，生成可回查原文的报告。来源相互矛盾时，报告会标出分歧，读者可针对疑点单独补查。<br>[研究流程](https://github.com/WangJinyangX/DeepResearch#从问题到报告) · [评测记录](https://github.com/WangJinyangX/DeepResearch/blob/main/docs/evaluation-closeout.md) |
-| **[AI 旅行规划](https://github.com/WangJinyangX/langchain-trip-planner)**　<sub>LangGraph · 高德 MCP · Vue&nbsp;3</sub><br>选中第二天，说一句“多留点时间给故宫”，助手就会结合预约和到离时间重新排程。其余日期保持不变，确认后再应用。<br>[界面预览](https://github.com/WangJinyangX/langchain-trip-planner#界面预览) · [改排示例](https://github.com/WangJinyangX/langchain-trip-planner#怎样让助手改行程) |
-| **[Causelume](https://github.com/WangJinyangX/Causelume)**　<sub>HolmesGPT · Prometheus · Loki</sub><br>系统保存故障时的指标和脱敏日志，供 Agent 只读分析。值班人员可核对诊断依据，用同一组证据比较模型。<br>[控制台](https://github.com/WangJinyangX/Causelume#控制台实景) · [诊断评测](https://github.com/WangJinyangX/Causelume/blob/main/docs/agent-evaluation.md) |
-| **[TillWeave](https://github.com/WangJinyangX/TillWeave)**　<sub>Spring Boot · Python · PostgreSQL</sub><br>门店净销售少了 700 元，都是缺货造成的吗？在合成案例中，Agent 对照库存和分时销量，发现缺货前销量已经下降。<br>[查看分析过程](https://github.com/WangJinyangX/TillWeave#从净销售下降-700-元查到门店证据) |
-| **[ManuLattice](https://github.com/WangJinyangX/ManuLattice)**　<sub>Spring Boot · FastAPI · Vue&nbsp;3</sub><br>原料出现质量问题时，质检员可按批号追踪受影响的交付，也能从发货单反查原料。调查助手根据授权记录解释影响范围。<br>[查看操作界面](https://github.com/WangJinyangX/ManuLattice#运行截图) |
-| **[ShopMate-AI](https://github.com/WangJinyangX/ShopMate-AI)**　<sub>TypeScript · Express · SQLite</sub><br>顾客想买一副能寄到广东的耳机，导购助手按预算和配送范围筛选有货的规格。顾客确认加购后，后端重新校验权限和业务状态。<br>[导购示例](https://github.com/WangJinyangX/ShopMate-AI#智能导购与-ai-agent) |
+| 项目与技术栈 | 项目说明与示例 |
+| :---: | --- |
+| **[DeepResearch](https://github.com/WangJinyangX/DeepResearch)**<br>LangGraph<br>Spring Boot<br>Milvus | **研究报告与原文核验**<br>研究助手检索网页或授权资料，生成带引用的报告。读者可回查原文，针对疑点单独补查。审核通过后，系统冻结正文、证据与发布范围。<br>[研究流程](https://github.com/WangJinyangX/DeepResearch#从问题到报告) · [评测记录](https://github.com/WangJinyangX/DeepResearch/blob/main/docs/evaluation-closeout.md) |
+| **[AI 旅行规划](https://github.com/WangJinyangX/langchain-trip-planner)**<br>LangGraph<br>高德 MCP<br>Java | **按天调整旅行计划**<br>选中第二天，输入“多留点时间给故宫”。Agent 通过高德 MCP 查询候选地点，本地求解器按预约、路程和游览时长排程。用户确认后只更新当天行程。<br>[界面预览](https://github.com/WangJinyangX/langchain-trip-planner#界面预览) · [改排示例](https://github.com/WangJinyangX/langchain-trip-planner#怎样让助手改行程) |
+| **[Causelume](https://github.com/WangJinyangX/Causelume)**<br>HolmesGPT<br>Prometheus<br>Loki | **故障诊断与证据回放**<br>值班人员选定故障时段后，系统将指标和脱敏日志保存为快照，供 HolmesGPT 只读分析。团队可回查诊断依据，也能回放同一组证据比较模型。<br>[界面截图](https://github.com/WangJinyangX/Causelume#控制台实景) · [诊断评测](https://github.com/WangJinyangX/Causelume/blob/main/docs/agent-evaluation.md) |
+| **[TillWeave](https://github.com/WangJinyangX/TillWeave)**<br>Spring Boot<br>Python<br>PostgreSQL | **门店销售变化分析**<br>净销售少了 700 元，都是缺货造成的吗？在合成案例中，后端核算支付和退款差额，Agent 对照库存与分时销量，发现缺货前销量已下降。<br>[分析案例](https://github.com/WangJinyangX/TillWeave#从净销售下降-700-元查到门店证据) |
+| **[ManuLattice](https://github.com/WangJinyangX/ManuLattice)**<br>Spring Boot<br>FastAPI<br>PostgreSQL | **原料批次与交付追溯**<br>质检员可从原料批号查到受影响的客户交付，也能从发货单反查原料。调查助手根据授权记录列出已核实的事实和待确认事项。<br>[操作界面](https://github.com/WangJinyangX/ManuLattice#运行截图) |
+| **[ShopMate-AI](https://github.com/WangJinyangX/ShopMate-AI)**<br>TypeScript<br>Vue&nbsp;3<br>SQLite FTS5 | **智能导购与售后咨询**<br>导购助手按预算和配送地区筛选有货的商品，结合关键词和向量检索回答退换货问题，并引用商家政策。顾客确认加购后，后端重新校验权限和业务状态。<br>[导购示例](https://github.com/WangJinyangX/ShopMate-AI#智能导购与-ai-agent) |
 
 ## 🔭 Focus
 
@@ -45,7 +45,7 @@
 - **RAGFlow** · 让两个并行输出共用一次 Agent 执行，各自拿到完整消息。[PR&nbsp;#23717](https://github.com/infiniflow/ragflow/pull/23717)
 - **Haystack Core Integrations** · 恢复 Dragonfly 的向量检索评分，保留精确匹配时的零距离。[PR&nbsp;#4470](https://github.com/deepset-ai/haystack-core-integrations/pull/4470)
 
-[**查看全部开源贡献与技术讨论 →**](docs/contributions/README.md)
+[**查看全部开源贡献与技术讨论**](docs/contributions/README.md)
 
 ## 🛠 Tech Stack
 
@@ -56,8 +56,9 @@
   </picture>
 </p>
 
-**Agent** · LangGraph、HolmesGPT、高德 MCP　**AI Coding** · Codex<br>
-**检索与观测** · Milvus、Chroma、SQLite FTS5、RRF、Prometheus、Loki
+**Agent** · LangGraph、HolmesGPT、高德 MCP<br>
+**检索与观测** · Milvus、Chroma、SQLite FTS5、RRF、Prometheus、Loki<br>
+**AI Coding** · 使用 Codex 辅助源码分析、问题复现、回归测试与代码审查。
 
 ## 🐍 Contributions
 
