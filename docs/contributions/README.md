@@ -2,6 +2,7 @@
 
 - [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、上下文限制与任务恢复
 - [RAGFlow](#ragflow) · 并行输出与推理内容分离
+- [Apache SkyWalking](#apache-skywalking) · Kafka 副本拉取请求速率与 PostgreSQL 空闲会话统计
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
 
 <h2 align="center">Spring AI Alibaba</h2>
@@ -33,6 +34,19 @@
 | --- |
 | **把推理过程和最终答案分开返回**<br>　　兼容 OpenAI 的接口曾把推理草稿 `draft` 和答案 `42` 拼成 `draft42` 返回给客户端。原先，接口直接读取消息正文，忽略了标明推理起止位置的事件。流式和非流式响应现在共用 `openAICompatDecoder`，根据标记和独立的推理字段区分两类内容，分别写入 `reasoning_content` 和 `content`。解析结构化输出时，JSON 字符串里的 `<think>` 会按原文保留。本地模拟测试中，两种模式的答案字段都只包含 `42`。<br>🟣&nbsp;Merged · [PR #23767](https://github.com/infiniflow/ragflow/pull/23767) · [Issue #23740](https://github.com/infiniflow/ragflow/issues/23740) |
 | **两个并行输出共享一次 Agent 执行**<br>　　工作流末尾的两个消息节点各自调用 `Open` 读取同一个 Agent 的输出，原先会触发两次执行，甚至拿到不同的答案。引入 Go 的 `sync.Once` 后，Agent 在首次读取时才执行，后续节点直接复用这次执行的结果或错误。共享范围仅限本次工作流运行。本地模拟测试中，模型请求从 2 次降至 1 次。为避免片段交错，共享结果的节点等整条消息生成后再发送，单个节点仍可逐段输出。<br>🟣&nbsp;Merged · [PR #23717](https://github.com/infiniflow/ragflow/pull/23717) · [Issue #23705](https://github.com/infiniflow/ragflow/issues/23705) |
+
+[返回项目目录](#按项目查看)<br><br>
+
+<h2 align="center">Apache SkyWalking</h2>
+
+　　[Apache SkyWalking](https://github.com/apache/skywalking) 帮助开发者监控分布式系统。一次请求经过多个服务时，开发者可以沿调用链找到最耗时的环节，再对照同一时段的消息队列和数据库指标排查原因。
+
+　　我修复了 SkyWalking 处理 **OpenTelemetry 指标**时漏计 Kafka 副本拉取请求和 PostgreSQL 空闲会话的问题，并用模拟数据运行项目自带的指标分析规则，验证修复后的统计结果。
+
+| 已合并的 PR |
+| --- |
+| **单独显示 Kafka 副本拉取请求的速率**<br>　　Kafka 的请求速率图能显示消费者拉取数据的频率，却看不到副本同步时的拉取频率。原来的规则在计算速率前就过滤掉了 `FetchFollower`。将它加入筛选条件后，规则继续按请求类型分别计算速率。回归测试使用相隔 60 秒的两组模拟计数，副本拉取和消费者拉取分别为每秒 3 次和 2 次，拉取总量保持每秒 5 次，没有重复计数。<br>🟣&nbsp;Merged · [PR #14346](https://github.com/apache/skywalking/pull/14346) · [Issue #14343](https://github.com/apache/skywalking/issues/14343) |
+| **补计 PostgreSQL 事务中止后的空闲会话**<br>　　服务和实例两级指标都漏掉了状态为 `idle in transaction (aborted)` 的会话。正则表达式把括号当作分组符，匹配不到状态名中的括号。两处筛选规则改用 `[(]aborted[)]` 匹配原文后，在包含六种状态的模拟数据中，两级统计都从 120 个会话增加到 127 个，补回了漏掉的 7 个，活跃会话等其他状态仍被排除。<br>🟣&nbsp;Merged · [PR #14345](https://github.com/apache/skywalking/pull/14345) · [Issue #14342](https://github.com/apache/skywalking/issues/14342) |
 
 [返回项目目录](#按项目查看)<br><br>
 
