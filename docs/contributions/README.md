@@ -1,18 +1,20 @@
 # 🌱 Open Source Contributions
 
-我把代码改动、问题报告和技术讨论按项目整理在这里。每条记录下方都能查看上游证据。**Merged** 表示我的 PR 已合并，**Open** 表示仍开放。问题报告和讨论按 Issue 标注状态，**Closed** 只表示问题已关闭。
+我在以下项目中有 **8 个已合并 PR**、**24 个开放 PR**，另有 **6 项问题报告与技术讨论**。
+
+**Merged** 表示 PR 已合并，**Open** 表示 PR 或 Issue 仍开放。**Closed** 只表示 Issue 已关闭。每条记录末尾都附有上游链接。
 
 [返回 GitHub 主页](https://github.com/WangJinyangX)
 
 ## 按项目查看
 
-- [Spring AI Alibaba](#spring-ai-alibaba)
-- [RAGFlow](#ragflow)
-- [Haystack Core Integrations](#haystack-core-integrations)
-- [Haystack](#haystack)
-- [Spring AI](#spring-ai)
-- [HolmesGPT](#holmesgpt)
-- [LangGraph](#langgraph)
+- [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、任务恢复与并发控制
+- [RAGFlow](#ragflow) · Agent 消息输出、检索分页与重排
+- [Haystack Core Integrations](#haystack-core-integrations) · 向量检索评分、文档更新与工具消息
+- [Haystack](#haystack) · 长对话压缩后的重试计数
+- [Spring AI](#spring-ai) · 多轮工具调用与知识库检索
+- [HolmesGPT](#holmesgpt) · 故障调查、上下文用量与健康检查
+- [LangGraph](#langgraph) · 流式输出与异步节点的复现和讨论
 
 ## Spring AI Alibaba
 
@@ -30,6 +32,8 @@
 | **消除系统语言对待办状态解析的影响**<br>　　在土耳其语环境中，JVM 的大小写转换规则会让 `in_Progress` 被判为未知状态。我用 `Locale.ROOT` 统一状态名的转换规则。回归测试通过实际注册的待办工具传入 JSON，确认英语和土耳其语环境都能保存同一状态，未知值仍会报错。<br>🟢&nbsp;Open · [PR #5245](https://github.com/alibaba/spring-ai-alibaba/pull/5245) · [Issue #5244](https://github.com/alibaba/spring-ai-alibaba/issues/5244) |
 | **上下文超限时只选择有明确预算的备用模型**<br>　　流式调用中，上下文超限异常被外层错误包住，框架可能转向没有配置上下文预算的模型。我在选择备用模型时沿异常链查找超限原因。同步和流式入口的回归测试都确认，只有配置了预算策略的备用模型收到请求。<br>🟢&nbsp;Open · [PR #5243](https://github.com/alibaba/spring-ai-alibaba/pull/5243) · [Issue #5242](https://github.com/alibaba/spring-ai-alibaba/issues/5242) |
 | **流式重试遇到上下文超限时立即停止**<br>　　首个片段发出前若请求失败，框架会尝试重试。重试刚开始就抛出上下文超限错误时，原逻辑可能再调用一次并丢失原错误。我将上下文和调用次数超限都设为终止条件。测试确认只执行首次调用和一次重试，调用方收到原始异常。<br>🟢&nbsp;Open · [PR #5241](https://github.com/alibaba/spring-ai-alibaba/pull/5241) · [Issue #5240](https://github.com/alibaba/spring-ai-alibaba/issues/5240) |
+
+[↑ 返回项目目录](#按项目查看)
 
 ## RAGFlow
 
@@ -50,6 +54,8 @@
 | **让使用者看懂检索结果为什么为空**<br>　　搜索没有返回内容时，很难区分没有候选和候选得分太低。我增加了可选诊断，统计打分和通过阈值的数量，列出最接近阈值的落选片段编号及分数，不返回原文或向量。测试中 25 条落选记录只展示得分最高的 20 条，并检查访问范围和原有结果不受影响。<br>🟢&nbsp;Open · [PR #23692](https://github.com/infiniflow/ragflow/pull/23692) · [Issue #20148](https://github.com/infiniflow/ragflow/issues/20148) |
 | **报告子 Agent 的中间结果替代最终答案**<br>　　开启引用后，父 Agent 已生成最终答案，工作流发出的消息流却只有子 Agent 的工具结果。我用本地模型替身分别运行带有和不带子 Agent 的流程。在没有检索片段的条件下，两组各测 10 次，只有调用子 Agent 的一组每次都漏掉了最终答案。<br>⚪&nbsp;Closed · [Issue #23706](https://github.com/infiniflow/ragflow/issues/23706) |
 
+[↑ 返回项目目录](#按项目查看)
+
 ## Haystack Core Integrations
 
 　　[Haystack Core Integrations](https://github.com/deepset-ai/haystack-core-integrations) 为 Python 问答框架 Haystack 提供连接外部服务的组件。同一条问答流程可以接入不同的向量数据库或换用本地模型。这些组件作为独立的 Python 包发布，负责把文档、查询和消息转换成各服务需要的格式，再把结果交回问答流程。
@@ -63,6 +69,8 @@
 | **报告工具已执行、Ollama 却无法继续对话的问题**<br>　　Haystack 的工具可以返回多块文本，Ollama 客户端却要求消息内容是字符串。我用普通字符串和文本块做对照，在本地模拟 HTTP 响应的同步和异步流程中都复现了工具成功、下一次模型请求未发出的现象，并建议按顺序拼接文本。另一位贡献者提交了修复草稿 [PR #4509](https://github.com/deepset-ai/haystack-core-integrations/pull/4509)。<br>🟢&nbsp;Open · [Issue #4482](https://github.com/deepset-ai/haystack-core-integrations/issues/4482) |
 | **讨论 Pinecone 如何同时检索关键词和语义**<br>　　我在讨论中指出，当时的对接在写入时忽略稀疏向量，查询时也只使用稠密向量。我提出在同一索引中保存两者，用权重调节关键词和语义匹配的贡献，并请维护者评估应当扩展现有接口还是等迁移后再实现。这项工作停留在设计讨论阶段。<br>🟢&nbsp;Open · [Issue #695](https://github.com/deepset-ai/haystack-core-integrations/issues/695) · [我的回复](https://github.com/deepset-ai/haystack-core-integrations/issues/695#issuecomment-7758269474) |
 
+[↑ 返回项目目录](#按项目查看)
+
 ## Haystack
 
 　　[Haystack](https://github.com/deepset-ai/haystack) 是用 Python 构建检索问答和 Agent 应用的框架。开发者可以把检索、排序和生成组件连成一条处理流程，也可以让 Agent 根据模型输出反复调用工具，直到拿到符合要求的结果。
@@ -72,6 +80,8 @@
 | 贡献内容与上游记录 |
 | --- |
 | **裁掉旧消息后仍能按上限停止纠错**<br>　　在城市查询示例中，每次重答前都要调用工具。工具结果太长，滑动窗口就会裁掉旧的纠错消息，导致计数变小。我把本轮已用次数写在最后一条保留消息的副本上，新一轮再清零。本地用模拟模型将重试上限设为 2，无论是否压缩，同步和异步流程都在 6 次模型调用、3 次工具调用后停止。<br>🟢&nbsp;Open · [PR #14289](https://github.com/deepset-ai/haystack/pull/14289) · [Issue #14278](https://github.com/deepset-ai/haystack/issues/14278) |
+
+[↑ 返回项目目录](#按项目查看)
 
 ## Spring AI
 
@@ -88,6 +98,8 @@
 | **让空提示词也能接收第一条用户消息**<br>　　补充用户消息的逻辑原来写在遍历已有消息的循环里，列表为空时整段逻辑都会跳过。我把追加操作移到查找结束后。测试确认新提示词包含第一条消息并沿用原有模型选项，传入的空提示词保持不变。<br>🟢&nbsp;Open · [PR #7521](https://github.com/spring-projects/spring-ai/pull/7521) |
 | **避免重复的检索请求让整次问答失败**<br>　　一个问题扩展出两个相同查询时，系统会执行两次检索，再因结果映射中键重复而中断。我在调度检索前按完整查询去重。测试确认相同查询只执行一次，而文字相同、上下文不同的两条查询仍各自保留检索结果。<br>🟢&nbsp;Open · [PR #7520](https://github.com/spring-projects/spring-ai/pull/7520) · [相关 Issue #5124](https://github.com/spring-projects/spring-ai/issues/5124) |
 
+[↑ 返回项目目录](#按项目查看)
+
 ## HolmesGPT
 
 　　服务告警后，值班人员往往需要把部署变更、运行日志和监控指标放在一起看。[HolmesGPT](https://github.com/HolmesGPT/holmesgpt) 是面向生产故障调查的开源 Agent。它调用已配置的工具查询 Kubernetes 等系统，把证据交给模型分析，也能按触发条件在后台执行健康检查。
@@ -103,6 +115,8 @@
 | **复用历史消息计数时保留图片占用**<br>　　估算 Claude 还能接收多少上下文时，复用历史消息的缓存可能漏掉图片。我把图片占用的 token 估算值和每条消息的总量一起缓存。用包含 8 张图片的历史重复计算时，前后总量一致，也没有再次读取图片尺寸。<br>🟢&nbsp;Open · [PR #2799](https://github.com/HolmesGPT/holmesgpt/pull/2799) |
 | **区分服务检查未通过和检查本身没能执行**<br>　　运维人员需要知道收到告警是否意味着检查发现了异常。我补充了告警模式说明，并用配置了通知地址的测试模拟模型拒绝请求。接口记录执行错误 `error`，没有调用通知地址，已有用例也验证了检查结果为 `fail` 时会发送通知。<br>🟢&nbsp;Open · [PR #2798](https://github.com/HolmesGPT/holmesgpt/pull/2798) |
 
+[↑ 返回项目目录](#按项目查看)
+
 ## LangGraph
 
 　　[LangGraph](https://github.com/langchain-ai/langgraph) 用图来组织需要持续运行的 Agent 任务。节点执行模型或工具调用，边决定下一步，各节点通过共享状态传递结果。应用可以保存进度以便中断后继续，也可以在任务结束前把消息和进度事件逐步推给用户。
@@ -114,3 +128,5 @@
 | **报告最终状态有消息、实时输出却为空的问题**<br>　　节点在一次更新里用键值对连续写入两条消息，最终状态保留了两条，实时监听方却一条都收不到。我在个人分支让流式处理复用状态更新的有序解析逻辑，保留原有去重行为。同步和异步回归测试在修改前失败，修改后通过。<br>🟢&nbsp;Open · [Issue #10203](https://github.com/langchain-ai/langgraph/issues/10203) · [我的回复](https://github.com/langchain-ai/langgraph/issues/10203#issuecomment-7775216455) |
 | **定位 Windows 上流式测试的偶发误判**<br>　　两次更新都正常到达，测试却要求时间戳相差超过 10 毫秒，而复现机器的时钟分辨率约为 15.6 毫秒。我提出用 `asyncio.Event` 协调生产者与接收方，在 Windows 上验证新测试既能通过正常流程，也能识别故意把消息攒到最后才发送的情况。<br>🟢&nbsp;Open · [Issue #9966](https://github.com/langchain-ai/langgraph/issues/9966) · [我的回复](https://github.com/langchain-ai/langgraph/issues/9966#issuecomment-7760707571) |
 | **补充异步节点发送自定义进度事件的跨版本复现**<br>　　在异步工具的讨论中，我另测了给图节点显式传入 `StreamWriter` 事件写入器的场景。同一张图在 Python 3.10 中找不到运行上下文，在 3.11 中能收到父图和子图的事件。我在本地调整写入器的注入方式，验证两个版本都能通过区分父图和子图事件的回归测试。<br>🟢&nbsp;Open · [Issue #6447](https://github.com/langchain-ai/langgraph/issues/6447) · [我的回复](https://github.com/langchain-ai/langgraph/issues/6447#issuecomment-7311439611) |
+
+[↑ 返回项目目录](#按项目查看) · [返回 GitHub 主页](https://github.com/WangJinyangX)

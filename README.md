@@ -13,37 +13,39 @@
 <h2 align="center">👨‍💻 About Me</h2>
 
 <p align="center">
-  🔭 我做<strong>可复核的 AI 应用</strong>，让研究报告可查原文，故障调查可回看证据。<br>
-  💡 用 <strong>Java 和 Python</strong> 把模型输出接进可审核的业务流程。<br>
-  🌱 <strong>Spring AI Alibaba</strong>、<strong>RAGFlow</strong> 和 <strong>Haystack Core Integrations</strong> 开源贡献者。
+  🔭 我开发 <strong>AI Agent 应用</strong>，让模型参与研究、规划和故障排查。<br>
+  💡 模型提出方案，程序校验约束，关键操作由使用者确认。<br>
+  🌱 我也为开源框架修复重复调用、状态丢失等问题，并补充回归测试。
 </p>
 
 ## 🧩 Featured Projects
 
-| 项目 | 说明 | 技术栈 |
-| --- | --- | --- |
-| [DeepResearch](https://github.com/WangJinyangX/DeepResearch) | Agent 检索公开网页或授权资料，起草带引用的研究报告。读者可回查原文、定向补查未回答的问题，审核通过后冻结正文、证据与发布范围。 | LangGraph · Spring Boot · Milvus |
-| [AI 旅行规划](https://github.com/WangJinyangX/langchain-trip-planner) | 通过高德 MCP 查询候选地点，模型按偏好拟定草案，求解器按预约和到离时间排程。支持自然语言局部改排与带引用的攻略问答。 | LangGraph · Spring Boot · Vue 3 |
-| [TillWeave](https://github.com/WangJinyangX/TillWeave) | 总部对比同店净销售，单列数据不全的门店。只读 Agent 按权限核对交易、商品和库存证据，店长接手异常并跟踪处理效果。 | Spring Boot · Python · PostgreSQL · Vue 3 |
-| [Causelume](https://github.com/WangJinyangX/Causelume) | 冻结 Prometheus 指标和 Loki 日志，供 HolmesGPT 只读分析。值班人员核查推断依据并验证恢复，评测时可回放固定证据对比模型。 | Spring Boot · HolmesGPT · Prometheus · Loki |
-| [ManuLattice](https://github.com/WangJinyangX/ManuLattice) | 从客户订单追踪备料、生产和分批交付。调查助手依据授权业务记录分析缺料、交期风险和质量异常，可沿批次关系回查证据。 | Spring Boot · FastAPI · PostgreSQL · Vue 3 |
-| [ShopMate-AI](https://github.com/WangJinyangX/ShopMate-AI) | Agent 按预算、配送地区和多仓库存筛选商品，通过混合检索引用商家政策。加购、取消待付款订单和申请售后均需顾客确认。 | TypeScript · Express · SQLite · Vue 3 |
+| 项目与技术栈 |
+| --- |
+| **[DeepResearch](https://github.com/WangJinyangX/DeepResearch)**　<sub>LangGraph · Milvus</sub><br>研究助手检索网页和授权资料，生成可回查原文的报告。来源相互矛盾时，报告会标出分歧，读者可针对疑点单独补查。<br>[研究流程](https://github.com/WangJinyangX/DeepResearch#从问题到报告) · [评测记录](https://github.com/WangJinyangX/DeepResearch/blob/main/docs/evaluation-closeout.md) |
+| **[AI 旅行规划](https://github.com/WangJinyangX/langchain-trip-planner)**　<sub>LangGraph · 高德 MCP · Vue&nbsp;3</sub><br>选中第二天，说一句“多留点时间给故宫”，助手就会结合预约和到离时间重新排程。其余日期保持不变，确认后再应用。<br>[界面预览](https://github.com/WangJinyangX/langchain-trip-planner#界面预览) · [改排示例](https://github.com/WangJinyangX/langchain-trip-planner#怎样让助手改行程) |
+| **[Causelume](https://github.com/WangJinyangX/Causelume)**　<sub>HolmesGPT · Prometheus · Loki</sub><br>系统保存故障时的指标和脱敏日志，供 Agent 只读分析。值班人员可核对诊断依据，用同一组证据比较模型。<br>[控制台](https://github.com/WangJinyangX/Causelume#控制台实景) · [诊断评测](https://github.com/WangJinyangX/Causelume/blob/main/docs/agent-evaluation.md) |
+| **[TillWeave](https://github.com/WangJinyangX/TillWeave)**　<sub>Spring Boot · Python · PostgreSQL</sub><br>门店净销售少了 700 元，都是缺货造成的吗？在合成案例中，Agent 对照库存和分时销量，发现缺货前销量已经下降。<br>[查看分析过程](https://github.com/WangJinyangX/TillWeave#从净销售下降-700-元查到门店证据) |
+| **[ManuLattice](https://github.com/WangJinyangX/ManuLattice)**　<sub>Spring Boot · FastAPI · Vue&nbsp;3</sub><br>原料出现质量问题时，质检员可按批号追踪受影响的交付，也能从发货单反查原料。调查助手根据授权记录解释影响范围。<br>[查看操作界面](https://github.com/WangJinyangX/ManuLattice#运行截图) |
+| **[ShopMate-AI](https://github.com/WangJinyangX/ShopMate-AI)**　<sub>TypeScript · Express · SQLite</sub><br>顾客想买一副能寄到广东的耳机，导购助手按预算和配送范围筛选有货的规格。顾客确认加购后，后端重新校验权限和业务状态。<br>[导购示例](https://github.com/WangJinyangX/ShopMate-AI#智能导购与-ai-agent) |
 
 ## 🔭 Focus
 
 - **可溯源 RAG** · 按资料权限检索，结合关键词与向量召回，将引用定位到原文，证据不足时标明缺口。
-- **Agent 编排与工具调用** · 用 LangGraph 编排研究和规划任务，通过 MCP 或业务接口获取数据，由后端校验权限、价格与库存。
+- **Agent 编排与操作确认** · 用 LangGraph 编排任务，通过 MCP 或业务接口查询数据，执行前核对用户确认的内容和最新业务状态。
+- **Agent 执行可靠性** · 用回归测试检查重试是否超出预算、并行分支是否重复调用模型、任务恢复后是否丢失状态。
 - **经营分析与数据权限** · 后端按企业和门店权限计算同店销售差额，Agent 用脱敏数据核对假设，列出正反证据。
-- **人工审核与操作确认** · 医护核对随访原文，管理员审核研究报告，顾客确认交易操作，关键业务状态在执行时重新校验。
 - **Agent 评测** · 在固定业务用例上比较模型与检索策略，逐案核对任务结果、引用依据、工具调用、耗时和费用。
 
 ## 🌱 Open Source Contributions
 
-- **Spring AI Alibaba** · 把模型重试计入调用预算，避免一次限额发出三次请求。[PR #5219](https://github.com/alibaba/spring-ai-alibaba/pull/5219)
-- **RAGFlow** · 让两个并行输出共用一次 Agent 执行，各自拿到完整消息。[PR #23717](https://github.com/infiniflow/ragflow/pull/23717)
-- **Haystack Core Integrations** · 恢复 Dragonfly 的向量检索评分，并保留合法的零分。[PR #4470](https://github.com/deepset-ai/haystack-core-integrations/pull/4470)
+以下三项改动均已由上游合并。
 
-[**View all contributions**](docs/contributions/README.md)
+- **Spring AI Alibaba** · 将模型重试计入调用预算，修复限额为 1 次却发出 3 次请求的问题。[PR&nbsp;#5219](https://github.com/alibaba/spring-ai-alibaba/pull/5219)
+- **RAGFlow** · 让两个并行输出共用一次 Agent 执行，各自拿到完整消息。[PR&nbsp;#23717](https://github.com/infiniflow/ragflow/pull/23717)
+- **Haystack Core Integrations** · 恢复 Dragonfly 的向量检索评分，保留精确匹配时的零距离。[PR&nbsp;#4470](https://github.com/deepset-ai/haystack-core-integrations/pull/4470)
+
+[**查看全部开源贡献与技术讨论 →**](docs/contributions/README.md)
 
 ## 🛠 Tech Stack
 
