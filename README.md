@@ -20,14 +20,14 @@
 
 ## 🧩 Featured Projects
 
-| 项目 | 解决的问题 | 技术栈 |
+| 项目 | 项目介绍 | 技术栈 |
 | :---: | --- | :---: |
-| **[Deep&#8203;Research](https://github.com/WangJinyangX/DeepResearch)** | 研究结论难以核实时，读者可回查引用原文，针对证据缺口单独补查。 | <sub>LangGraph · Spring Boot · Milvus</sub> |
-| **[AI 旅行规&#8288;划](https://github.com/WangJinyangX/langchain-trip-planner)** | 临时改行程时，按预约和交通耗时重排指定日期，保留其余安排。 | <sub>LangGraph · 高德 MCP · Java</sub> |
-| **[Cause&#8203;lume](https://github.com/WangJinyangX/Causelume)** | 故障恢复后，值班人员仍能用事发时的指标和日志复核诊断结论。 | <sub>HolmesGPT · Prometheus · Loki</sub> |
-| **[Till&#8203;Weave](https://github.com/WangJinyangX/TillWeave)** | 门店销售下滑时，运营人员可对照库存和分时销量，排查缺货的影响。 | <sub>Spring Boot · Python · PostgreSQL</sub> |
-| **[Manu&#8203;Lattice](https://github.com/WangJinyangX/ManuLattice)** | 原料出现质量问题时，质检员可按批次查出哪些客户收到了相关产品。 | <sub>Spring Boot · FastAPI · PostgreSQL</sub> |
-| **[Shop&#8203;Mate-AI](https://github.com/WangJinyangX/ShopMate-AI)** | 顾客可按预算和配送地区筛选有货的商品，并核对商家的退换政策。 | <sub>TypeScript · Vue&nbsp;3 · SQLite FTS5</sub> |
+| **[Deep&#8203;Research](https://github.com/WangJinyangX/DeepResearch)** | 将公开网页和授权资料整理成带引用的研究报告。<br>读者可以回查原文，针对证据缺口单独补查，再将草稿交给管理员审核发布。 | Lang&#8203;Graph<br>Spring Boot<br>Milvus |
+| **[AI 旅行规&#8288;划](https://github.com/WangJinyangX/langchain-trip-planner)** | 根据目的地、预算和偏好规划每日行程，结合路程、预约和游览时长安排景点。<br>计划有变时，可用自然语言调整指定日期，预览差异后再确认。 | Lang&#8203;Graph<br>高德 MCP<br>Java |
+| **[Cause&#8203;lume](https://github.com/WangJinyangX/Causelume)** | 从告警创建工单，保留故障时的指标和脱敏日志。<br>值班人员可对照快照核查助手的诊断，记录处理措施并验证服务是否恢复。 | Holmes&#8203;GPT<br>Prome&#8203;theus<br>Loki |
+| **[Till&#8203;Weave](https://github.com/WangJinyangX/TillWeave)** | 总部可比较各门店同一时段的净销售额，分清收款与退款各自的影响。<br>运营人员结合库存和分时销量排查异常，再交给店长跟进。 | Spring Boot<br>Python<br>Postgre&#8203;SQL |
+| **[Manu&#8203;Lattice](https://github.com/WangJinyangX/ManuLattice)** | 围绕客户订单跟踪备料、生产和分批发货。<br>计划员可提前发现缺料和交期风险，质检员可沿原料批次追查受影响的交付。 | Spring Boot<br>FastAPI<br>Postgre&#8203;SQL |
+| **[Shop&#8203;Mate-AI](https://github.com/WangJinyangX/ShopMate-AI)** | 根据预算、配送地区和多仓库存推荐商品，引用商家政策解答退换货问题。<br>顾客确认后，助手可加购商品或提交售后申请。 | Type&#8203;Script<br>Vue&nbsp;3<br>SQLite FTS5 |
 
 ## 🔭 Focus
 
@@ -43,7 +43,7 @@
 - **[RAGFlow](https://github.com/infiniflow/ragflow)** · An open-source platform for building AI agents that answer questions using your documents.
 - **[Haystack Core Integrations](https://github.com/deepset-ai/haystack-core-integrations)** · Python packages that connect Haystack to models, vector databases, and tools.
 
-[**查看全部开源贡献与技术讨论**](docs/contributions/README.md)
+[**查看我的 PR 和 Issue**](docs/contributions/README.md)
 
 ## 🛠 Tech Stack
 
