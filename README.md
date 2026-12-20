@@ -39,13 +39,11 @@
 
 ## 🌱 Open Source Contributions
 
-- [**Spring AI Alibaba**](https://github.com/alibaba/spring-ai-alibaba) · Agentic AI Framework for Java Developers · [View contributions](docs/contributions/spring-ai-alibaba.md)
-- [**RAGFlow**](https://github.com/infiniflow/ragflow) · An agent-native database built on a Retrieval-Augmented Generation (RAG) engine · [View contributions](docs/contributions/ragflow.md)
-- [**Haystack Core Integrations**](https://github.com/deepset-ai/haystack-core-integrations) · Additional packages that extend Haystack with components and document stores · [View contributions](docs/contributions/haystack-core-integrations.md)
-- [**Haystack**](https://github.com/deepset-ai/haystack) · Open-source AI orchestration framework for LLM applications · [View contributions](docs/contributions/haystack.md)
-- [**Spring AI**](https://github.com/spring-projects/spring-ai) · An Application Framework for AI Engineering · [View contributions](docs/contributions/spring-ai.md)
-- [**HolmesGPT**](https://github.com/HolmesGPT/holmesgpt) · SRE Agent · CNCF Sandbox Project · [View contributions](docs/contributions/holmesgpt.md)
-- [**LangGraph**](https://github.com/langchain-ai/langgraph) · Framework for building resilient agents · [View contributions](docs/contributions/langgraph.md)
+- **Spring AI Alibaba** · 把模型重试计入调用预算，避免一次限额发出三次请求。[PR #5219](https://github.com/alibaba/spring-ai-alibaba/pull/5219)
+- **RAGFlow** · 让两个并行输出共用一次 Agent 执行，各自拿到完整消息。[PR #23717](https://github.com/infiniflow/ragflow/pull/23717)
+- **Haystack Core Integrations** · 恢复 Dragonfly 的向量检索评分，并保留合法的零分。[PR #4470](https://github.com/deepset-ai/haystack-core-integrations/pull/4470)
+
+[**View all contributions**](docs/contributions/README.md)
 
 ## 🛠 Tech Stack
 
