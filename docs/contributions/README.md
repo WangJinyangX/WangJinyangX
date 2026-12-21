@@ -1,8 +1,8 @@
 ## 按项目查看
 
 - [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、对话压缩、工具执行与任务恢复
-- [RAGFlow](#ragflow) · 工作流导入、工具调用与并行输出
-- [Apache SkyWalking](#apache-skywalking) · 乱序采样下的瞬时速率、消息队列与数据库指标
+- [RAGFlow](#ragflow) · 工作流导入、会话恢复、知识库检索与并行输出
+- [Apache SkyWalking](#apache-skywalking) · AI 评估队列、乱序采样、消息队列与数据库指标
 - [AnythingLLM](#anythingllm) · 同名网页引用溯源、Excel 日期与 MBOX 邮件导入
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
 - [LangBot](#langbot) · 本地向量推理与聊天请求的并发处理
@@ -37,10 +37,13 @@
 
 　　[RAGFlow](https://github.com/infiniflow/ragflow) 可以把一批 PDF 等资料建成可问答的知识库。它解析文档，把内容切成片段，结合关键词和语义相似度找出相关原文，让读者能从答案回查出处。开发者还可以在画布上把检索、模型和工具连成工作流，用消息节点把结果发给用户。
 
-　　我主要修复了 **Agent 工作流从导入到执行**时遇到的问题。导入只有组件定义的工作流时，画布能根据父子关系还原循环分组，调试接口也能读到组件参数。运行时，消息节点可以按序号读取工具调用，多个并行节点可以复用同一次 Agent 执行的结果。我还让 Wikipedia 工具区分查询失败与没有匹配结果，并让兼容 OpenAI 的接口分开返回推理过程和最终答案。
+　　我主要改进了 **Agent 工作流的执行与恢复**。导入时，画布能还原循环分组，调试接口能读到组件参数。运行时，每轮迭代可以用当前项生成检索词，取消知识库树形导航查询后，工具也不会把部分命中当作成功结果返回。继续使用修改过的草稿时，系统会先核对历史变量的类型。我还修复了消息节点无法读取工具调用、并行节点重复执行 Agent、Wikipedia 查询失败却返回空结果，以及推理内容混入最终答案等问题。
 
 | 已合并的 PR |
 | --- |
+| **取消知识库查询后停止后续检索**<br>　　树形导航工具在查询第二个知识库时收到取消信号，仍可能把第一个库的命中结果当作成功结果返回。现在每次搜索、内容召回、读取聚类或子节点前，以及最终返回前，工具都会检查调用方的 `ctx.Err()`。回归测试用模拟服务确认，调用方取消或超时会得到相应错误和空输出。若只是后端单次查询超时，调用方仍在等待，工具可以继续尝试内容召回。<br>🟣&nbsp;Merged · [PR #23993](https://github.com/infiniflow/ragflow/pull/23993) · [Issue #23986](https://github.com/infiniflow/ragflow/issues/23986) |
+| **避免旧会话覆盖草稿中已改类型的数组**<br>　　草稿把站点列表从城市名改成含 `city` 字段的对象后，旧会话仍会写回字符串，导致模板读不到城市。两种数组经 JSON 解码后都是 `[]any`，只比较外层类型无法区分。现在未锁定版本的会话恢复变量时，会按草稿声明逐项检查。测试确认，只要一项类型不符，就保留整组默认值。空数组没有元素可供判断，仍可恢复。<br>🟣&nbsp;Merged · [PR #23990](https://github.com/infiniflow/ragflow/pull/23990) · [Issue #23987](https://github.com/infiniflow/ragflow/issues/23987) |
+| **让批量检索为每一项生成正确的查询词**<br>　　给查询模板加一条 Jinja 注释后，原本不同的两次检索都只发出了 `route-`。含注释或过滤器的模板由 Gonja 渲染，原先没有传入当前迭代的值和序号。现在仅在迭代绑定生效时，将它们以 `item` 和 `index` 传给模板。本地工作流测试用内存检索服务记录请求，确认带注释的模板分别发出 `route-rail` 和 `route-bus`，序号和大写过滤器也能正确生效。<br>🟣&nbsp;Merged · [PR #23982](https://github.com/infiniflow/ragflow/pull/23982) · [Issue #23976](https://github.com/infiniflow/ragflow/issues/23976) |
 | **导入工作流时保留循环和批量迭代的分组**<br>　　导入文件只有组件定义、没有画布图时，重建过程丢掉了父子关系，导致循环无法编译，或让本应等整批处理完才发送的消息提前执行。现在按组件的 `parent_id` 先生成父节点，再把分组关系写回画布和组件。运行前合并循环起点时，也能直接读取刚生成的下游节点列表。回归测试从示例文件中移除画布图，验证重建后的分组与原图一致，两种循环都保留了下游连接。<br>🟣&nbsp;Merged · [PR #23979](https://github.com/infiniflow/ragflow/pull/23979) · [Issue #23974](https://github.com/infiniflow/ragflow/issues/23974) |
 | **让消息节点在恢复前后都能读到工具调用**<br>　　消息节点按序号读取第一项工具的名称时，当轮执行会报找不到变量，从检查点恢复后却能成功。原始输出是 Go 的对象列表，经过 JSON 序列化再恢复后才变成解析器认识的通用列表。两种列表现在共用同一套索引逻辑，完整解析下标并检查范围。测试确认两条路径都能读取 `.0.name`，也都拒绝把 `.0abc` 当作第零项。<br>🟣&nbsp;Merged · [PR #23891](https://github.com/infiniflow/ragflow/pull/23891) · [Issue #23890](https://github.com/infiniflow/ragflow/issues/23890) |
 | **区分 Wikipedia 查询失败和没有匹配结果**<br>　　MediaWiki 可能在 HTTP 200 的响应里返回错误。工具原先只读取页面列表，把查询失败也当成了零条结果。现在先检查响应顶层的 `error`，把错误码和原因交给 Agent。用本地模拟响应验证时，查询失败会明确报错，正常的空结果和仅含非致命警告的响应仍能成功返回。<br>🟣&nbsp;Merged · [PR #23889](https://github.com/infiniflow/ragflow/pull/23889) · [Issue #23888](https://github.com/infiniflow/ragflow/issues/23888) |
@@ -54,10 +57,11 @@
 
 　　[Apache SkyWalking](https://github.com/apache/skywalking) 帮助开发者监控分布式系统。一次请求经过多个服务时，开发者可以沿调用链找到最耗时的环节，再对照同一时段的消息队列和数据库指标排查原因。
 
-　　我在 **指标计算引擎和采集规则**两处修复了统计偏差。计算瞬时速率时，迟到的样本不再覆盖较新的计数。处理 OpenTelemetry 指标时，我修正了 RabbitMQ 消息重投导致的重复计数，也补上了 Kafka 副本拉取请求和 PostgreSQL 事务中止后的空闲会话。
+　　我修复了 **AI 评估任务排队和监控指标计算**中的问题。多个分区现在共用同一个等待上限，已取出但还没开始评估的任务也计入其中。计算瞬时速率时，迟到的样本不再覆盖较新的计数。处理 OpenTelemetry 指标时，我修正了 RabbitMQ 消息重投导致的重复计数，也补上了 Kafka 副本拉取请求和 PostgreSQL 事务中止后的空闲会话。
 
 | 已合并的 PR |
 | --- |
+| **让多个分区共用 AI 评估队列的等待上限**<br>　　队列把容量分给各个分区时分别向上取整，配置最多等待 100 个任务，8 个分区却能排下 104 个。现在任务去重后需先取得共享信号量的一个名额。入队失败就归还名额并清除去重记录，入队成功则等到该任务开始评估时才释放名额。用本地模拟评估器阻塞执行时，等待任务数从 104 降到 100。即使消费者一次取出整批任务，尚未开始的任务仍占用名额。<br>🟣&nbsp;Merged · [PR #14355](https://github.com/apache/skywalking/pull/14355) · [Issue #14353](https://github.com/apache/skywalking/issues/14353) |
 | **避免迟到的采样点拉低下一次瞬时速率**<br>　　收到较早的计数样本时，`irate()` 当次返回零，却把计算下一次速率的基准也退回了过去。现在 `CounterWindow` 按时间序列原子更新基准，只接受时间戳相同或更新的样本。测试依次送入第 20、10、30 秒的计数 200、180、300，最后一次按第 20 秒到第 30 秒的增量计算，结果从每秒 6 次修正为 10 次。<br>🟣&nbsp;Merged · [PR #14352](https://github.com/apache/skywalking/pull/14352) · [Issue #14351](https://github.com/apache/skywalking/issues/14351) |
 | **修正 RabbitMQ 节点的消息投递速率**<br>　　原来的规则把四类投递次数相加，再加上其中已经包含的重投次数，导致同一次重投被算了两次。只删掉重投这一项，又会漏掉四类计数没有覆盖的 AMQP 1.0 和 Stream 投递。现在按集群和节点汇总各协议的投递总计数 `rabbitmq_global_messages_delivered_total`，再计算最近一分钟的每秒速率。模拟测试中，每秒 9 次投递里有 1 次重投，统计结果仍为每秒 9 次。只有 Stream 流量时测得每秒 3 次，AMQP 0-9-1 和 1.0 并用时测得每秒 12 次。<br>🟣&nbsp;Merged · [PR #14349](https://github.com/apache/skywalking/pull/14349) · [Issue #14344](https://github.com/apache/skywalking/issues/14344) |
 | **单独显示 Kafka 副本拉取请求的速率**<br>　　Kafka 的请求速率图能显示消费者拉取数据的频率，却看不到副本同步时的拉取频率。原来的规则在计算速率前就过滤掉了 `FetchFollower`。将它加入筛选条件后，规则继续按请求类型分别计算速率。回归测试使用相隔 60 秒的两组模拟计数，副本拉取和消费者拉取分别为每秒 3 次和 2 次，拉取总量保持每秒 5 次，没有重复计数。<br>🟣&nbsp;Merged · [PR #14346](https://github.com/apache/skywalking/pull/14346) · [Issue #14343](https://github.com/apache/skywalking/issues/14343) |
