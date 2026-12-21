@@ -75,6 +75,7 @@
 - **[Spring AI Alibaba](https://github.com/alibaba/spring-ai-alibaba)** · A Java framework for building AI agents and multi-agent workflows.
 - **[RAGFlow](https://github.com/infiniflow/ragflow)** · An open-source platform for building AI agents that answer questions using your documents.
 - **[Apache SkyWalking](https://github.com/apache/skywalking)** · A platform for monitoring and tracing distributed systems.
+- **[AnythingLLM](https://github.com/Mintplex-Labs/anything-llm)** · An AI workspace for chatting with documents and automating tasks with agents.
 - **[Haystack Core Integrations](https://github.com/deepset-ai/haystack-core-integrations)** · Python packages that connect Haystack to models, vector databases, and tools.
 
 [**查看已合并的开源贡献**](docs/contributions/README.md)

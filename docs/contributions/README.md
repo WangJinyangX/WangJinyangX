@@ -1,18 +1,26 @@
 ## 按项目查看
 
-- [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、上下文限制与任务恢复
+- [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、对话压缩、工具执行与任务恢复
 - [RAGFlow](#ragflow) · 并行输出与推理内容分离
-- [Apache SkyWalking](#apache-skywalking) · Kafka 副本拉取请求速率与 PostgreSQL 空闲会话统计
+- [Apache SkyWalking](#apache-skywalking) · RabbitMQ 消息投递速率、Kafka 副本拉取请求速率与 PostgreSQL 空闲会话统计
+- [AnythingLLM](#anythingllm) · 同名网页引用溯源、Excel 日期与 MBOX 邮件导入
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
 
 <h2 align="center">Spring AI Alibaba</h2>
 
 　　[Spring AI Alibaba](https://github.com/alibaba/spring-ai-alibaba) 是用 Java 构建智能助手和工作流的框架。以订单助手为例，它可能先调用工具查订单，再等待用户确认，最后执行下一步。框架用 Agent 协调模型与工具，用图中的节点和分支安排执行顺序，并把中间状态存为检查点，让任务暂停后能从原处继续。
 
-　　我主要参与了**模型调用与 Agent 执行机制**的改进，修复了重试绕过调用上限、上下文超限后选错备用模型等问题。工作流方面，我完善了循环逐轮暂停和工具调用超限后的对话恢复机制，也解决了同一会话中并发请求互相覆盖消息的问题。
+　　我主要改进了 **Agent 执行与对话恢复**机制。模型重试时，框架会逐次核对调用额度，遇到上下文超限就停止重试。压缩长对话时，框架会保留含有图片的轮次，避免用不完整的摘要覆盖历史。我也修复了并行工具失败后仍写入状态、任务恢复时误删早先的工具结果，以及同一会话的并发请求互相覆盖消息等问题。
 
 | 已合并的 PR |
 | --- |
+| **避免用未完成的摘要替换对话历史**<br>　　摘要模型因长度限制提前停止时，仍可能返回一段文字。框架原先只要读到非空文本，就可能用半截摘要替换完整的工具调用和结果。现在框架在采用摘要前检查所选结果的结束原因和工具调用。遇到明确的截断、过滤或工具调用信号时，普通摘要流程保留原消息，检查点压缩沿用上次的摘要和范围。回归测试还验证了另一条候选被过滤时，选中的完整摘要仍然有效。<br>🟣&nbsp;Merged · [PR #5259](https://github.com/alibaba/spring-ai-alibaba/pull/5259) · [Issue #5258](https://github.com/alibaba/spring-ai-alibaba/issues/5258) |
+| **压缩长对话后仍能继续追问早先的图片**<br>　　用户追问先前上传的图片时，检查点里还存着原图，模型却只看得到根据图注生成的摘要。现在框架保留含媒体或非文本工具结果的完整轮次，把前后的纯文本分段压缩。每次准备模型输入时最多生成一段摘要，仅在输入确实缩短时更新检查点。本地测试重新打开文件中的检查点后，图片和各段摘要仍按原顺序出现在模型输入中。媒体本身过多时，输入仍可能超出模型窗口。<br>🟣&nbsp;Merged · [PR #5253](https://github.com/alibaba/spring-ai-alibaba/pull/5253) · [Issue #5252](https://github.com/alibaba/spring-ai-alibaba/issues/5252) |
+| **恢复一批工具调用时保留早先的相同结果**<br>　　如果两轮工具调用的编号和结果恰好相同，框架恢复后一批调用时会按哈希值删掉第一条匹配的回复，导致早先的请求失去对应结果。现在框架给当前批次的临时回复分配独立的历史消息 ID，恢复时只替换这条回复，按调用顺序写入完整结果。串行和并行测试都从文件检查点恢复，确认下一次模型请求保留了早先的回复，当前批次的结果也没有重复。<br>🟣&nbsp;Merged · [PR #5257](https://github.com/alibaba/spring-ai-alibaba/pull/5257) · [Issue #5256](https://github.com/alibaba/spring-ai-alibaba/issues/5256) |
+| **防止失败或超时的工具调用改写 Agent 状态**<br>　　并行工具超时后，旧回调可能在重试成功后才写入共享状态。即使清空过共享数据，迟到的写入仍会混入最终结果。现在每次尝试都单独暂存更新。框架只保留成功且未取消的尝试所写的数据，等拦截器返回非错误结果、确认任务没有暂停后再合并。回归测试让超时回调在重试后写入，最终状态保留了重试结果，没有混入旧值。隔离范围限于 Agent 状态，工具已经执行的外部操作不会回滚。<br>🟣&nbsp;Merged · [PR #5249](https://github.com/alibaba/spring-ai-alibaba/pull/5249) · [Issue #5248](https://github.com/alibaba/spring-ai-alibaba/issues/5248) |
+| **识别被包装的超限异常，避免重试耗尽额度**<br>　　流式请求因上下文超限被拒绝后，外层组件又包装了异常。重试拦截器没能识别原始原因，重复发送相同请求，甚至会用额度耗尽的错误掩盖最初的拒绝。现在同步调用和流式首段输出前的重试都会先沿异常链查找上下文或调用次数超限的异常，找到就直接传回。模拟模型的流式测试中，调用从 3 次降至 1 次，调用方仍能查到原始拒绝原因。<br>🟣&nbsp;Merged · [PR #5255](https://github.com/alibaba/spring-ai-alibaba/pull/5255) · [Issue #5254](https://github.com/alibaba/spring-ai-alibaba/issues/5254) |
+| **请求取消后不再调用备用模型**<br>　　异步任务把取消异常包在另一层错误里时，框架会把取消当成普通故障，甚至把备用模型的答案当作成功结果返回。现在 `ModelFallbackInterceptor` 选择备用模型前会检查整条异常链，发现 `CancellationException` 就向调用方传回原来的错误。本地测试取消了仍在等待的模型请求，同步和流式两种调用都能收到取消信号，备用模型调用次数均为零。<br>🟣&nbsp;Merged · [PR #5251](https://github.com/alibaba/spring-ai-alibaba/pull/5251) · [Issue #5250](https://github.com/alibaba/spring-ai-alibaba/issues/5250) |
+| **避免异步工具超时测试占用公共线程池**<br>　　模拟慢工具的测试已经结束，休眠任务却仍占着公共线程池，后续测试的异步写入因此超时。测试改用可控的 `CompletableFuture` 模拟等待，并在并行用例结束时释放等待中的线程。异步写入和并发调用使用测试专属的线程池，用完即关闭。本地按固定顺序回放 17 个用例，修复前有 2 个失败，修复后在 3 个和 4 个可用处理器下各连续通过 3 轮。此次只改测试，生产逻辑和超时值保持不变。<br>🟣&nbsp;Merged · [PR #5261](https://github.com/alibaba/spring-ai-alibaba/pull/5261) · [Issue #5260](https://github.com/alibaba/spring-ai-alibaba/issues/5260) |
 | **消除系统语言对待办状态解析的影响**<br>　　待办工具能在英语环境下识别 `in_Progress`，换成土耳其语却报“未知状态”。`TodoStatus.fromValue` 按 JVM 默认语言将状态名转成大写，土耳其语中的 `i` 会变成带点的 `İ`，和枚举名中的 `I` 不匹配。改用 `toUpperCase(Locale.ROOT)` 后，状态转换不再受系统语言影响。用同一份 JSON 调用已注册的工具，两种环境下都能保存 `IN_PROGRESS`，未知状态仍会报错。<br>🟣&nbsp;Merged · [PR #5245](https://github.com/alibaba/spring-ai-alibaba/pull/5245) · [Issue #5244](https://github.com/alibaba/spring-ai-alibaba/issues/5244) |
 | **上下文超限时只选择有明确预算的备用模型**<br>　　主模型拒绝过长的输入后，流式调用可能选中没有配置上下文预算的备用模型。流式处理有时会把超限异常包在另一层错误里，原来的判断只看最外层。`ModelFallbackInterceptor` 现在沿异常链查找 `ContextWindowExceededException`，确认超限后跳过没有独立预算的候选模型。回归测试中，同步和流式调用都只选中了配置了预算的备用模型。<br>🟣&nbsp;Merged · [PR #5243](https://github.com/alibaba/spring-ai-alibaba/pull/5243) · [Issue #5242](https://github.com/alibaba/spring-ai-alibaba/issues/5242) |
 | **流式重试遇到上下文超限时立即停止**<br>　　流式请求在输出首段内容前失败，重试时又遇到上下文超限，框架却继续尝试，最后只报了一个笼统的错误。原来的检查只处理流中返回的异常，漏掉了启动重试时直接抛出的异常。将检查移到共用的 `retryStreamingModelCall` 入口后，上下文超限和调用次数用尽都会立即终止重试。即使测试允许重试所有错误，处理函数也只执行了两次，调用方收到了原始异常。<br>🟣&nbsp;Merged · [PR #5241](https://github.com/alibaba/spring-ai-alibaba/pull/5241) · [Issue #5240](https://github.com/alibaba/spring-ai-alibaba/issues/5240) |
@@ -41,12 +49,27 @@
 
 　　[Apache SkyWalking](https://github.com/apache/skywalking) 帮助开发者监控分布式系统。一次请求经过多个服务时，开发者可以沿调用链找到最耗时的环节，再对照同一时段的消息队列和数据库指标排查原因。
 
-　　我修复了 SkyWalking 处理 **OpenTelemetry 指标**时漏计 Kafka 副本拉取请求和 PostgreSQL 空闲会话的问题，并用模拟数据运行项目自带的指标分析规则，验证修复后的统计结果。
+　　我修复了三处 **OpenTelemetry 指标统计**问题。RabbitMQ 的投递统计会把重投的消息算两次，Kafka 和 PostgreSQL 的指标则分别漏掉了副本拉取请求和事务中止后的空闲会话。我用模拟数据运行项目自带的指标分析规则，验证修复后的统计结果。
 
 | 已合并的 PR |
 | --- |
+| **修正 RabbitMQ 节点的消息投递速率**<br>　　原来的规则把四类投递次数相加，再加上其中已经包含的重投次数，导致同一次重投被算了两次。只删掉重投这一项，又会漏掉四类计数没有覆盖的 AMQP 1.0 和 Stream 投递。现在按集群和节点汇总各协议的投递总计数 `rabbitmq_global_messages_delivered_total`，再计算最近一分钟的每秒速率。模拟测试中，每秒 9 次投递里有 1 次重投，统计结果仍为每秒 9 次。只有 Stream 流量时测得每秒 3 次，AMQP 0-9-1 和 1.0 并用时测得每秒 12 次。<br>🟣&nbsp;Merged · [PR #14349](https://github.com/apache/skywalking/pull/14349) · [Issue #14344](https://github.com/apache/skywalking/issues/14344) |
 | **单独显示 Kafka 副本拉取请求的速率**<br>　　Kafka 的请求速率图能显示消费者拉取数据的频率，却看不到副本同步时的拉取频率。原来的规则在计算速率前就过滤掉了 `FetchFollower`。将它加入筛选条件后，规则继续按请求类型分别计算速率。回归测试使用相隔 60 秒的两组模拟计数，副本拉取和消费者拉取分别为每秒 3 次和 2 次，拉取总量保持每秒 5 次，没有重复计数。<br>🟣&nbsp;Merged · [PR #14346](https://github.com/apache/skywalking/pull/14346) · [Issue #14343](https://github.com/apache/skywalking/issues/14343) |
 | **补计 PostgreSQL 事务中止后的空闲会话**<br>　　服务和实例两级指标都漏掉了状态为 `idle in transaction (aborted)` 的会话。正则表达式把括号当作分组符，匹配不到状态名中的括号。两处筛选规则改用 `[(]aborted[)]` 匹配原文后，在包含六种状态的模拟数据中，两级统计都从 120 个会话增加到 127 个，补回了漏掉的 7 个，活跃会话等其他状态仍被排除。<br>🟣&nbsp;Merged · [PR #14345](https://github.com/apache/skywalking/pull/14345) · [Issue #14342](https://github.com/apache/skywalking/issues/14342) |
+
+[返回项目目录](#按项目查看)<br><br>
+
+<h2 align="center">AnythingLLM</h2>
+
+　　[AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) 让用户在工作区里围绕自己的资料提问。用户可以导入文档和邮件，从回答中的引用回到原文，也可以让 Agent 将数据整理成 Excel 文件。
+
+　　我修复了**同名网页的引用分组**，让每段引文都能对应到正确的页面。我还修正了 Agent 生成 Excel 文件时的日期偏移问题，并让邮件转换器在没有提取到任何可读正文时明确报告失败。
+
+| 已合并的 PR |
+| --- |
+| **让同名网页的引用分别指向各自的原文**<br>　　引用列表原先只按标题分组。用欧洲站和美国站同名的退货政策页做测试时，两个页面的三个片段都指向欧洲站。桌面端和移动端共用的 `combineLikeSources` 现在按标题和来源分组，优先取片段的 `chunkSource`，缺失时用文档 URL，两者都没有的旧记录仍按标题归组。浏览器中的模拟测试显示，两端都把欧洲站的两个片段归在一起，美国站的一个片段单独列出，各自链接到对应的页面。<br>🟣&nbsp;Merged · [PR #7792](https://github.com/Mintplex-Labs/anything-llm/pull/7792) · [Issue #7791](https://github.com/Mintplex-Labs/anything-llm/issues/7791) |
+| **避免 Agent 生成的 Excel 日期提前一天**<br>　　在上海时区，`2026-12-20` 导出后日期正确，`2026/12/20` 却显示为前一天。工具把后一种写法解析为本地午夜，ExcelJS 按 UTC 时间戳换算日期时就落到了前一天。现在 `calendarDate` 统一以 UTC 午夜构造并校验纯日期，保留原有的日月顺序设置。本地分别在上海和洛杉矶时区写入并回读工作簿，测试中的不同写法都保留了原日期。<br>🟣&nbsp;Merged · [PR #7798](https://github.com/Mintplex-Labs/anything-llm/pull/7798) · [Issue #7796](https://github.com/Mintplex-Labs/anything-llm/issues/7796) |
+| **MBOX 邮件全部没有可读正文时明确报告失败**<br>　　导入邮件归档时，转换器会跳过没有可读正文的邮件，但只要解析出邮件就返回成功，即使没有生成任何可供索引的文档。现在 `asMbox` 在转换结束后检查文档列表，列表为空就返回失败并说明原因。本地测试中，两组空结果样例都返回了明确错误。空白邮件和有正文的邮件混在一起时，转换器仍会为有正文的那封邮件生成一份文档。<br>🟣&nbsp;Merged · [PR #7799](https://github.com/Mintplex-Labs/anything-llm/pull/7799) · [Issue #7797](https://github.com/Mintplex-Labs/anything-llm/issues/7797) |
 
 [返回项目目录](#按项目查看)<br><br>
 
