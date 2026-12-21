@@ -1,10 +1,11 @@
 ## 按项目查看
 
 - [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、对话压缩、工具执行与任务恢复
-- [RAGFlow](#ragflow) · 并行输出与推理内容分离
-- [Apache SkyWalking](#apache-skywalking) · RabbitMQ 消息投递速率、Kafka 副本拉取请求速率与 PostgreSQL 空闲会话统计
+- [RAGFlow](#ragflow) · 工作流导入、工具调用与并行输出
+- [Apache SkyWalking](#apache-skywalking) · 乱序采样下的瞬时速率、消息队列与数据库指标
 - [AnythingLLM](#anythingllm) · 同名网页引用溯源、Excel 日期与 MBOX 邮件导入
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
+- [LangBot](#langbot) · 本地向量推理与聊天请求的并发处理
 
 <h2 align="center">Spring AI Alibaba</h2>
 
@@ -36,10 +37,14 @@
 
 　　[RAGFlow](https://github.com/infiniflow/ragflow) 可以把一批 PDF 等资料建成可问答的知识库。它解析文档，把内容切成片段，结合关键词和语义相似度找出相关原文，让读者能从答案回查出处。开发者还可以在画布上把检索、模型和工具连成工作流，用消息节点把结果发给用户。
 
-　　我在 RAGFlow 中修复了两个与 **Agent 输出**有关的问题。并行的消息节点引用同一个 Agent 时，可以共用一次执行的结果，避免重复调用模型。兼容 OpenAI 的接口也能将推理过程和最终答案分开返回。
+　　我主要修复了 **Agent 工作流从导入到执行**时遇到的问题。导入只有组件定义的工作流时，画布能根据父子关系还原循环分组，调试接口也能读到组件参数。运行时，消息节点可以按序号读取工具调用，多个并行节点可以复用同一次 Agent 执行的结果。我还让 Wikipedia 工具区分查询失败与没有匹配结果，并让兼容 OpenAI 的接口分开返回推理过程和最终答案。
 
 | 已合并的 PR |
 | --- |
+| **导入工作流时保留循环和批量迭代的分组**<br>　　导入文件只有组件定义、没有画布图时，重建过程丢掉了父子关系，导致循环无法编译，或让本应等整批处理完才发送的消息提前执行。现在按组件的 `parent_id` 先生成父节点，再把分组关系写回画布和组件。运行前合并循环起点时，也能直接读取刚生成的下游节点列表。回归测试从示例文件中移除画布图，验证重建后的分组与原图一致，两种循环都保留了下游连接。<br>🟣&nbsp;Merged · [PR #23979](https://github.com/infiniflow/ragflow/pull/23979) · [Issue #23974](https://github.com/infiniflow/ragflow/issues/23974) |
+| **让消息节点在恢复前后都能读到工具调用**<br>　　消息节点按序号读取第一项工具的名称时，当轮执行会报找不到变量，从检查点恢复后却能成功。原始输出是 Go 的对象列表，经过 JSON 序列化再恢复后才变成解析器认识的通用列表。两种列表现在共用同一套索引逻辑，完整解析下标并检查范围。测试确认两条路径都能读取 `.0.name`，也都拒绝把 `.0abc` 当作第零项。<br>🟣&nbsp;Merged · [PR #23891](https://github.com/infiniflow/ragflow/pull/23891) · [Issue #23890](https://github.com/infiniflow/ragflow/issues/23890) |
+| **区分 Wikipedia 查询失败和没有匹配结果**<br>　　MediaWiki 可能在 HTTP 200 的响应里返回错误。工具原先只读取页面列表，把查询失败也当成了零条结果。现在先检查响应顶层的 `error`，把错误码和原因交给 Agent。用本地模拟响应验证时，查询失败会明确报错，正常的空结果和仅含非致命警告的响应仍能成功返回。<br>🟣&nbsp;Merged · [PR #23889](https://github.com/infiniflow/ragflow/pull/23889) · [Issue #23888](https://github.com/infiniflow/ragflow/issues/23888) |
+| **恢复导入后缺失的组件输入表单**<br>　　保存缺少画布图的工作流时，系统会把组件名称和参数直接写在组件上，表单和调试接口却只从嵌套的 `obj` 中读取。现在这两个接口在没有 `obj` 时读取平铺字段，也能找到嵌套的 Agent。回归测试确认表单接口重新返回 `query` 输入项，已保存的参数格式错误时，调试接口会在创建组件前报错。<br>🟣&nbsp;Merged · [PR #23887](https://github.com/infiniflow/ragflow/pull/23887) · [Issue #23886](https://github.com/infiniflow/ragflow/issues/23886) |
 | **把推理过程和最终答案分开返回**<br>　　兼容 OpenAI 的接口曾把推理草稿 `draft` 和答案 `42` 拼成 `draft42` 返回给客户端。原先，接口直接读取消息正文，忽略了标明推理起止位置的事件。流式和非流式响应现在共用 `openAICompatDecoder`，根据标记和独立的推理字段区分两类内容，分别写入 `reasoning_content` 和 `content`。解析结构化输出时，JSON 字符串里的 `<think>` 会按原文保留。本地模拟测试中，两种模式的答案字段都只包含 `42`。<br>🟣&nbsp;Merged · [PR #23767](https://github.com/infiniflow/ragflow/pull/23767) · [Issue #23740](https://github.com/infiniflow/ragflow/issues/23740) |
 | **两个并行输出共享一次 Agent 执行**<br>　　工作流末尾的两个消息节点各自调用 `Open` 读取同一个 Agent 的输出，原先会触发两次执行，甚至拿到不同的答案。引入 Go 的 `sync.Once` 后，Agent 在首次读取时才执行，后续节点直接复用这次执行的结果或错误。共享范围仅限本次工作流运行。本地模拟测试中，模型请求从 2 次降至 1 次。为避免片段交错，共享结果的节点等整条消息生成后再发送，单个节点仍可逐段输出。<br>🟣&nbsp;Merged · [PR #23717](https://github.com/infiniflow/ragflow/pull/23717) · [Issue #23705](https://github.com/infiniflow/ragflow/issues/23705) |
 
@@ -49,10 +54,11 @@
 
 　　[Apache SkyWalking](https://github.com/apache/skywalking) 帮助开发者监控分布式系统。一次请求经过多个服务时，开发者可以沿调用链找到最耗时的环节，再对照同一时段的消息队列和数据库指标排查原因。
 
-　　我修复了三处 **OpenTelemetry 指标统计**问题。RabbitMQ 的投递统计会把重投的消息算两次，Kafka 和 PostgreSQL 的指标则分别漏掉了副本拉取请求和事务中止后的空闲会话。我用模拟数据运行项目自带的指标分析规则，验证修复后的统计结果。
+　　我在 **指标计算引擎和采集规则**两处修复了统计偏差。计算瞬时速率时，迟到的样本不再覆盖较新的计数。处理 OpenTelemetry 指标时，我修正了 RabbitMQ 消息重投导致的重复计数，也补上了 Kafka 副本拉取请求和 PostgreSQL 事务中止后的空闲会话。
 
 | 已合并的 PR |
 | --- |
+| **避免迟到的采样点拉低下一次瞬时速率**<br>　　收到较早的计数样本时，`irate()` 当次返回零，却把计算下一次速率的基准也退回了过去。现在 `CounterWindow` 按时间序列原子更新基准，只接受时间戳相同或更新的样本。测试依次送入第 20、10、30 秒的计数 200、180、300，最后一次按第 20 秒到第 30 秒的增量计算，结果从每秒 6 次修正为 10 次。<br>🟣&nbsp;Merged · [PR #14352](https://github.com/apache/skywalking/pull/14352) · [Issue #14351](https://github.com/apache/skywalking/issues/14351) |
 | **修正 RabbitMQ 节点的消息投递速率**<br>　　原来的规则把四类投递次数相加，再加上其中已经包含的重投次数，导致同一次重投被算了两次。只删掉重投这一项，又会漏掉四类计数没有覆盖的 AMQP 1.0 和 Stream 投递。现在按集群和节点汇总各协议的投递总计数 `rabbitmq_global_messages_delivered_total`，再计算最近一分钟的每秒速率。模拟测试中，每秒 9 次投递里有 1 次重投，统计结果仍为每秒 9 次。只有 Stream 流量时测得每秒 3 次，AMQP 0-9-1 和 1.0 并用时测得每秒 12 次。<br>🟣&nbsp;Merged · [PR #14349](https://github.com/apache/skywalking/pull/14349) · [Issue #14344](https://github.com/apache/skywalking/issues/14344) |
 | **单独显示 Kafka 副本拉取请求的速率**<br>　　Kafka 的请求速率图能显示消费者拉取数据的频率，却看不到副本同步时的拉取频率。原来的规则在计算速率前就过滤掉了 `FetchFollower`。将它加入筛选条件后，规则继续按请求类型分别计算速率。回归测试使用相隔 60 秒的两组模拟计数，副本拉取和消费者拉取分别为每秒 3 次和 2 次，拉取总量保持每秒 5 次，没有重复计数。<br>🟣&nbsp;Merged · [PR #14346](https://github.com/apache/skywalking/pull/14346) · [Issue #14343](https://github.com/apache/skywalking/issues/14343) |
 | **补计 PostgreSQL 事务中止后的空闲会话**<br>　　服务和实例两级指标都漏掉了状态为 `idle in transaction (aborted)` 的会话。正则表达式把括号当作分组符，匹配不到状态名中的括号。两处筛选规则改用 `[(]aborted[)]` 匹配原文后，在包含六种状态的模拟数据中，两级统计都从 120 个会话增加到 127 个，补回了漏掉的 7 个，活跃会话等其他状态仍被排除。<br>🟣&nbsp;Merged · [PR #14345](https://github.com/apache/skywalking/pull/14345) · [Issue #14342](https://github.com/apache/skywalking/issues/14342) |
@@ -82,5 +88,17 @@
 | 已合并的 PR |
 | --- |
 | **恢复 Dragonfly 的向量检索评分**<br>　　使用 Valkey 检索组件查询 Dragonfly 2.1.0 时，文档能正常返回，评分却是 `None`。检索器在 `FT.SEARCH` 中给距离字段 `__vector_score` 起了别名 `score`，Dragonfly 会省略这个带别名的字段。构造查询时去掉 `ReturnField` 的别名参数，原有解析器就能按原字段名取值。在 Dragonfly 和 Valkey 上实测同步与异步查询，评分均正常返回，包括精确匹配时为 0 的 L2 距离。[评分修复](https://github.com/deepset-ai/haystack-core-integrations/releases/tag/integrations%2Fvalkey-v1.1.2)已随 [valkey-haystack 1.1.2](https://pypi.org/project/valkey-haystack/1.1.2/) 发布。<br>🟣&nbsp;Merged · [PR #4470](https://github.com/deepset-ai/haystack-core-integrations/pull/4470) |
+
+[返回项目目录](#按项目查看)<br><br>
+
+<h2 align="center">LangBot</h2>
+
+　　[LangBot](https://github.com/langbot-app/LangBot) 可以把 AI 助手接入微信、飞书和 Discord 等聊天平台。团队可以让助手根据内部文档回答问题，也可以直接和它对话。使用本地向量模型时，助手会把文本转换成向量，用来查找语义相近的资料。
+
+　　我修复了**本地向量推理阻塞其他对话**的问题。Chroma 和 SeekDB 共用一个专门的工作线程，聊天请求可以在推理期间继续处理。每个工作区能占用的任务名额也有上限，防止反复提交和取消请求挤满队列。
+
+| 已合并的 PR |
+| --- |
+| **生成文本向量时，其他对话也能及时响应**<br>　　本地推理和向量转换原先同步占用事件循环，连无需检索的对话也得等。移到单独的线程串行执行后，每个工作区最多占用 4 个名额。调用方取消请求时，排队的任务等到出队才释放名额并跳过推理，已经开始的任务则等执行结束再释放。用 Chroma 的真实 MiniLM 模型和本地模拟对话服务做了 101 次对照，推理结束前收到回复的次数从 0 次增至 101 次，向量值和顺序保持一致。<br>🟣&nbsp;Merged · [PR #3791](https://github.com/langbot-app/LangBot/pull/3791) · [Issue #3789](https://github.com/langbot-app/LangBot/issues/3789) |
 
 [返回项目目录](#按项目查看)

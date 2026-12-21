@@ -77,6 +77,7 @@
 - **[Apache SkyWalking](https://github.com/apache/skywalking)** · A platform for monitoring and tracing distributed systems.
 - **[AnythingLLM](https://github.com/Mintplex-Labs/anything-llm)** · An AI workspace for chatting with documents and automating tasks with agents.
 - **[Haystack Core Integrations](https://github.com/deepset-ai/haystack-core-integrations)** · Python packages that connect Haystack to models, vector databases, and tools.
+- **[LangBot](https://github.com/langbot-app/LangBot)** · A platform for bringing AI assistants into chat apps like WeChat, Slack, and Discord.
 
 [**查看已合并的开源贡献**](docs/contributions/README.md)
 
