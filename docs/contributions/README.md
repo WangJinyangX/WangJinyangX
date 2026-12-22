@@ -1,11 +1,12 @@
 ## 按项目查看
 
 - [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、记忆与对话压缩、工具执行、任务路由与恢复
-- [RAGFlow](#ragflow) · 工作流导入、会话恢复、知识库检索与并行输出
-- [Apache SkyWalking](#apache-skywalking) · AI 评估采样与排队、乱序样本、消息队列与数据库指标
+- [RAGFlow](#ragflow) · 工作流导入、会话恢复、检索引用与并行输出
+- [Apache SkyWalking](#apache-skywalking) · AI 评估、Agent 会话记录、消息队列与数据库指标
 - [AnythingLLM](#anythingllm) · 工具调用上限、定时任务、网页引用、Excel 导出与邮件导入
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
 - [LangBot](#langbot) · 本地向量推理与聊天请求的并发处理
+- [Opik](#opik) · Haystack 并发追踪、LangGraph 审批提示与流式调用
 
 <h2 align="center">Spring AI Alibaba</h2>
 
@@ -43,10 +44,12 @@
 
 　　[RAGFlow](https://github.com/infiniflow/ragflow) 可以把一批 PDF 等资料建成可问答的知识库。它解析文档，把内容切成片段，结合关键词和语义相似度找出相关原文，让读者能从答案回查出处。开发者还可以在画布上把检索、模型和工具连成工作流，用消息节点把结果发给用户。
 
-　　我主要改进了 **Agent 工作流的执行与恢复**。导入时，画布能还原循环分组，调试接口能读到组件参数。运行时，每轮迭代可以用当前项生成检索词，取消知识库树形导航查询后，工具也不会把部分命中当作成功结果返回。继续使用修改过的草稿时，系统会先核对历史变量的类型。我还修复了消息节点无法读取工具调用、并行节点重复执行 Agent、Wikipedia 查询失败却返回空结果，以及推理内容混入最终答案等问题。
+　　我主要改进了 **Agent 工作流的执行与恢复**。导入工作流时，画布能还原循环分组和条件分支。执行检索时，Agent 可以用当前迭代项生成查询词，把答案引用的搜索结果关联到原文。我也修复了并行消息节点重复执行 Agent、旧会话覆盖已改类型的变量，以及推理内容混入最终答案等问题。
 
 | 已合并的 PR |
 | --- |
+| **让 Agent 的答案能引用搜索工具找到的原文**<br>　　混合、向量和 BM25 搜索已经把片段返回给模型，生成引用时却找不到来源。工具原先只返回 JSON，没有把命中传给引用环节。现在启用引用的顶层 Agent 会在本次调用内收集过滤后成功返回的片段，合并同一片段的不同摘录，再把答案实际引用的片段和对应文档计数写入画布。用固定检索数据测试时，三条候选中只有答案标注的那条出现在引用列表里，子 Agent 的搜索结果也没有混入。<br>🟣&nbsp;Merged · [PR #24021](https://github.com/infiniflow/ragflow/pull/24021) · [Issue #24019](https://github.com/infiniflow/ragflow/issues/24019) |
+| **保存画布时保留条件分支的去向**<br>　　导入只有组件定义的工作流时，后端把 `Switch` 的所有连线都接到默认出口 `start`。前端按分支出口保存时找不到目标，即使用户什么都没改，各条分支的去向也会被清空。现在生成画布时按原编号为每个条件和 `ELSE` 分别连线。回归测试确认，空分支不会改变后续编号，多个分支也能指向同一节点。此前已被清空的路由无法从这些连线中恢复。<br>🟣&nbsp;Merged · [PR #24024](https://github.com/infiniflow/ragflow/pull/24024) · [Issue #24022](https://github.com/infiniflow/ragflow/issues/24022) |
 | **取消知识库查询后停止后续检索**<br>　　树形导航工具在查询第二个知识库时收到取消信号，仍可能把第一个库的命中结果当作成功结果返回。现在每次搜索、内容召回、读取聚类或子节点前，以及最终返回前，工具都会检查调用方的 `ctx.Err()`。回归测试用模拟服务确认，调用方取消或超时会得到相应错误和空输出。若只是后端单次查询超时，调用方仍在等待，工具可以继续尝试内容召回。<br>🟣&nbsp;Merged · [PR #23993](https://github.com/infiniflow/ragflow/pull/23993) · [Issue #23986](https://github.com/infiniflow/ragflow/issues/23986) |
 | **避免旧会话覆盖草稿中已改类型的数组**<br>　　草稿把站点列表从城市名改成含 `city` 字段的对象后，旧会话仍会写回字符串，导致模板读不到城市。两种数组经 JSON 解码后都是 `[]any`，只比较外层类型无法区分。现在未锁定版本的会话恢复变量时，会按草稿声明逐项检查。测试确认，只要一项类型不符，就保留整组默认值。空数组没有元素可供判断，仍可恢复。<br>🟣&nbsp;Merged · [PR #23990](https://github.com/infiniflow/ragflow/pull/23990) · [Issue #23987](https://github.com/infiniflow/ragflow/issues/23987) |
 | **让批量检索为每一项生成正确的查询词**<br>　　给查询模板加一条 Jinja 注释后，原本不同的两次检索都只发出了 `route-`。含注释或过滤器的模板由 Gonja 渲染，原先没有传入当前迭代的值和序号。现在仅在迭代绑定生效时，将它们以 `item` 和 `index` 传给模板。本地工作流测试用内存检索服务记录请求，确认带注释的模板分别发出 `route-rail` 和 `route-bus`，序号和大写过滤器也能正确生效。<br>🟣&nbsp;Merged · [PR #23982](https://github.com/infiniflow/ragflow/pull/23982) · [Issue #23976](https://github.com/infiniflow/ragflow/issues/23976) |
@@ -63,10 +66,12 @@
 
 　　[Apache SkyWalking](https://github.com/apache/skywalking) 帮助开发者监控分布式系统。一次请求经过多个服务时，开发者可以沿调用链找到最耗时的环节，再对照同一时段的消息队列和数据库指标排查原因。
 
-　　我改进了 **AI 评估的采样和排队机制**。OTLP 和 Zipkin 在采样前会过滤已标明的非模型操作，避免把 Agent 的回答计入模型评分。各分区共用同一个等待上限，已取出但还没开始评估的任务也计入其中。计算瞬时速率时，迟到的样本不再覆盖较新的计数。处理 OpenTelemetry 指标时，我修正了 RabbitMQ 消息重投导致的重复计数，也补上了 Kafka 副本拉取请求和 PostgreSQL 事务中止后的空闲会话。
+　　我改进了 **AI 评估和 Agent 会话记录**。采样时过滤已知的非模型操作，排队时各分区共用等待上限，解析评估结果时跳过理由字段缺失或为 `null` 的评分。查看 Agent 会话时，读者也能分辨哪些内容被截断。我还修复了乱序样本影响瞬时速率、RabbitMQ 重投重复计数，以及 Kafka 和 PostgreSQL 部分指标漏计的问题。
 
 | 已合并的 PR |
 | --- |
+| **避免把缺少理由的评分计入模型指标**<br>　　评估模型没有给出打分理由时，解析器会把缺失或为 `null` 的字段转成空字符串，分数仍可能计入统计。现在 `EvaluationResultParser` 逐项检查 `value` 和 `reason`，跳过字段缺失或为 `null` 的结果，显式返回的空字符串仍按原有类型规则处理。模拟评估时，同一批里的有效布尔结果正常写入，缺少理由的分数没有计入指标。整批结果都无效时，系统返回 `INVALID_RESPONSE`。<br>🟣&nbsp;Merged · [PR #14370](https://github.com/apache/skywalking/pull/14370) · [Issue #14369](https://github.com/apache/skywalking/issues/14369) |
+| **在 Agent 会话中标明哪些内容未能完整保存**<br>　　会话记录显示改动了两个文件，却看不到文件列表，也没有说明原因。服务端关联工作区变更和工具执行记录时只传递数据，丢掉了内容状态。现在关联记录会保留 `truncated` 等标记。回归测试中，文件列表被截断后仍能查到文件数量和所属步骤。读取整条图文消息时，截图过大会标记为 `too_large` 并保留可读文字，单独读取文字块则不受影响。<br>🟣&nbsp;Merged · [PR #14366](https://github.com/apache/skywalking/pull/14366) · [Issue #14365](https://github.com/apache/skywalking/issues/14365) |
 | **避免把 Agent 改写后的答案计入模型评分**<br>　　Agent 可能改写模型的回答，却在 `invoke_agent` 和下层 `chat` 两条调用记录中填入同一个模型名。评估器原先可能把两份答案都算到该模型名下。现在 OTLP 和 Zipkin 在采样前复用模型调用指标的判断规则，排除已知的非模型操作，仍允许操作名缺失或未知的记录参与采样。用模拟评估器离线验证时，这对记录只触发了一次评估，同一条链路中两次独立的模型调用仍分别计分。<br>🟣&nbsp;Merged · [PR #14357](https://github.com/apache/skywalking/pull/14357) · [Issue #14356](https://github.com/apache/skywalking/issues/14356) |
 | **让多个分区共用 AI 评估队列的等待上限**<br>　　队列把容量分给各个分区时分别向上取整，配置最多等待 100 个任务，8 个分区却能排下 104 个。现在任务去重后需先取得共享信号量的一个名额。入队失败就归还名额并清除去重记录，入队成功则等到该任务开始评估时才释放名额。用本地模拟评估器阻塞执行时，等待任务数从 104 降到 100。即使消费者一次取出整批任务，尚未开始的任务仍占用名额。<br>🟣&nbsp;Merged · [PR #14355](https://github.com/apache/skywalking/pull/14355) · [Issue #14353](https://github.com/apache/skywalking/issues/14353) |
 | **避免迟到的采样点拉低下一次瞬时速率**<br>　　收到较早的计数样本时，`irate()` 当次返回零，却把计算下一次速率的基准也退回了过去。现在 `CounterWindow` 按时间序列原子更新基准，只接受时间戳相同或更新的样本。测试依次送入第 20、10、30 秒的计数 200、180、300，最后一次按第 20 秒到第 30 秒的增量计算，结果从每秒 6 次修正为 10 次。<br>🟣&nbsp;Merged · [PR #14352](https://github.com/apache/skywalking/pull/14352) · [Issue #14351](https://github.com/apache/skywalking/issues/14351) |
@@ -113,5 +118,19 @@
 | 已合并的 PR |
 | --- |
 | **生成文本向量时，其他对话也能及时响应**<br>　　本地推理和向量转换原先同步占用事件循环，连无需检索的对话也得等。移到单独的线程串行执行后，每个工作区最多占用 4 个名额。调用方取消请求时，排队的任务等到出队才释放名额并跳过推理，已经开始的任务则等执行结束再释放。用 Chroma 的真实 MiniLM 模型和本地模拟对话服务做了 101 次对照，推理结束前收到回复的次数从 0 次增至 101 次，向量值和顺序保持一致。<br>🟣&nbsp;Merged · [PR #3791](https://github.com/langbot-app/LangBot/pull/3791) · [Issue #3789](https://github.com/langbot-app/LangBot/issues/3789) |
+
+[返回项目目录](#按项目查看)<br><br>
+
+<h2 align="center">Opik</h2>
+
+　　当 AI 助手给出意外的答案时，开发者可以在 [Opik](https://github.com/comet-ml/opik) 中查看一次请求经过了哪些步骤，逐步核对模型输入、工具结果和最终回答。团队还可以用同一批样例评估不同版本的助手，比较回答质量。
+
+　　我修复了 **Python SDK 的调用链追踪**问题，让共用连接器的 Haystack 任务各自保留正确的追踪 ID，也让生成器结束后的调用仍归属原来的任务。在 LangGraph 的人工审批流程中，我还修正了追踪记录里的提示文字乱码。
+
+| 已合并的 PR |
+| --- |
+| **重复读取已结束的输出流后，后续调用仍归属原任务**<br>　　生成器已经耗尽，再读一次虽然不会返回新内容，却可能让后续调用变成根节点，甚至用它的结果覆盖外层函数的输出。追踪包装器重新进入了已结束的调用，退出时把仍在运行的外层调用也移出了栈。现在同步和异步包装器发现追踪已结束，就把操作直接交给原生成器。回归测试确认，再读一次后，后续调用仍挂在外层函数下，整条链路也保留了外层函数的返回值。<br>🟣&nbsp;Merged · [PR #10573](https://github.com/comet-ml/opik/pull/10573) · [Issue #10570](https://github.com/comet-ml/opik/issues/10570) |
+| **让 LangGraph 审批提示在追踪记录中正确显示**<br>　　用户看到的审批提示是 `Café`，追踪记录里却成了 `CafÃ©`。解析器还原换行等转义字符时，把 UTF-8 的每个字节都当成了独立字符。现在先用 `backslashreplace` 将非 ASCII 字符转成转义序列，再统一解码。测试覆盖了重音字母、中文、表情和反斜杠。在本地运行 LangGraph 的暂停与恢复流程时，整条链路和暂停节点记录的提示都与 LangGraph 返回的原文一致。<br>🟣&nbsp;Merged · [PR #10572](https://github.com/comet-ml/opik/pull/10572) · [Issue #10569](https://github.com/comet-ml/opik/issues/10569) |
+| **避免并发运行的 Haystack 任务拿到彼此的追踪 ID**<br>　　两个异步任务共用一个 `OpikConnector` 时，先开始的任务可能读到另一个任务的追踪 ID，退出时还会移除对方的调用记录。原先所有任务共用一个列表，现在用 `ContextVar` 为各自的执行上下文保存调用栈，只移除当前结束的调用，并跳过已在其他任务中结束的记录。离线测试让两个任务交错执行，各自取回了正确的 ID。在另一个任务中关闭异步流后，原任务也能回到父调用。<br>🟣&nbsp;Merged · [PR #10571](https://github.com/comet-ml/opik/pull/10571) · [Issue #10568](https://github.com/comet-ml/opik/issues/10568) |
 
 [返回项目目录](#按项目查看)
