@@ -1,9 +1,9 @@
 ## 按项目查看
 
-- [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、对话压缩、工具执行与任务恢复
+- [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、记忆与对话压缩、工具执行、任务路由与恢复
 - [RAGFlow](#ragflow) · 工作流导入、会话恢复、知识库检索与并行输出
-- [Apache SkyWalking](#apache-skywalking) · AI 评估队列、乱序采样、消息队列与数据库指标
-- [AnythingLLM](#anythingllm) · 同名网页引用溯源、Excel 日期与 MBOX 邮件导入
+- [Apache SkyWalking](#apache-skywalking) · AI 评估采样与排队、乱序样本、消息队列与数据库指标
+- [AnythingLLM](#anythingllm) · 工具调用上限、定时任务、网页引用、Excel 导出与邮件导入
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
 - [LangBot](#langbot) · 本地向量推理与聊天请求的并发处理
 
@@ -11,10 +11,16 @@
 
 　　[Spring AI Alibaba](https://github.com/alibaba/spring-ai-alibaba) 是用 Java 构建智能助手和工作流的框架。以订单助手为例，它可能先调用工具查订单，再等待用户确认，最后执行下一步。框架用 Agent 协调模型与工具，用图中的节点和分支安排执行顺序，并把中间状态存为检查点，让任务暂停后能从原处继续。
 
-　　我主要改进了 **Agent 执行与对话恢复**机制。模型重试时，框架会逐次核对调用额度，遇到上下文超限就停止重试。压缩长对话时，框架会保留含有图片的轮次，避免用不完整的摘要覆盖历史。我也修复了并行工具失败后仍写入状态、任务恢复时误删早先的工具结果，以及同一会话的并发请求互相覆盖消息等问题。
+　　我主要改进了 **Agent 执行与对话恢复**。在任务编排中，我修复了同一问题被重复分派、检索失败后仍继续写作、并行工具超时却报告成功等问题。模型重试和循环执行时，框架会核对调用额度。处理长对话时，Agent 能读取刚搜到的记忆，压缩历史时会保留含图片的轮次。我也修复了任务恢复时误删工具结果、并发请求互相覆盖消息的问题。
 
 | 已合并的 PR |
 | --- |
+| **让并行工具的超时事件与模型收到的结果一致**<br>　　模型已收到工具超时的错误，事件流却可能迟迟没有结束事件，甚至在回调返回后报告成功。`AgentToolNode` 现在分别跟踪每个并行工具的调用尝试，重试前结束上一次尝试，最后一次的结果由外层调度决定。回归测试中，超时一旦生效，下一轮模型调用前就会发出 `TOOL_FAILED`。即使回调稍后完成，也不会再发出成功事件，其他工具的结果仍然保留。<br>🟣&nbsp;Merged · [PR #5266](https://github.com/alibaba/spring-ai-alibaba/pull/5266) · [Issue #5263](https://github.com/alibaba/spring-ai-alibaba/issues/5263) |
+| **让 Agent 读到刚刚搜出的长期记忆**<br>　　工具筛选上限设为 1 时，Agent 能搜到 `profile`，却可能找不到读取它的 `read_memory`。普通 `ChatModel` 没有提供工具调用选项时，筛选器看不到回调上的 `ContextSourceTool` 标记。现在 `AgentLlmNode` 把带标记的工具名随请求传给筛选器，缺少选项时也能保留当前允许的上下文工具。离线测试中，Agent 从 `MemoryStore` 读出了偏好 `tea`，显式排除的工具仍不可用。<br>🟣&nbsp;Merged · [PR #5274](https://github.com/alibaba/spring-ai-alibaba/pull/5274) · [Issue #5271](https://github.com/alibaba/spring-ai-alibaba/issues/5271) |
+| **避免重复分派第一个问题而遗漏后续问题**<br>　　路由模型把东京和京都的天气分两条派给同一个 Agent 时，两个分支都从 `weather_input` 读到东京，漏掉了京都。`RoutingNode` 在写入输入和分派任务前先检查目标名称，发现重复就要求路由模型合并问题后重新提交。模拟测试中，天气 Agent 只收到一次包含两座城市的请求。若重试耗尽仍有重复，框架会报错或把原始请求交给已配置的备用 Agent。<br>🟣&nbsp;Merged · [PR #5273](https://github.com/alibaba/spring-ai-alibaba/pull/5273) · [Issue #5270](https://github.com/alibaba/spring-ai-alibaba/issues/5270) |
+| **检索中途失败时停止生成报告**<br>　　检索流把异常转成错误响应后，工作流仍继续更新状态、执行写作节点，最终返回的报告掩盖了检索失败。现在 `GraphFlux` 和 `ParallelGraphFlux` 的执行器在返回错误响应后就停止，不再提交本次状态或启动后续节点。并行分支在合并后的流上统一判断。回归测试覆盖了立即失败和先返回片段再失败两种情况，调用方都收到原始异常，写作节点没有执行，检查点也没有保存报告。<br>🟣&nbsp;Merged · [PR #5272](https://github.com/alibaba/spring-ai-alibaba/pull/5272) · [Issue #5269](https://github.com/alibaba/spring-ai-alibaba/issues/5269) |
+| **循环达到模型调用上限后及时退出**<br>　　三轮循环只允许调用一次模型，限额钩子发出结束指令后，后续连线却仍把任务交给子 Agent。现在，循环离开钩子节点时会检查当前钩子是否声明并返回了 `JumpTo.end`。满足条件就清除跳转标记，走正常退出路径，避免沿用先前钩子遗留的指令。离线测试中，普通调用和流式调用都只请求了一次模型，保留了限额提示，也执行了退出清理。<br>🟣&nbsp;Merged · [PR #5267](https://github.com/alibaba/spring-ai-alibaba/pull/5267) · [Issue #5264](https://github.com/alibaba/spring-ai-alibaba/issues/5264) |
+| **修复零轮循环仍执行一次的问题**<br>　　只配置模型前置钩子、没有配置 Agent 前置钩子时，`LoopAgent` 从模型钩子直接进入子任务，跳过了初始化和首次调度。结果是零轮循环也会执行，遍历数组时子任务还会收到整个数组。现在没有 Agent 前置钩子时，循环图从根节点开始初始化，由调度器选定要执行的轮次后再触发模型钩子。回归测试验证了零轮和三轮循环的执行次数，也确认数组元素会逐个传给子任务。<br>🟣&nbsp;Merged · [PR #5265](https://github.com/alibaba/spring-ai-alibaba/pull/5265) · [Issue #5262](https://github.com/alibaba/spring-ai-alibaba/issues/5262) |
 | **避免用未完成的摘要替换对话历史**<br>　　摘要模型因长度限制提前停止时，仍可能返回一段文字。框架原先只要读到非空文本，就可能用半截摘要替换完整的工具调用和结果。现在框架在采用摘要前检查所选结果的结束原因和工具调用。遇到明确的截断、过滤或工具调用信号时，普通摘要流程保留原消息，检查点压缩沿用上次的摘要和范围。回归测试还验证了另一条候选被过滤时，选中的完整摘要仍然有效。<br>🟣&nbsp;Merged · [PR #5259](https://github.com/alibaba/spring-ai-alibaba/pull/5259) · [Issue #5258](https://github.com/alibaba/spring-ai-alibaba/issues/5258) |
 | **压缩长对话后仍能继续追问早先的图片**<br>　　用户追问先前上传的图片时，检查点里还存着原图，模型却只看得到根据图注生成的摘要。现在框架保留含媒体或非文本工具结果的完整轮次，把前后的纯文本分段压缩。每次准备模型输入时最多生成一段摘要，仅在输入确实缩短时更新检查点。本地测试重新打开文件中的检查点后，图片和各段摘要仍按原顺序出现在模型输入中。媒体本身过多时，输入仍可能超出模型窗口。<br>🟣&nbsp;Merged · [PR #5253](https://github.com/alibaba/spring-ai-alibaba/pull/5253) · [Issue #5252](https://github.com/alibaba/spring-ai-alibaba/issues/5252) |
 | **恢复一批工具调用时保留早先的相同结果**<br>　　如果两轮工具调用的编号和结果恰好相同，框架恢复后一批调用时会按哈希值删掉第一条匹配的回复，导致早先的请求失去对应结果。现在框架给当前批次的临时回复分配独立的历史消息 ID，恢复时只替换这条回复，按调用顺序写入完整结果。串行和并行测试都从文件检查点恢复，确认下一次模型请求保留了早先的回复，当前批次的结果也没有重复。<br>🟣&nbsp;Merged · [PR #5257](https://github.com/alibaba/spring-ai-alibaba/pull/5257) · [Issue #5256](https://github.com/alibaba/spring-ai-alibaba/issues/5256) |
@@ -57,10 +63,11 @@
 
 　　[Apache SkyWalking](https://github.com/apache/skywalking) 帮助开发者监控分布式系统。一次请求经过多个服务时，开发者可以沿调用链找到最耗时的环节，再对照同一时段的消息队列和数据库指标排查原因。
 
-　　我修复了 **AI 评估任务排队和监控指标计算**中的问题。多个分区现在共用同一个等待上限，已取出但还没开始评估的任务也计入其中。计算瞬时速率时，迟到的样本不再覆盖较新的计数。处理 OpenTelemetry 指标时，我修正了 RabbitMQ 消息重投导致的重复计数，也补上了 Kafka 副本拉取请求和 PostgreSQL 事务中止后的空闲会话。
+　　我改进了 **AI 评估的采样和排队机制**。OTLP 和 Zipkin 在采样前会过滤已标明的非模型操作，避免把 Agent 的回答计入模型评分。各分区共用同一个等待上限，已取出但还没开始评估的任务也计入其中。计算瞬时速率时，迟到的样本不再覆盖较新的计数。处理 OpenTelemetry 指标时，我修正了 RabbitMQ 消息重投导致的重复计数，也补上了 Kafka 副本拉取请求和 PostgreSQL 事务中止后的空闲会话。
 
 | 已合并的 PR |
 | --- |
+| **避免把 Agent 改写后的答案计入模型评分**<br>　　Agent 可能改写模型的回答，却在 `invoke_agent` 和下层 `chat` 两条调用记录中填入同一个模型名。评估器原先可能把两份答案都算到该模型名下。现在 OTLP 和 Zipkin 在采样前复用模型调用指标的判断规则，排除已知的非模型操作，仍允许操作名缺失或未知的记录参与采样。用模拟评估器离线验证时，这对记录只触发了一次评估，同一条链路中两次独立的模型调用仍分别计分。<br>🟣&nbsp;Merged · [PR #14357](https://github.com/apache/skywalking/pull/14357) · [Issue #14356](https://github.com/apache/skywalking/issues/14356) |
 | **让多个分区共用 AI 评估队列的等待上限**<br>　　队列把容量分给各个分区时分别向上取整，配置最多等待 100 个任务，8 个分区却能排下 104 个。现在任务去重后需先取得共享信号量的一个名额。入队失败就归还名额并清除去重记录，入队成功则等到该任务开始评估时才释放名额。用本地模拟评估器阻塞执行时，等待任务数从 104 降到 100。即使消费者一次取出整批任务，尚未开始的任务仍占用名额。<br>🟣&nbsp;Merged · [PR #14355](https://github.com/apache/skywalking/pull/14355) · [Issue #14353](https://github.com/apache/skywalking/issues/14353) |
 | **避免迟到的采样点拉低下一次瞬时速率**<br>　　收到较早的计数样本时，`irate()` 当次返回零，却把计算下一次速率的基准也退回了过去。现在 `CounterWindow` 按时间序列原子更新基准，只接受时间戳相同或更新的样本。测试依次送入第 20、10、30 秒的计数 200、180、300，最后一次按第 20 秒到第 30 秒的增量计算，结果从每秒 6 次修正为 10 次。<br>🟣&nbsp;Merged · [PR #14352](https://github.com/apache/skywalking/pull/14352) · [Issue #14351](https://github.com/apache/skywalking/issues/14351) |
 | **修正 RabbitMQ 节点的消息投递速率**<br>　　原来的规则把四类投递次数相加，再加上其中已经包含的重投次数，导致同一次重投被算了两次。只删掉重投这一项，又会漏掉四类计数没有覆盖的 AMQP 1.0 和 Stream 投递。现在按集群和节点汇总各协议的投递总计数 `rabbitmq_global_messages_delivered_total`，再计算最近一分钟的每秒速率。模拟测试中，每秒 9 次投递里有 1 次重投，统计结果仍为每秒 9 次。只有 Stream 流量时测得每秒 3 次，AMQP 0-9-1 和 1.0 并用时测得每秒 12 次。<br>🟣&nbsp;Merged · [PR #14349](https://github.com/apache/skywalking/pull/14349) · [Issue #14344](https://github.com/apache/skywalking/issues/14344) |
@@ -73,10 +80,12 @@
 
 　　[AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) 让用户在工作区里围绕自己的资料提问。用户可以导入文档和邮件，从回答中的引用回到原文，也可以让 Agent 将数据整理成 Excel 文件。
 
-　　我修复了**同名网页的引用分组**，让每段引文都能对应到正确的页面。我还修正了 Agent 生成 Excel 文件时的日期偏移问题，并让邮件转换器在没有提取到任何可读正文时明确报告失败。
+　　我修复了 **Agent 工具调用超限**和**定时任务误报成功**的问题。处理工作区资料时，同名网页的引用现在能分别指向各自的原文，邮件归档里没有可读正文时会明确报告失败。我还修正了 Agent 导出 Excel 时部分日期提前一天的问题。
 
 | 已合并的 PR |
 | --- |
+| **让 Agent 遵守每次回答的工具调用上限**<br>　　上限设为 1 时，Agent 仍可能执行两次工具。流式和非流式循环都从零开始计数，判断下一次请求能否继续使用工具时漏算了当前调用。现在两条路径都用 `depth + 1` 与上限比较，最后一次允许的调用照常执行，结果随原调用编号返回给模型，下一次请求不再提供工具。本地模拟中，上限分别设为 1、2 和 10 时，工具执行次数从 2、3 和 11 次降到各自的上限。<br>🟣&nbsp;Merged · [PR #7830](https://github.com/Mintplex-Labs/anything-llm/pull/7830) · [Issue #7826](https://github.com/Mintplex-Labs/anything-llm/issues/7826) |
+| **模型报错后，定时任务不再误发完成通知**<br>　　模型输出半段文字后中断，Agent 可能通过 `wssFailure` 通知错误，执行函数却正常返回。定时任务因此把残缺的回答保存为成功结果。现在任务处理器记录错误，交给工作线程按失败处理，只有 `ScheduledJobRun.complete()` 返回已完成的记录才发送成功通知。本地模拟验证了流式和非流式错误都不会触发成功通知，取消后迟到的回复也不会触发通知，正常返回空文本仍算成功。<br>🟣&nbsp;Merged · [PR #7828](https://github.com/Mintplex-Labs/anything-llm/pull/7828) · [Issue #7824](https://github.com/Mintplex-Labs/anything-llm/issues/7824) |
 | **让同名网页的引用分别指向各自的原文**<br>　　引用列表原先只按标题分组。用欧洲站和美国站同名的退货政策页做测试时，两个页面的三个片段都指向欧洲站。桌面端和移动端共用的 `combineLikeSources` 现在按标题和来源分组，优先取片段的 `chunkSource`，缺失时用文档 URL，两者都没有的旧记录仍按标题归组。浏览器中的模拟测试显示，两端都把欧洲站的两个片段归在一起，美国站的一个片段单独列出，各自链接到对应的页面。<br>🟣&nbsp;Merged · [PR #7792](https://github.com/Mintplex-Labs/anything-llm/pull/7792) · [Issue #7791](https://github.com/Mintplex-Labs/anything-llm/issues/7791) |
 | **避免 Agent 生成的 Excel 日期提前一天**<br>　　在上海时区，`2026-12-20` 导出后日期正确，`2026/12/20` 却显示为前一天。工具把后一种写法解析为本地午夜，ExcelJS 按 UTC 时间戳换算日期时就落到了前一天。现在 `calendarDate` 统一以 UTC 午夜构造并校验纯日期，保留原有的日月顺序设置。本地分别在上海和洛杉矶时区写入并回读工作簿，测试中的不同写法都保留了原日期。<br>🟣&nbsp;Merged · [PR #7798](https://github.com/Mintplex-Labs/anything-llm/pull/7798) · [Issue #7796](https://github.com/Mintplex-Labs/anything-llm/issues/7796) |
 | **MBOX 邮件全部没有可读正文时明确报告失败**<br>　　导入邮件归档时，转换器会跳过没有可读正文的邮件，但只要解析出邮件就返回成功，即使没有生成任何可供索引的文档。现在 `asMbox` 在转换结束后检查文档列表，列表为空就返回失败并说明原因。本地测试中，两组空结果样例都返回了明确错误。空白邮件和有正文的邮件混在一起时，转换器仍会为有正文的那封邮件生成一份文档。<br>🟣&nbsp;Merged · [PR #7799](https://github.com/Mintplex-Labs/anything-llm/pull/7799) · [Issue #7797](https://github.com/Mintplex-Labs/anything-llm/issues/7797) |
