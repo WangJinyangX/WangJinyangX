@@ -29,7 +29,8 @@
     <circle cx="98" cy="136" r="2.3" opacity=".36"/>
   </g>
   <g fill="none" stroke="#ff9acf" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-    <path opacity=".48" d="M391 47h8m-4-4v8M568 139h8m-4-4v8M563 29h5m-2.5-2.5v5M389 129h5m-2.5-2.5v5"/>
+    <path opacity=".48" d="M391 47h8m-4-4v8M568 139h8m-4-4v8M389 129h5m-2.5-2.5v5"/>
+    <path d="M564 36l18-18m-16 0h16v16" stroke-width="3.2"/>
     <path d="M454 73V56a24 24 0 1 1 48 0v17" stroke-width="5"/>
     <path d="m433 55 74 9 24-10-71-9Z" fill="#6f2952"/>
     <path d="m507 64 24-10 13 80-29 15Z" fill="#462139"/>
