@@ -128,48 +128,45 @@
   <tr>
     <td width="22%"><strong>AI &amp; Agents</strong></td>
     <td width="750">
-      <img src="https://img.shields.io/badge/LangGraph-114B53?style=flat-square&amp;logo=langgraph&amp;logoColor=79F8DE" width="107" alt="LangGraph">
-      <img src="https://img.shields.io/badge/LangChain%20Core-114B53?style=flat-square&amp;logo=langchain&amp;logoColor=79F8DE" width="138" alt="LangChain Core">
-      <img src="https://img.shields.io/badge/MCP-114B53?style=flat-square&amp;logo=modelcontextprotocol&amp;logoColor=79F8DE" width="61" alt="MCP">
-      <img src="https://img.shields.io/badge/HolmesGPT-114B53?style=flat-square" width="88" alt="HolmesGPT">
-      <br>编排多智能体任务，调用地图和诊断工具。
+      <img src="https://img.shields.io/badge/LangGraph-114B53?style=flat-square&amp;logo=langgraph&amp;logoColor=79F8DE" alt="LangGraph">
+      <img src="https://img.shields.io/badge/LangChain%20Core-114B53?style=flat-square&amp;logo=langchain&amp;logoColor=79F8DE" alt="LangChain Core">
+      <img src="https://img.shields.io/badge/MCP-114B53?style=flat-square&amp;logo=modelcontextprotocol&amp;logoColor=79F8DE" alt="MCP">
+      <img src="https://img.shields.io/badge/HolmesGPT-114B53?style=flat-square" alt="HolmesGPT">
     </td>
   </tr>
   <tr>
     <td width="22%"><strong>RAG &amp; Data</strong></td>
     <td width="750">
-      <img src="https://img.shields.io/badge/Milvus-174066?style=flat-square&amp;logo=milvus&amp;logoColor=86DDFE" width="75" alt="Milvus">
-      <img src="https://img.shields.io/badge/Chroma-174066?style=flat-square" width="64" alt="Chroma">
-      <img src="https://img.shields.io/badge/SQLite%20FTS5-174066?style=flat-square&amp;logo=sqlite&amp;logoColor=86DDFE" width="114" alt="SQLite FTS5">
-      <img src="https://img.shields.io/badge/PostgreSQL-174066?style=flat-square&amp;logo=postgresql&amp;logoColor=86DDFE" width="109" alt="PostgreSQL">
-      <img src="https://img.shields.io/badge/Redis-174066?style=flat-square&amp;logo=redis&amp;logoColor=86DDFE" width="69" alt="Redis">
-      <br>融合关键词与向量检索，将引用定位到原文。
+      <img src="https://img.shields.io/badge/Milvus-174066?style=flat-square&amp;logo=milvus&amp;logoColor=86DDFE" alt="Milvus">
+      <img src="https://img.shields.io/badge/Chroma-174066?style=flat-square" alt="Chroma">
+      <img src="https://img.shields.io/badge/SQLite%20FTS5-174066?style=flat-square&amp;logo=sqlite&amp;logoColor=86DDFE" alt="SQLite FTS5">
+      <img src="https://img.shields.io/badge/PostgreSQL-174066?style=flat-square&amp;logo=postgresql&amp;logoColor=86DDFE" alt="PostgreSQL">
+      <img src="https://img.shields.io/badge/Redis-174066?style=flat-square&amp;logo=redis&amp;logoColor=86DDFE" alt="Redis">
     </td>
   </tr>
   <tr>
     <td width="22%"><strong>Development</strong></td>
     <td width="750">
-      <img src="https://img.shields.io/badge/Java-313969?style=flat-square" width="42" alt="Java">
-      <img src="https://img.shields.io/badge/Spring%20Boot-313969?style=flat-square&amp;logo=springboot&amp;logoColor=BBC7FF" width="112" alt="Spring Boot">
-      <img src="https://img.shields.io/badge/Python-313969?style=flat-square&amp;logo=python&amp;logoColor=BBC7FF" width="80" alt="Python">
-      <img src="https://img.shields.io/badge/FastAPI-313969?style=flat-square&amp;logo=fastapi&amp;logoColor=BBC7FF" width="83" alt="FastAPI">
-      <img src="https://img.shields.io/badge/Vue%203-313969?style=flat-square&amp;logo=vuedotjs&amp;logoColor=BBC7FF" width="71" alt="Vue 3">
+      <img src="https://img.shields.io/badge/Java-313969?style=flat-square" alt="Java">
+      <img src="https://img.shields.io/badge/Spring%20Boot-313969?style=flat-square&amp;logo=springboot&amp;logoColor=BBC7FF" alt="Spring Boot">
+      <img src="https://img.shields.io/badge/Python-313969?style=flat-square&amp;logo=python&amp;logoColor=BBC7FF" alt="Python">
+      <img src="https://img.shields.io/badge/FastAPI-313969?style=flat-square&amp;logo=fastapi&amp;logoColor=BBC7FF" alt="FastAPI">
+      <img src="https://img.shields.io/badge/Vue%203-313969?style=flat-square&amp;logo=vuedotjs&amp;logoColor=BBC7FF" alt="Vue 3">
     </td>
   </tr>
   <tr>
     <td width="22%"><strong>Infrastructure</strong></td>
     <td width="750">
-      <img src="https://img.shields.io/badge/Docker-423468?style=flat-square&amp;logo=docker&amp;logoColor=D7BDFD" width="80" alt="Docker">
-      <img src="https://img.shields.io/badge/GitHub%20Actions-423468?style=flat-square&amp;logo=githubactions&amp;logoColor=D7BDFD" width="131" alt="GitHub Actions">
-      <img src="https://img.shields.io/badge/Prometheus-423468?style=flat-square&amp;logo=prometheus&amp;logoColor=D7BDFD" width="112" alt="Prometheus">
-      <img src="https://img.shields.io/badge/Grafana-423468?style=flat-square&amp;logo=grafana&amp;logoColor=D7BDFD" width="85" alt="Grafana">
+      <img src="https://img.shields.io/badge/Docker-423468?style=flat-square&amp;logo=docker&amp;logoColor=D7BDFD" alt="Docker">
+      <img src="https://img.shields.io/badge/GitHub%20Actions-423468?style=flat-square&amp;logo=githubactions&amp;logoColor=D7BDFD" alt="GitHub Actions">
+      <img src="https://img.shields.io/badge/Prometheus-423468?style=flat-square&amp;logo=prometheus&amp;logoColor=D7BDFD" alt="Prometheus">
+      <img src="https://img.shields.io/badge/Grafana-423468?style=flat-square&amp;logo=grafana&amp;logoColor=D7BDFD" alt="Grafana">
     </td>
   </tr>
   <tr>
     <td width="22%"><strong>AI Coding</strong></td>
     <td width="750">
-      <img src="https://img.shields.io/badge/Codex-114B53?style=flat-square" width="54" alt="Codex">
-      <br>辅助读源码、复现问题、写测试和审查代码。
+      <img src="https://img.shields.io/badge/Codex-114B53?style=flat-square" alt="Codex">
     </td>
   </tr>
 </table>
