@@ -29,8 +29,9 @@
     <circle cx="98" cy="136" r="2.3" opacity=".36"/>
   </g>
   <g fill="none" stroke="#ff9872" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-    <path opacity=".48" d="M391 47h8m-4-4v8M568 139h8m-4-4v8M563 29h5m-2.5-2.5v5M389 129h5m-2.5-2.5v5"/>
-    <g transform="matrix(1 -.13 0 1 0 63)">
+    <path opacity=".48" d="M383 47h8m-4-4v8M568 139h8m-4-4v8M381 129h5m-2.5-2.5v5"/>
+    <path d="M564 36l18-18m-16 0h16v16" stroke-width="3.2"/>
+    <g transform="matrix(1 -.13 0 1 -8 63)">
       <rect x="419" y="40" width="136" height="96" rx="10" fill="#3d2530" stroke-opacity=".48"/>
       <rect x="409" y="32" width="136" height="96" rx="10" fill="url(#glass)"/>
       <path d="M409 54h136"/>

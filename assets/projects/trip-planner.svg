@@ -63,7 +63,8 @@
     <circle cx="98" cy="136" r="2.3" opacity=".36"/>
   </g>
   <g fill="none" stroke="#7ecfff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-    <path opacity=".48" d="M391 47h8m-4-4v8M568 139h8m-4-4v8M563 29h5m-2.5-2.5v5M389 129h5m-2.5-2.5v5"/>
+    <path opacity=".48" d="M391 47h8m-4-4v8M568 139h8m-4-4v8M389 129h5m-2.5-2.5v5"/>
+    <path d="M564 36l18-18m-16 0h16v16" stroke-width="3.2"/>
     <path d="m400 136 19-68 45-15 42 14 46-13 15 73-53 21-54-19Z" fill="url(#glass)"/>
     <path d="m464 53 42 14 8 81-54-19Z" fill="#0e2345"/>
     <path d="m419 68 45-15-4 76-60 7Z" fill="#5299ff" fill-opacity=".25"/>
