@@ -1,6 +1,8 @@
 # Project icons
 
-The merged PR chart embeds 56 × 56 PNG thumbnails of the following official icons. The logos belong to their respective projects.
+The merged PR chart discovers public upstream repositories from GitHub search. It displays the eight highest counts and groups any remaining repositories under Others. The totals include all matching repositories.
+
+The chart uses the repository owner's public GitHub avatar by default and a generic repository icon if the avatar is unavailable. The following projects have custom display names and 56 × 56 PNG icons. These overrides do not determine which repositories count. The logos belong to their respective projects.
 
 - [Spring AI Alibaba](https://raw.githubusercontent.com/alibaba/spring-ai-alibaba/5935de325a3a212da3b74c6e311e9748f6b417c3/spring-ai-alibaba-studio/agent-chat-ui/src/app/favicon.png)
 - [RAGFlow](https://raw.githubusercontent.com/infiniflow/ragflow/935c5caeaf58f736e028da93923c317933233ff6/web/public/logo.svg)

@@ -16,13 +16,15 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: .github/scripts
+      - name: Test merged PR discovery and rendering
+        run: python3 -B -m unittest discover -s .github/scripts
       - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-snake.svg?color_snake=#3156ba&color_dots=#e8f1f8,#a4eee1,#4ad4c3,#1699ae,#086885
             dist/github-snake-dark.svg?palette=github-dark&color_snake=#a8abff&color_dots=#172437,#134565,#137c99,#22bdbe,#70f4cf
-      - name: Draw merged PRs for featured upstream projects
+      - name: Draw merged PRs for public upstream projects
         run: python3 .github/scripts/merged_prs.py > dist/merged-prs.svg
         env:
           GH_TOKEN: ${{ github.token }}
