@@ -1,4 +1,4 @@
-<img src="assets/agent-network.svg" width="100%" alt="Jinyang Wang · AI Application Developer · Building AI apps you can verify">
+<img src="assets/agent-network.svg" width="100%" alt="Jinyang Wang · AI Application Developer · Agent 从问题规划、并行检索与工具调用到核验证据并作答">
 
 <p align="center">
   <a href="#user-content-featured-projects"><strong>Featured Projects</strong></a>　 · 　
@@ -6,35 +6,45 @@
   <a href="#user-content-tech-stack"><strong>Tech Stack</strong></a>
 </p>
 
-我用 **Java 和 Python** 开发 **AI Agent** 应用，帮助用户做研究、规划行程和排查故障。我的设计重点是让用户能回查答案的依据，并在助手执行关键操作前预览和确认。
+<p align="center">
+  我开发 <strong>AI Agent 应用</strong>，让研究报告能回查原文，让行程变更可以先预览、再确认。<br>
+  在开源社区，我修复工具重复调用、会话恢复时丢失状态等问题，并补充回归测试。
+</p>
 
-在开源社区，我主要修复 Agent 重复调用工具、会话恢复时丢失状态等问题，并补充回归测试。
-
-## Featured Projects
+<h2><img src="assets/projects.svg" width="23" alt=""> Featured Projects</h2>
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/DeepResearch"><img src="assets/projects/deepresearch.svg" width="100%" alt="DeepResearch · 研究工作台"></a>
-      <p>从网页和授权资料生成研究报告。读者可以逐条核对引用，针对遗漏的问题补查，再交给团队审核发布。</p>
+      <p>从网页和授权资料生成研究报告。逐条回查引用，找出还没回答的问题，定向补查后交给团队审核发布。</p>
       <code>LangGraph</code> <code>Spring Boot</code> <code>Milvus</code>
+      <p><a href="https://github.com/WangJinyangX/DeepResearch">源码</a> · <a href="https://github.com/WangJinyangX/DeepResearch#从问题到报告">界面预览</a> · <a href="https://github.com/WangJinyangX/DeepResearch#两个研究示例">研究示例</a> · <a href="https://github.com/WangJinyangX/DeepResearch#架构与目录">架构</a> · <a href="https://github.com/WangJinyangX/DeepResearch/releases/latest">发行版</a></p>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/langchain-trip-planner"><img src="assets/projects/trip-planner.svg" width="100%" alt="langchain-trip-planner · AI 旅行规划"></a>
-      <p>结合高德地图、固定预约和路程安排自由行。想调整某一天时，用自然语言提出要求，预览后再确认。</p>
+      <p>用高德地图查询地点，按预约和交通时间规划行程。临时改一天的计划时，先预览新路线，确认后再更新。</p>
       <code>LangGraph</code> <code>高德 MCP</code> <code>Java</code>
+      <p><a href="https://github.com/WangJinyangX/langchain-trip-planner">源码</a> · <a href="https://github.com/WangJinyangX/langchain-trip-planner#界面预览">界面预览</a> · <a href="https://github.com/WangJinyangX/langchain-trip-planner#怎样让助手改行程">局部改排</a> · <a href="https://github.com/WangJinyangX/langchain-trip-planner#架构与目录">架构</a> · <a href="https://github.com/WangJinyangX/langchain-trip-planner/releases/latest">发行版</a></p>
     </td>
   </tr>
+</table>
+
+### More Projects
+
+<table>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/Causelume"><img src="assets/projects/causelume.svg" width="100%" alt="Causelume · 故障诊断"></a>
       <p>值班人员从告警工单发起调查，可借助 HolmesGPT 核对指标与脱敏日志，记录处置过程并验证服务恢复情况。</p>
       <code>HolmesGPT</code> <code>Prometheus</code> <code>Loki</code>
+      <p><a href="https://github.com/WangJinyangX/Causelume">源码</a> · <a href="https://github.com/WangJinyangX/Causelume#一次结算接口-503-的处理过程">503 排查</a> · <a href="https://github.com/WangJinyangX/Causelume#系统架构">架构</a></p>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/TillWeave"><img src="assets/projects/tillweave.svg" width="100%" alt="TillWeave · 门店经营分析"></a>
       <p>排除数据未交齐的门店后比较同店销售。销售额下降时，助手核对收款、退款和库存，帮助定位原因。</p>
       <code>Spring Boot</code> <code>Python</code> <code>PostgreSQL</code>
+      <p><a href="https://github.com/WangJinyangX/TillWeave">源码</a> · <a href="https://github.com/WangJinyangX/TillWeave#从净销售下降-700-元查到门店证据">门店案例</a> · <a href="https://github.com/WangJinyangX/TillWeave#架构与源码入口">架构</a></p>
     </td>
   </tr>
   <tr>
@@ -42,16 +52,20 @@
       <a href="https://github.com/WangJinyangX/ManuLattice"><img src="assets/projects/manulattice.svg" width="100%" alt="ManuLattice · 工厂运营"></a>
       <p>按工厂跟踪订单与备料。助手分析缺料对交期的影响，质检员可按原料批次追溯受影响的订单。</p>
       <code>Spring Boot</code> <code>FastAPI</code> <code>PostgreSQL</code>
+      <p><a href="https://github.com/WangJinyangX/ManuLattice">源码</a> · <a href="https://github.com/WangJinyangX/ManuLattice#合成订单样板">订单样例</a> · <a href="https://github.com/WangJinyangX/ManuLattice#架构与使用范围">架构</a></p>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/ShopMate-AI"><img src="assets/projects/shopmate.svg" width="100%" alt="ShopMate-AI · 商城导购"></a>
       <p>按预算、收货地区和库存推荐商品，引用商家政策解答疑问。加购、取消订单和申请售后均需顾客确认。</p>
       <code>TypeScript</code> <code>Vue 3</code> <code>SQLite FTS5</code>
+      <p><a href="https://github.com/WangJinyangX/ShopMate-AI">源码</a> · <a href="https://github.com/WangJinyangX/ShopMate-AI#智能导购与-ai-agent">导购示例</a> · <a href="https://github.com/WangJinyangX/ShopMate-AI#运行架构">架构</a></p>
     </td>
   </tr>
 </table>
 
-## Open Source
+<img src="assets/divider.svg" width="100%" alt="">
+
+<h2><img src="assets/upstream.svg" width="23" alt=""> Open Source</h2>
 
 <table>
   <thead>
@@ -105,42 +119,71 @@
   </tr>
 </table>
 
+<a href="docs/contributions/README.md"><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/output/merged-prs.svg" width="100%" alt="我在以上七个上游仓库中已合并的公开 PR 数量，按仓库统计，每日更新"></a>
+
 [**查看已合并的开源贡献**](docs/contributions/README.md)
 
-## Tech Stack
+<img src="assets/divider.svg" width="100%" alt="">
+
+<h2><img src="assets/stack.svg" width="23" alt=""> Tech Stack</h2>
 
 <table>
   <tr>
-    <td align="center" width="33%">
-      <strong>应用开发</strong><br><br>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java%2Cspring%2Cpython%2Cfastapi&amp;theme=dark">
-        <img src="https://skillicons.dev/icons?i=java%2Cspring%2Cpython%2Cfastapi&amp;theme=light" width="260" alt="Java、Spring Boot、Python、FastAPI">
-      </picture>
+    <td width="22%"><strong>AI &amp; Agents</strong></td>
+    <td width="750">
+      <img src="https://img.shields.io/badge/LangGraph-114B53?style=flat-square&amp;logo=langgraph&amp;logoColor=79F8DE" height="23" alt="LangGraph">
+      <img src="https://img.shields.io/badge/LangChain%20Core-114B53?style=flat-square&amp;logo=langchain&amp;logoColor=79F8DE" height="23" alt="LangChain Core">
+      <img src="https://img.shields.io/badge/MCP-114B53?style=flat-square&amp;logo=modelcontextprotocol&amp;logoColor=79F8DE" height="23" alt="MCP">
+      <img src="https://img.shields.io/badge/HolmesGPT-114B53?style=flat-square" height="23" alt="HolmesGPT">
+      <br>用 LangGraph 编排任务，按需调用地图和诊断工具。
     </td>
-    <td align="center" width="33%">
-      <strong>前端与数据</strong><br><br>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=vue%2Cmysql%2Cpostgres%2Credis&amp;theme=dark">
-        <img src="https://skillicons.dev/icons?i=vue%2Cmysql%2Cpostgres%2Credis&amp;theme=light" width="260" alt="Vue 3、MySQL、PostgreSQL、Redis">
-      </picture>
+  </tr>
+  <tr>
+    <td width="22%"><strong>RAG &amp; Data</strong></td>
+    <td width="750">
+      <img src="https://img.shields.io/badge/Milvus-174066?style=flat-square&amp;logo=milvus&amp;logoColor=86DDFE" height="23" alt="Milvus">
+      <img src="https://img.shields.io/badge/Chroma-174066?style=flat-square" height="23" alt="Chroma">
+      <img src="https://img.shields.io/badge/SQLite%20FTS5-174066?style=flat-square&amp;logo=sqlite&amp;logoColor=86DDFE" height="23" alt="SQLite FTS5">
+      <img src="https://img.shields.io/badge/PostgreSQL-174066?style=flat-square&amp;logo=postgresql&amp;logoColor=86DDFE" height="23" alt="PostgreSQL">
+      <img src="https://img.shields.io/badge/Redis-174066?style=flat-square&amp;logo=redis&amp;logoColor=86DDFE" height="23" alt="Redis">
+      <br>结合关键词和向量检索，融合排序后把引用定位到原文。
     </td>
-    <td align="center" width="33%">
-      <strong>部署与观测</strong><br><br>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=docker%2Cgithubactions%2Cprometheus%2Cgrafana&amp;theme=dark">
-        <img src="https://skillicons.dev/icons?i=docker%2Cgithubactions%2Cprometheus%2Cgrafana&amp;theme=light" width="260" alt="Docker、GitHub Actions、Prometheus、Grafana">
-      </picture>
+  </tr>
+  <tr>
+    <td width="22%"><strong>Development</strong></td>
+    <td width="750">
+      <img src="https://img.shields.io/badge/Java-313969?style=flat-square" height="23" alt="Java">
+      <img src="https://img.shields.io/badge/Spring%20Boot-313969?style=flat-square&amp;logo=springboot&amp;logoColor=BBC7FF" height="23" alt="Spring Boot">
+      <img src="https://img.shields.io/badge/Python-313969?style=flat-square&amp;logo=python&amp;logoColor=BBC7FF" height="23" alt="Python">
+      <img src="https://img.shields.io/badge/FastAPI-313969?style=flat-square&amp;logo=fastapi&amp;logoColor=BBC7FF" height="23" alt="FastAPI">
+      <img src="https://img.shields.io/badge/Vue%203-313969?style=flat-square&amp;logo=vuedotjs&amp;logoColor=BBC7FF" height="23" alt="Vue 3">
+      <br>由后端校验数据权限、库存和用户确认的操作范围。
+    </td>
+  </tr>
+  <tr>
+    <td width="22%"><strong>Infrastructure</strong></td>
+    <td width="750">
+      <img src="https://img.shields.io/badge/Docker-423468?style=flat-square&amp;logo=docker&amp;logoColor=D7BDFD" height="23" alt="Docker">
+      <img src="https://img.shields.io/badge/GitHub%20Actions-423468?style=flat-square&amp;logo=githubactions&amp;logoColor=D7BDFD" height="23" alt="GitHub Actions">
+      <img src="https://img.shields.io/badge/Prometheus-423468?style=flat-square&amp;logo=prometheus&amp;logoColor=D7BDFD" height="23" alt="Prometheus">
+      <img src="https://img.shields.io/badge/Grafana-423468?style=flat-square&amp;logo=grafana&amp;logoColor=D7BDFD" height="23" alt="Grafana">
+      <br>用容器交付应用，通过指标和链路追踪排查异常。
+    </td>
+  </tr>
+  <tr>
+    <td width="22%"><strong>AI Coding</strong></td>
+    <td width="750">
+      <img src="https://img.shields.io/badge/Codex-114B53?style=flat-square" height="23" alt="Codex">
+      <br>辅助阅读源码、复现问题、编写回归测试和审查代码。
     </td>
   </tr>
 </table>
 
-- **Agent 编排** · 用 LangGraph 管理任务状态，通过 MCP 和业务接口调用工具，在执行前核对权限和用户确认的内容。
-- **检索与引用** · 用 Milvus、Chroma 或 SQLite FTS5 检索资料，结合关键词与向量召回，把引用定位到原文。
-- **评测与回归** · 在固定用例上核对答案、引用和工具调用，比较耗时与费用，测试超时、重试和中断恢复。
-- **AI Coding** · 用 Codex 辅助阅读源码、复现问题、编写回归测试和审查代码。
+**评测与回归** · 在固定用例上核对答案、引用和工具调用，比较耗时与费用，测试超时、重试和中断恢复。
 
-## Contributions
+<img src="assets/divider.svg" width="100%" alt="">
+
+<h2><img src="assets/activity.svg" width="23" alt=""> Contributions</h2>
 
 <p align="center">
   <picture>

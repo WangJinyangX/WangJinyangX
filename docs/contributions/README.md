@@ -2,7 +2,7 @@
 
 - [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、记忆与对话压缩、工具执行、任务路由与恢复
 - [RAGFlow](#ragflow) · 工作流导入、会话恢复、检索引用与并行输出
-- [Apache SkyWalking](#apache-skywalking) · AI 评估、Agent 会话记录、消息队列与数据库指标
+- [Apache SkyWalking](#apache-skywalking) · 模型费用估算、AI 评估、Agent 会话记录、消息队列与数据库指标
 - [AnythingLLM](#anythingllm) · 工具调用上限、定时任务、网页引用、Excel 导出与邮件导入
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
 - [LangBot](#langbot) · 本地向量推理与聊天请求的并发处理
@@ -66,10 +66,11 @@
 
 　　[Apache SkyWalking](https://github.com/apache/skywalking) 帮助开发者监控分布式系统。一次请求经过多个服务时，开发者可以沿调用链找到最耗时的环节，再对照同一时段的消息队列和数据库指标排查原因。
 
-　　我改进了 **AI 评估和 Agent 会话记录**。采样时过滤已知的非模型操作，排队时各分区共用等待上限，解析评估结果时跳过理由字段缺失或为 `null` 的评分。查看 Agent 会话时，读者也能分辨哪些内容被截断。我还修复了乱序样本影响瞬时速率、RabbitMQ 重投重复计数，以及 Kafka 和 PostgreSQL 部分指标漏计的问题。
+　　我改进了 **模型费用估算、AI 评估和 Agent 会话记录**。估算费用时，系统能区分不同供应商为同名模型设置的价格。评估时，采样器过滤已知的非模型操作，各队列分区共用等待上限，解析器跳过理由字段缺失或为 `null` 的评分。查看 Agent 会话时，读者也能分辨哪些内容被截断。我还修复了乱序样本影响瞬时速率、RabbitMQ 重投重复计数，以及 Kafka 和 PostgreSQL 部分指标漏计的问题。
 
 | 已合并的 PR |
 | --- |
+| **避免同名模型套用其他供应商的价格**<br>　　不同供应商共用模型名或别名时，匹配器只保留最后一家的价格。它还把所有名称都当作前缀，导致 `gpt-4.1-mini` 套用 `gpt-4.1` 的价格。现在分析器和原生 TAL 规则先精确匹配名称或别名，再尝试以 `*` 标明的最长前缀。若命中多家报价，只按调用记录明确标注的供应商选价。在本地 Zipkin 模拟测试中，同样输入 1,000 个 token，A 和 B 的预估费用分别为 0.001 和 0.008，调换配置顺序后结果不变。<br>🟣&nbsp;Merged · [PR #14368](https://github.com/apache/skywalking/pull/14368) · [Issue #14367](https://github.com/apache/skywalking/issues/14367) |
 | **避免把缺少理由的评分计入模型指标**<br>　　评估模型没有给出打分理由时，解析器会把缺失或为 `null` 的字段转成空字符串，分数仍可能计入统计。现在 `EvaluationResultParser` 逐项检查 `value` 和 `reason`，跳过字段缺失或为 `null` 的结果，显式返回的空字符串仍按原有类型规则处理。模拟评估时，同一批里的有效布尔结果正常写入，缺少理由的分数没有计入指标。整批结果都无效时，系统返回 `INVALID_RESPONSE`。<br>🟣&nbsp;Merged · [PR #14370](https://github.com/apache/skywalking/pull/14370) · [Issue #14369](https://github.com/apache/skywalking/issues/14369) |
 | **在 Agent 会话中标明哪些内容未能完整保存**<br>　　会话记录显示改动了两个文件，却看不到文件列表，也没有说明原因。服务端关联工作区变更和工具执行记录时只传递数据，丢掉了内容状态。现在关联记录会保留 `truncated` 等标记。回归测试中，文件列表被截断后仍能查到文件数量和所属步骤。读取整条图文消息时，截图过大会标记为 `too_large` 并保留可读文字，单独读取文字块则不受影响。<br>🟣&nbsp;Merged · [PR #14366](https://github.com/apache/skywalking/pull/14366) · [Issue #14365](https://github.com/apache/skywalking/issues/14365) |
 | **避免把 Agent 改写后的答案计入模型评分**<br>　　Agent 可能改写模型的回答，却在 `invoke_agent` 和下层 `chat` 两条调用记录中填入同一个模型名。评估器原先可能把两份答案都算到该模型名下。现在 OTLP 和 Zipkin 在采样前复用模型调用指标的判断规则，排除已知的非模型操作，仍允许操作名缺失或未知的记录参与采样。用模拟评估器离线验证时，这对记录只触发了一次评估，同一条链路中两次独立的模型调用仍分别计分。<br>🟣&nbsp;Merged · [PR #14357](https://github.com/apache/skywalking/pull/14357) · [Issue #14356](https://github.com/apache/skywalking/issues/14356) |
