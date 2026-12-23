@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 376" width="1120" height="376" role="img" aria-labelledby="title">
+  <title id="title">Merged PRs by WangJinyangX in 7 featured repositories on 2026-12-23 UTC</title>
+  <defs>
+    <linearGradient id="bar"><stop stop-color="#729dff"/><stop offset="1" stop-color="#61f2d5"/></linearGradient>
+  </defs>
+  <rect width="1120" height="376" fill="#081525" rx="20"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#dbeaff">
+    <text x="32" y="51" font-size="27" font-weight="700" fill="#f1f7ff">Merged pull requests</text>
+    <text x="1086" y="51" text-anchor="end" fill="#95b5d0">2026-12-23 UTC</text>
+    <path d="M32 73H1088" stroke="#223850"/>
+    <g transform="translate(32 105)">
+      <text y="7">Spring AI Alibaba</text>
+      <rect x="278" y="-7" width="700" height="14" rx="7" fill="#1a3048"/>
+      <rect x="278" y="-7" width="700.00" height="14" rx="7" fill="url(#bar)"/>
+      <text x="1054" y="7" text-anchor="end" font-weight="700" fill="#81f7df">21</text>
+    </g>
+    <g transform="translate(32 143)">
+      <text y="7">RAGFlow</text>
+      <rect x="278" y="-7" width="700" height="14" rx="7" fill="#1a3048"/>
+      <rect x="278" y="-7" width="366.67" height="14" rx="7" fill="url(#bar)"/>
+      <text x="1054" y="7" text-anchor="end" font-weight="700" fill="#81f7df">11</text>
+    </g>
+    <g transform="translate(32 181)">
+      <text y="7">Apache SkyWalking</text>
+      <rect x="278" y="-7" width="700" height="14" rx="7" fill="#1a3048"/>
+      <rect x="278" y="-7" width="300.00" height="14" rx="7" fill="url(#bar)"/>
+      <text x="1054" y="7" text-anchor="end" font-weight="700" fill="#81f7df">9</text>
+    </g>
+    <g transform="translate(32 219)">
+      <text y="7">AnythingLLM</text>
+      <rect x="278" y="-7" width="700" height="14" rx="7" fill="#1a3048"/>
+      <rect x="278" y="-7" width="166.67" height="14" rx="7" fill="url(#bar)"/>
+      <text x="1054" y="7" text-anchor="end" font-weight="700" fill="#81f7df">5</text>
+    </g>
+    <g transform="translate(32 257)">
+      <text y="7">Opik</text>
+      <rect x="278" y="-7" width="700" height="14" rx="7" fill="#1a3048"/>
+      <rect x="278" y="-7" width="100.00" height="14" rx="7" fill="url(#bar)"/>
+      <text x="1054" y="7" text-anchor="end" font-weight="700" fill="#81f7df">3</text>
+    </g>
+    <g transform="translate(32 295)">
+      <text y="7">Haystack Core Integrations</text>
+      <rect x="278" y="-7" width="700" height="14" rx="7" fill="#1a3048"/>
+      <rect x="278" y="-7" width="33.33" height="14" rx="7" fill="url(#bar)"/>
+      <text x="1054" y="7" text-anchor="end" font-weight="700" fill="#81f7df">1</text>
+    </g>
+    <g transform="translate(32 333)">
+      <text y="7">LangBot</text>
+      <rect x="278" y="-7" width="700" height="14" rx="7" fill="#1a3048"/>
+      <rect x="278" y="-7" width="33.33" height="14" rx="7" fill="url(#bar)"/>
+      <text x="1054" y="7" text-anchor="end" font-weight="700" fill="#81f7df">1</text>
+    </g>
+  </g>
+</svg>
