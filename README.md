@@ -65,37 +65,45 @@
 <table>
   <thead>
     <tr>
-      <th width="33%">上游项目</th>
-      <th width="750">我的贡献</th>
+      <th width="8%">图标</th>
+      <th width="27%">项目名</th>
+      <th width="750">简介</th>
     </tr>
   </thead>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/alibaba/spring-ai-alibaba/5935de325a3a212da3b74c6e311e9748f6b417c3/spring-ai-alibaba-studio/agent-chat-ui/src/app/favicon.png" width="24" align="absmiddle" alt="">&nbsp; <a href="https://github.com/alibaba/spring-ai-alibaba"><strong>Spring AI Alibaba</strong></a></td>
-    <td>压缩长对话时保留图片，恢复任务时保留先前的工具调用结果。</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/alibaba/spring-ai-alibaba/5935de325a3a212da3b74c6e311e9748f6b417c3/spring-ai-alibaba-studio/agent-chat-ui/src/app/favicon.png" width="24" align="absmiddle" alt=""></td>
+    <td><a href="https://github.com/alibaba/spring-ai-alibaba"><strong>Spring AI Alibaba</strong></a></td>
+    <td>面向 Java 开发者的 AI 框架，用于构建智能体和编排多智能体工作流。</td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/infiniflow/ragflow/935c5caeaf58f736e028da93923c317933233ff6/web/public/logo.svg" width="22" align="absmiddle" alt="">&nbsp; <a href="https://github.com/infiniflow/ragflow"><strong>RAGFlow</strong></a></td>
-    <td>让答案引用检索到的原文，避免并行消息节点重复执行同一个 Agent。</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/infiniflow/ragflow/935c5caeaf58f736e028da93923c317933233ff6/web/public/logo.svg" width="22" align="absmiddle" alt=""></td>
+    <td><a href="https://github.com/infiniflow/ragflow"><strong>RAGFlow</strong></a></td>
+    <td>解析复杂文档并构建知识库，为问答和智能体提供可追溯的检索结果。</td>
   </tr>
   <tr>
-    <td><img src="https://skywalking.apache.org/favicons/apple-touch-icon.png" width="24" align="absmiddle" alt="">&nbsp; <a href="https://github.com/apache/skywalking"><strong>Apache SkyWalking</strong></a></td>
-    <td>在会话中标明缺失的内容，避免把非模型操作计入模型评分。</td>
+    <td align="center"><img src="https://skywalking.apache.org/favicons/apple-touch-icon.png" width="24" align="absmiddle" alt=""></td>
+    <td><a href="https://github.com/apache/skywalking"><strong>Apache SkyWalking</strong></a></td>
+    <td>通过调用链、指标和日志监控分布式应用，定位服务性能瓶颈。</td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/5290caa96209d3cdb3d24ff0c308083f613a745e/frontend/public/favicon.png" width="22" align="absmiddle" alt="">&nbsp; <a href="https://github.com/Mintplex-Labs/anything-llm"><strong>AnythingLLM</strong></a></td>
-    <td>限制每次回答的工具调用次数，避免定时任务失败后误发完成通知。</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/5290caa96209d3cdb3d24ff0c308083f613a745e/frontend/public/favicon.png" width="22" align="absmiddle" alt=""></td>
+    <td><a href="https://github.com/Mintplex-Labs/anything-llm"><strong>AnythingLLM</strong></a></td>
+    <td>支持本地部署的 AI 工作台，可接入不同模型、与文档对话并运行智能体。</td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/comet-ml/opik/c3512bb166882753b0a06f7b1684d64832301f45/apps/opik-frontend/src/icons/opik.svg" width="22" align="absmiddle" alt="">&nbsp; <a href="https://github.com/comet-ml/opik"><strong>Opik</strong></a></td>
-    <td>隔离并发任务的追踪记录，修复 LangGraph 审批提示中的乱码。</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/comet-ml/opik/c3512bb166882753b0a06f7b1684d64832301f45/apps/opik-frontend/src/icons/opik.svg" width="22" align="absmiddle" alt=""></td>
+    <td><a href="https://github.com/comet-ml/opik"><strong>Opik</strong></a></td>
+    <td>追踪模型和工具调用，评测大模型应用与智能体的回答质量。</td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/deepset-ai/haystack/4f7a1c31d2419473a26c357d4a80861ffa5b9ea9/docs-website/static/img/logo.svg" width="22" align="absmiddle" alt="">&nbsp; <a href="https://github.com/deepset-ai/haystack-core-integrations"><strong>Haystack Core Integrations</strong></a></td>
-    <td>修复 Valkey 检索组件在 Dragonfly 上丢失向量评分的问题。</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/deepset-ai/haystack/4f7a1c31d2419473a26c357d4a80861ffa5b9ea9/docs-website/static/img/logo.svg" width="22" align="absmiddle" alt=""></td>
+    <td><a href="https://github.com/deepset-ai/haystack-core-integrations"><strong>Haystack Core Integrations</strong></a></td>
+    <td>为 Haystack 提供连接大模型、向量数据库等外部服务的集成组件。</td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/langbot-app/LangBot/1046d99885ebe4b543a7acbe021f512fca573106/res/logo-blue.png" width="22" align="absmiddle" alt="">&nbsp; <a href="https://github.com/langbot-app/LangBot"><strong>LangBot</strong></a></td>
-    <td>将本地向量推理移到独立线程，避免阻塞其他对话。</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/langbot-app/LangBot/1046d99885ebe4b543a7acbe021f512fca573106/res/logo-blue.png" width="22" align="absmiddle" alt=""></td>
+    <td><a href="https://github.com/langbot-app/LangBot"><strong>LangBot</strong></a></td>
+    <td>将 AI 机器人接入飞书、企业微信和 Telegram 等平台，支持知识库问答。</td>
   </tr>
 </table>
 
