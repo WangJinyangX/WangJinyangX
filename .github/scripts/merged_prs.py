@@ -91,7 +91,7 @@ def avatar(owner):
 
 def icon(repo):
     if repo is None:
-        return '<path d="M4 0h.1M12 0h.1M20 0h.1" stroke="#95b5d0" stroke-width="4" stroke-linecap="round"/>'
+        return '<path class="icon" d="M4 0h.1M12 0h.1M20 0h.1" stroke="#95b5d0" stroke-width="4" stroke-linecap="round"/>'
     owner, slug = repo.split("/")
     if repo in DISPLAY_NAMES:
         path = Path(__file__).with_name("logos") / f"{slug}.png"
@@ -100,7 +100,7 @@ def icon(repo):
         src = avatar(owner)
     if src:
         return f'<image y="-12" width="24" height="24" xlink:href="{src}"/>'
-    return '<path d="M4 7v-14q0-3 3-3h13V9H7a2 2 0 0 1 0-4h13M9-6v7" fill="none" stroke="#95b5d0" stroke-width="2"/>'
+    return '<path class="icon" d="M4 7v-14q0-3 3-3h13V9H7a2 2 0 0 1 0-4h13M9-6v7" fill="none" stroke="#95b5d0" stroke-width="2"/>'
 
 
 def chart(counts):
@@ -114,6 +114,17 @@ def chart(counts):
     parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 {height}" width="1120" height="{height}" role="img" aria-labelledby="title">
   <title id="title">{total} merged PRs by {AUTHOR} across {len(counts)} public upstream repositories</title>
   <style>
+    @media (prefers-color-scheme: light) {{
+      .panel {{ fill: #f6f9fd; stroke: #cbd9e7; stroke-width: 2 }}
+      .heading {{ fill: #132b46 }}
+      .labels {{ fill: #253f5c }}
+      .count {{ fill: #006b60 }}
+      .divider {{ stroke: #cbd9e7 }}
+      .icon {{ stroke: #48647e }}
+      .track {{ fill: #e1eaf3 }}
+      #bar stop:first-child {{ stop-color: #3568cf }}
+      #bar stop:last-child {{ stop-color: #008575 }}
+    }}
     @media (prefers-reduced-motion: no-preference) {{
       .bar {{ animation: grow 700ms ease-out }}
       @keyframes grow {{ from {{ transform: scaleX(0) }} to {{ transform: scaleX(1) }} }}
@@ -123,10 +134,10 @@ def chart(counts):
     <linearGradient id="bar"><stop stop-color="#729dff"/><stop offset="1" stop-color="#61f2d5"/></linearGradient>
     <clipPath id="label"><rect x="36" y="-15" width="276" height="30"/></clipPath>
   </defs>
-  <rect width="1120" height="{height}" fill="#081525" rx="18"/>
-  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#dbeaff">
-    <text x="30" y="42" font-size="25" font-weight="700" fill="#f1f7ff"><tspan fill="#81f7df">{total}</tspan> Merged PRs · <tspan fill="#81f7df">{len(counts)}</tspan> Projects</text>
-    <path d="M30 60H1090" stroke="#223850"/>"""]
+  <rect class="panel" width="1120" height="{height}" fill="#081525" rx="18"/>
+  <g class="labels" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#dbeaff">
+    <text class="heading" x="30" y="42" font-size="25" font-weight="700" fill="#f1f7ff"><tspan class="count" fill="#81f7df">{total}</tspan> Merged PRs · <tspan class="count" fill="#81f7df">{len(counts)}</tspan> Projects</text>
+    <path class="divider" d="M30 60H1090" stroke="#223850"/>"""]
     names = {repo: DISPLAY_NAMES.get(repo, repo.split("/")[1]) for repo, _ in rows if repo}
     duplicates = Counter(name.lower() for name in names.values())
     for index, (repo, count) in enumerate(rows):
@@ -141,10 +152,10 @@ def chart(counts):
       {icon(repo)}
       <text x="36" y="6" clip-path="url(#label)">{escape(name)}</text>
       <g transform="translate(324 0)">
-        <rect y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
+        <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
         <rect class="bar" y="-6" width="{654 * count / peak:.2f}" height="12" rx="6" fill="url(#bar)"/>
       </g>
-      <text x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">{count}</text>
+      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">{count}</text>
     </g>""")
     parts.append("  </g>\n</svg>")
     return "\n".join(parts)

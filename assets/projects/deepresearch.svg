@@ -19,6 +19,26 @@
       <stop offset="1" stop-color="#16857f"/>
     </linearGradient>
     <style>
+      @media (prefers-color-scheme: light) {
+        .panel { fill: #ecfdf8; stroke: #a6e3d4; stroke-width: 3 }
+        #grid path { stroke: #006858; stroke-opacity: .055 }
+        #halo stop:first-child { stop-color: #46cdb3; stop-opacity: .21 }
+        #halo stop:last-child { stop-color: #46cdb3 }
+        #glass stop:first-child { stop-color: #fff }
+        #glass stop:last-child { stop-color: #9cebd9 }
+        #light stop:last-child { stop-color: #0e8777 }
+        .label { fill: #006858 }
+        .title { fill: #102942 }
+        .art, .accent { stroke: #088774 }
+        .back-sheet { fill: #99dbce }
+        .middle-sheet { fill: #d1fff1 }
+        .line { stroke: #006659 }
+        .rim { fill: #ecfffb }
+        .handle { stroke: #035c53 }
+        .step { fill: #071d34 }
+        .links, .check, .report { stroke: #005348 }
+        .sources circle { fill: #005348 }
+      }
       @media (prefers-reduced-motion: no-preference) {
         .step { animation: highlight 8.4s ease-in-out infinite }
         .second { animation-delay: -5.6s }
@@ -45,33 +65,33 @@
       }
     </style>
   </defs>
-  <rect width="600" height="248" rx="16" fill="#081525"/>
+  <rect width="600" height="248" rx="16" class="panel" fill="#081525"/>
   <rect width="600" height="248" rx="16" fill="url(#grid)"/>
   <rect width="600" height="248" rx="16" fill="url(#halo)"/>
-  <g fill="#68fadd">
+  <g class="label" fill="#68fadd">
     <text x="28" y="57" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="bold" letter-spacing="2">RESEARCH AGENT</text>
-    <text x="27" y="111" fill="#f1f7ff" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="45" letter-spacing="-1">DeepResearch</text>
-    <path d="M29 136h48" stroke="#68fadd" stroke-width="3" stroke-linecap="round"/>
+    <text x="27" y="111" class="title" fill="#f1f7ff" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="45" letter-spacing="-1">DeepResearch</text>
+    <path d="M29 136h48" class="accent" stroke="#68fadd" stroke-width="3" stroke-linecap="round"/>
     <circle cx="88" cy="136" r="2.3" opacity=".68"/>
     <circle cx="98" cy="136" r="2.3" opacity=".36"/>
   </g>
-  <g fill="none" stroke="#68fadd" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <g class="art" fill="none" stroke="#68fadd" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
     <path opacity=".48" d="M391 47h8m-4-4v8M568 139h8m-4-4v8M389 129h5m-2.5-2.5v5"/>
     <path d="M564 36l18-18m-16 0h16v16" stroke-width="3.2"/>
     <g transform="rotate(-9 465 93)">
-      <rect x="416" y="42" width="89" height="109" rx="8" fill="#0c2b3a" stroke-opacity=".48"/>
-      <rect x="425" y="35" width="89" height="109" rx="8" fill="#16505a" stroke-opacity=".74"/>
+      <rect x="416" y="42" width="89" height="109" rx="8" class="back-sheet" fill="#0c2b3a" stroke-opacity=".48"/>
+      <rect x="425" y="35" width="89" height="109" rx="8" class="middle-sheet" fill="#16505a" stroke-opacity=".74"/>
       <path d="M443 28h55l25 25v75q0 9-9 9h-71q-9 0-9-9V37q0-9 9-9Z" fill="url(#glass)"/>
       <path d="M498 28v17q0 8 8 8h17Z" fill="url(#light)"/>
-      <path d="M448 49h21" stroke="#edfffb" stroke-width="5"/>
+      <path d="M448 49h21" class="line" stroke="#edfffb" stroke-width="5"/>
       <path d="M448 65h48m-48 11h39m-39 11h23" stroke-width="3" opacity=".42"/>
       <path class="report" d="M448 65h48m-48 11h39m-39 11h23" stroke="#d6fffb" stroke-width="3"/>
       <path d="M451 116v-8m10 8v-16m10 16v-12" stroke-width="5"/>
     </g>
     <g class="lens">
-      <path d="m529 124 23 22" stroke="#0a2534" stroke-width="17"/>
+      <path d="m529 124 23 22" class="handle" stroke="#0a2534" stroke-width="17"/>
       <path d="m529 124 23 22" stroke="url(#light)" stroke-width="12"/>
-      <circle cx="507" cy="103" r="34" fill="#082938" stroke="url(#light)" stroke-width="6"/>
+      <circle cx="507" cy="103" r="34" class="rim" fill="#082938" stroke="url(#light)" stroke-width="6"/>
       <circle cx="507" cy="103" r="27" fill="url(#glass)" stroke-opacity=".55"/>
       <g class="sources" opacity="0">
         <path class="links" d="M495 96l14 20 11-22Z" stroke-width="2.5"/>
@@ -84,19 +104,19 @@
       <path class="check" d="m493 104 9 9 18-21" stroke="#bcfff2" stroke-width="5"/>
     </g>
   </g>
-  <path d="M28 175h544" stroke="#68fadd" stroke-opacity=".26"/>
-  <path d="M159 211h30l-6-6m6 6-6 6m216-6h30l-6-6m6 6-6 6" fill="none" stroke="#68fadd" stroke-opacity=".65" stroke-width="2.4"/>
+  <path d="M28 175h544" class="accent" stroke="#68fadd" stroke-opacity=".26"/>
+  <path d="M159 211h30l-6-6m6 6-6 6m216-6h30l-6-6m6 6-6 6" fill="none" class="accent" stroke="#68fadd" stroke-opacity=".65" stroke-width="2.4"/>
   <g font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#e6fffa" stroke-linecap="round" stroke-linejoin="round">
     <g class="step">
-      <path d="M47 208a9 9 0 1 1-18 0 9 9 0 1 1 18 0m-2 6 7 7" fill="none" stroke="#68fadd" stroke-width="3"/>
+      <path d="M47 208a9 9 0 1 1-18 0 9 9 0 1 1 18 0m-2 6 7 7" fill="none" class="accent" stroke="#68fadd" stroke-width="3"/>
       <text x="64" y="219">Search</text>
     </g>
     <g class="step second">
-      <path d="M226 210l6-6a6 6 0 0 1 8 8l-4 4m-3-4-6 6a6 6 0 0 1-8-8l4-4" fill="none" stroke="#68fadd" stroke-width="3"/>
+      <path d="M226 210l6-6a6 6 0 0 1 8 8l-4 4m-3-4-6 6a6 6 0 0 1-8-8l4-4" fill="none" class="accent" stroke="#68fadd" stroke-width="3"/>
       <text x="254" y="219">Cite sources</text>
     </g>
     <g class="step third">
-      <path d="M459 199h13l7 7v17h-20Zm12 0v8h8m-15 5h10m-10 5h7" fill="none" stroke="#68fadd" stroke-width="2.5"/>
+      <path d="M459 199h13l7 7v17h-20Zm12 0v8h8m-15 5h10m-10 5h7" fill="none" class="accent" stroke="#68fadd" stroke-width="2.5"/>
       <text x="492" y="219">Report</text>
     </g>
   </g>
