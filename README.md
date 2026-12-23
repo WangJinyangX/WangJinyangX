@@ -1,9 +1,9 @@
 <img src="assets/agent-network.svg" width="100%" alt="Jinyang Wang · AI Application Developer · Agent 从问题规划、并行检索与工具调用到核验证据并作答">
 
 <p align="center">
-  <a href="#user-content-featured-projects"><strong>Featured Projects</strong></a>　 · 　
-  <a href="#user-content-open-source"><strong>Open Source</strong></a>　 · 　
-  <a href="#user-content-tech-stack"><strong>Tech Stack</strong></a>
+  <a href="#user-content--featured-projects"><strong>Featured Projects</strong></a>　 · 　
+  <a href="#user-content--open-source"><strong>Open Source</strong></a>　 · 　
+  <a href="#user-content--tech-stack"><strong>Tech Stack</strong></a>
 </p>
 
 <p align="center">
