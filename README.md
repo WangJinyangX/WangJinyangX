@@ -62,50 +62,19 @@
 
 <h2><img src="assets/upstream.svg" width="20" alt=""> Open Source</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th width="8%">图标</th>
-      <th width="27%">项目名</th>
-      <th width="750">简介</th>
-    </tr>
-  </thead>
-  <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/alibaba/spring-ai-alibaba/5935de325a3a212da3b74c6e311e9748f6b417c3/spring-ai-alibaba-studio/agent-chat-ui/src/app/favicon.png" width="24" align="absmiddle" alt=""></td>
-    <td><a href="https://github.com/alibaba/spring-ai-alibaba"><strong>Spring AI Alibaba</strong></a></td>
-    <td>面向 Java 开发者的 AI 框架，用于构建智能体和编排多智能体工作流。</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/infiniflow/ragflow/935c5caeaf58f736e028da93923c317933233ff6/web/public/logo.svg" width="22" align="absmiddle" alt=""></td>
-    <td><a href="https://github.com/infiniflow/ragflow"><strong>RAGFlow</strong></a></td>
-    <td>解析复杂文档并构建知识库，为问答和智能体提供可追溯的检索结果。</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://skywalking.apache.org/favicons/apple-touch-icon.png" width="24" align="absmiddle" alt=""></td>
-    <td><a href="https://github.com/apache/skywalking"><strong>Apache SkyWalking</strong></a></td>
-    <td>通过调用链、指标和日志监控分布式应用，定位服务性能瓶颈。</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/5290caa96209d3cdb3d24ff0c308083f613a745e/frontend/public/favicon.png" width="22" align="absmiddle" alt=""></td>
-    <td><a href="https://github.com/Mintplex-Labs/anything-llm"><strong>AnythingLLM</strong></a></td>
-    <td>支持本地部署的 AI 工作台，可接入不同模型、与文档对话并运行智能体。</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/comet-ml/opik/c3512bb166882753b0a06f7b1684d64832301f45/apps/opik-frontend/src/icons/opik.svg" width="22" align="absmiddle" alt=""></td>
-    <td><a href="https://github.com/comet-ml/opik"><strong>Opik</strong></a></td>
-    <td>追踪模型和工具调用，评测大模型应用与智能体的回答质量。</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/deepset-ai/haystack/4f7a1c31d2419473a26c357d4a80861ffa5b9ea9/docs-website/static/img/logo.svg" width="22" align="absmiddle" alt=""></td>
-    <td><a href="https://github.com/deepset-ai/haystack-core-integrations"><strong>Haystack Core Integrations</strong></a></td>
-    <td>为 Haystack 提供连接大模型、向量数据库等外部服务的集成组件。</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/langbot-app/LangBot/1046d99885ebe4b543a7acbe021f512fca573106/res/logo-blue.png" width="22" align="absmiddle" alt=""></td>
-    <td><a href="https://github.com/langbot-app/LangBot"><strong>LangBot</strong></a></td>
-    <td>将 AI 机器人接入飞书、企业微信和 Telegram 等平台，支持知识库问答。</td>
-  </tr>
-</table>
+<img src="https://raw.githubusercontent.com/alibaba/spring-ai-alibaba/5935de325a3a212da3b74c6e311e9748f6b417c3/spring-ai-alibaba-studio/agent-chat-ui/src/app/favicon.png" width="24" align="absmiddle" alt="">&nbsp; **[Spring AI Alibaba](https://github.com/alibaba/spring-ai-alibaba)**：面向 Java 开发者的 AI 框架，用于构建智能体和编排多智能体工作流。
+
+<img src="https://raw.githubusercontent.com/infiniflow/ragflow/935c5caeaf58f736e028da93923c317933233ff6/web/public/logo.svg" width="22" align="absmiddle" alt="">&nbsp; **[RAGFlow](https://github.com/infiniflow/ragflow)**：解析复杂文档并构建知识库，为问答和智能体提供可追溯的检索结果。
+
+<img src="https://skywalking.apache.org/favicons/apple-touch-icon.png" width="24" align="absmiddle" alt="">&nbsp; **[Apache SkyWalking](https://github.com/apache/skywalking)**：通过调用链、指标和日志监控分布式应用，定位服务性能瓶颈。
+
+<img src="https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/5290caa96209d3cdb3d24ff0c308083f613a745e/frontend/public/favicon.png" width="22" align="absmiddle" alt="">&nbsp; **[AnythingLLM](https://github.com/Mintplex-Labs/anything-llm)**：支持本地部署的 AI 工作台，可接入不同模型、与文档对话并运行智能体。
+
+<img src="https://raw.githubusercontent.com/comet-ml/opik/c3512bb166882753b0a06f7b1684d64832301f45/apps/opik-frontend/src/icons/opik.svg" width="22" align="absmiddle" alt="">&nbsp; **[Opik](https://github.com/comet-ml/opik)**：追踪模型和工具调用，评测大模型应用与智能体的回答质量。
+
+<img src="https://raw.githubusercontent.com/deepset-ai/haystack/4f7a1c31d2419473a26c357d4a80861ffa5b9ea9/docs-website/static/img/logo.svg" width="22" align="absmiddle" alt="">&nbsp; **[Haystack Core Integrations](https://github.com/deepset-ai/haystack-core-integrations)**：为 Haystack 提供连接大模型、向量数据库等外部服务的集成组件。
+
+<img src="https://raw.githubusercontent.com/langbot-app/LangBot/1046d99885ebe4b543a7acbe021f512fca573106/res/logo-blue.png" width="22" align="absmiddle" alt="">&nbsp; **[LangBot](https://github.com/langbot-app/LangBot)**：将 AI 机器人接入飞书、企业微信和 Telegram 等平台，支持知识库问答。
 
 <img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/output/merged-prs.svg" width="100%" alt="我在公开上游项目中已合并的 PR 数量，按仓库统计，每日自动更新">
 
