@@ -57,7 +57,7 @@
   <thead>
     <tr>
       <th colspan="2" width="36%">上游项目</th>
-      <th width="500">我参与的修复</th>
+      <th width="600">我参与的修复</th>
       <th width="11%">已合并</th>
     </tr>
   </thead>
