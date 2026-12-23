@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 184" width="600" height="184" role="img" aria-labelledby="title">
+  <title id="title">AI Trip Planner · ITINERARY PLANNING</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#9dc5f7" stroke-opacity=".09"/>
+    </pattern>
+    <radialGradient id="halo" cx="81%" cy="53%" r="34%" gradientTransform="translate(0 -1.06) scale(1 3)">
+      <stop stop-color="#7ecfff" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#2566ca" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#2566ca"/>
+      <stop offset="1" stop-color="#0a1930"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".7" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".47" stop-color="#7ecfff"/>
+      <stop offset="1" stop-color="#2566ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="184" rx="16" fill="#081525"/>
+  <rect width="600" height="184" rx="16" fill="url(#grid)"/>
+  <rect width="600" height="184" rx="16" fill="url(#halo)"/>
+  <g fill="#7ecfff">
+    <text x="28" y="57" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="bold" letter-spacing="2">ITINERARY PLANNING</text>
+    <text x="27" y="111" fill="#f1f7ff" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="41" letter-spacing="-1">AI Trip Planner</text>
+    <path d="M29 136h48" stroke="#7ecfff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="88" cy="136" r="2.3" opacity=".68"/>
+    <circle cx="98" cy="136" r="2.3" opacity=".36"/>
+  </g>
+  <g fill="none" stroke="#7ecfff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path opacity=".48" d="M391 47h8m-4-4v8M568 139h8m-4-4v8M563 29h5m-2.5-2.5v5M389 129h5m-2.5-2.5v5"/>
+    <path d="m400 136 19-68 45-15 42 14 46-13 15 73-53 21-54-19Z" fill="url(#glass)"/>
+    <path d="m464 53 42 14 8 81-54-19Z" fill="#0e2345"/>
+    <path d="m419 68 45-15-4 76-60 7Z" fill="#5299ff" fill-opacity=".25"/>
+    <path d="m411 98 52-18 46 15 49-13m-151 31 54-12 50 17 51-19M440 61l-12 71m54-73 4 79m45-78 10 76" stroke-opacity=".32"/>
+    <path d="M422 117q12-27 38-20t35 15q12 7 24-19" stroke="#e0faff" stroke-width="3" stroke-dasharray="5 7"/>
+    <circle cx="422" cy="117" r="6" fill="#e4faff"/>
+    <ellipse cx="519" cy="92" rx="17" ry="6" fill="#449eff" fill-opacity=".4"/>
+    <path d="M519 91c-3-6-27-25-27-41a27 27 0 1 1 54 0c0 16-24 35-27 41Z" fill="url(#light)" stroke="#c0eaff"/>
+    <circle cx="519" cy="50" r="11" fill="#0e2f5c" stroke="#ebfaff" stroke-width="3"/>
+  </g>
+</svg>

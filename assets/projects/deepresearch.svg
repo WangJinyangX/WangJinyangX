@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 184" width="600" height="184" role="img" aria-labelledby="title">
+  <title id="title">DeepResearch · RESEARCH AGENT</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#9dc5f7" stroke-opacity=".09"/>
+    </pattern>
+    <radialGradient id="halo" cx="81%" cy="53%" r="34%" gradientTransform="translate(0 -1.06) scale(1 3)">
+      <stop stop-color="#68fadd" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#16857f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#16857f"/>
+      <stop offset="1" stop-color="#0a1930"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".7" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".47" stop-color="#68fadd"/>
+      <stop offset="1" stop-color="#16857f"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="184" rx="16" fill="#081525"/>
+  <rect width="600" height="184" rx="16" fill="url(#grid)"/>
+  <rect width="600" height="184" rx="16" fill="url(#halo)"/>
+  <g fill="#68fadd">
+    <text x="28" y="57" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="bold" letter-spacing="2">RESEARCH AGENT</text>
+    <text x="27" y="111" fill="#f1f7ff" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="41" letter-spacing="-1">DeepResearch</text>
+    <path d="M29 136h48" stroke="#68fadd" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="88" cy="136" r="2.3" opacity=".68"/>
+    <circle cx="98" cy="136" r="2.3" opacity=".36"/>
+  </g>
+  <g fill="none" stroke="#68fadd" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path opacity=".48" d="M391 47h8m-4-4v8M568 139h8m-4-4v8M563 29h5m-2.5-2.5v5M389 129h5m-2.5-2.5v5"/>
+    <g transform="rotate(-9 465 93)">
+      <rect x="416" y="42" width="89" height="109" rx="8" fill="#0c2b3a" stroke-opacity=".48"/>
+      <rect x="425" y="35" width="89" height="109" rx="8" fill="#16505a" stroke-opacity=".74"/>
+      <path d="M443 28h55l25 25v75q0 9-9 9h-71q-9 0-9-9V37q0-9 9-9Z" fill="url(#glass)"/>
+      <path d="M498 28v17q0 8 8 8h17Z" fill="url(#light)"/>
+      <path d="M448 49h21" stroke="#edfffb" stroke-width="5"/>
+      <path d="M448 65h48m-48 11h39m-39 11h23" stroke-width="3" opacity=".7"/>
+      <path d="M451 116v-8m10 8v-16m10 16v-12" stroke-width="5"/>
+    </g>
+    <path d="m529 124 23 22" stroke="#0a2534" stroke-width="17"/>
+    <path d="m529 124 23 22" stroke="url(#light)" stroke-width="12"/>
+    <circle cx="507" cy="103" r="34" fill="#082938" stroke="url(#light)" stroke-width="6"/>
+    <circle cx="507" cy="103" r="27" fill="url(#glass)" stroke-opacity=".55"/>
+    <path d="m493 104 9 9 18-21" stroke="#bcfff2" stroke-width="5"/>
+  </g>
+</svg>
