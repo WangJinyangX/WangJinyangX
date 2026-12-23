@@ -65,52 +65,37 @@
 <table>
   <thead>
     <tr>
-      <th colspan="2" width="34%">上游项目</th>
-      <th width="600">我参与的修复</th>
-      <th width="18%">代表 PR</th>
+      <th width="33%">上游项目</th>
+      <th width="750">我的贡献</th>
     </tr>
   </thead>
   <tr>
-    <td align="center"><a href="https://github.com/alibaba/spring-ai-alibaba"><img src="https://raw.githubusercontent.com/alibaba/spring-ai-alibaba/5935de325a3a212da3b74c6e311e9748f6b417c3/spring-ai-alibaba-studio/agent-chat-ui/src/app/favicon.png" width="24" alt="Spring AI Alibaba"></a></td>
-    <td><a href="https://github.com/alibaba/spring-ai-alibaba"><strong>Spring AI Alibaba</strong></a></td>
-    <td>压缩长对话时保留图片，让用户能继续追问图片内容。</td>
-    <td align="center"><a href="https://github.com/alibaba/spring-ai-alibaba/pull/5253"><img src="assets/merged.svg" width="65" align="absmiddle" alt="Merged">&nbsp;#5253</a></td>
+    <td><img src="https://raw.githubusercontent.com/alibaba/spring-ai-alibaba/5935de325a3a212da3b74c6e311e9748f6b417c3/spring-ai-alibaba-studio/agent-chat-ui/src/app/favicon.png" width="24" align="absmiddle" alt="">&nbsp; <a href="https://github.com/alibaba/spring-ai-alibaba"><strong>Spring AI Alibaba</strong></a></td>
+    <td>压缩长对话时保留图片，恢复任务时保留先前的工具调用结果。</td>
   </tr>
   <tr>
-    <td align="center"><a href="https://github.com/infiniflow/ragflow"><img src="https://raw.githubusercontent.com/infiniflow/ragflow/935c5caeaf58f736e028da93923c317933233ff6/web/public/logo.svg" width="22" alt="RAGFlow"></a></td>
-    <td><a href="https://github.com/infiniflow/ragflow"><strong>RAGFlow</strong></a></td>
-    <td>让并行消息节点共享一次 Agent 执行，避免重复调用模型。</td>
-    <td align="center"><a href="https://github.com/infiniflow/ragflow/pull/23717"><img src="assets/merged.svg" width="65" align="absmiddle" alt="Merged">&nbsp;#23717</a></td>
+    <td><img src="https://raw.githubusercontent.com/infiniflow/ragflow/935c5caeaf58f736e028da93923c317933233ff6/web/public/logo.svg" width="22" align="absmiddle" alt="">&nbsp; <a href="https://github.com/infiniflow/ragflow"><strong>RAGFlow</strong></a></td>
+    <td>让答案引用检索到的原文，避免并行消息节点重复执行同一个 Agent。</td>
   </tr>
   <tr>
-    <td align="center"><a href="https://github.com/apache/skywalking"><img src="https://skywalking.apache.org/favicons/apple-touch-icon.png" width="24" alt="Apache SkyWalking"></a></td>
-    <td><a href="https://github.com/apache/skywalking"><strong>Apache SkyWalking</strong></a></td>
-    <td>采样时排除已知的非模型操作，避免误计模型评分。</td>
-    <td align="center"><a href="https://github.com/apache/skywalking/pull/14357"><img src="assets/merged.svg" width="65" align="absmiddle" alt="Merged">&nbsp;#14357</a></td>
+    <td><img src="https://skywalking.apache.org/favicons/apple-touch-icon.png" width="24" align="absmiddle" alt="">&nbsp; <a href="https://github.com/apache/skywalking"><strong>Apache SkyWalking</strong></a></td>
+    <td>在会话中标明缺失的内容，避免把非模型操作计入模型评分。</td>
   </tr>
   <tr>
-    <td align="center"><a href="https://github.com/Mintplex-Labs/anything-llm"><img src="https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/5290caa96209d3cdb3d24ff0c308083f613a745e/frontend/public/favicon.png" width="22" alt="AnythingLLM"></a></td>
-    <td><a href="https://github.com/Mintplex-Labs/anything-llm"><strong>AnythingLLM</strong></a></td>
-    <td>让 Agent 在单次回答中严格遵守工具调用次数上限。</td>
-    <td align="center"><a href="https://github.com/Mintplex-Labs/anything-llm/pull/7830"><img src="assets/merged.svg" width="65" align="absmiddle" alt="Merged">&nbsp;#7830</a></td>
+    <td><img src="https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/5290caa96209d3cdb3d24ff0c308083f613a745e/frontend/public/favicon.png" width="22" align="absmiddle" alt="">&nbsp; <a href="https://github.com/Mintplex-Labs/anything-llm"><strong>AnythingLLM</strong></a></td>
+    <td>限制每次回答的工具调用次数，避免定时任务失败后误发完成通知。</td>
   </tr>
   <tr>
-    <td align="center"><a href="https://github.com/comet-ml/opik"><img src="https://raw.githubusercontent.com/comet-ml/opik/c3512bb166882753b0a06f7b1684d64832301f45/apps/opik-frontend/src/icons/opik.svg" width="22" alt="Opik"></a></td>
-    <td><a href="https://github.com/comet-ml/opik"><strong>Opik</strong></a></td>
-    <td>隔离并发运行的 Haystack 任务，避免混用追踪 ID。</td>
-    <td align="center"><a href="https://github.com/comet-ml/opik/pull/10571"><img src="assets/merged.svg" width="65" align="absmiddle" alt="Merged">&nbsp;#10571</a></td>
+    <td><img src="https://raw.githubusercontent.com/comet-ml/opik/c3512bb166882753b0a06f7b1684d64832301f45/apps/opik-frontend/src/icons/opik.svg" width="22" align="absmiddle" alt="">&nbsp; <a href="https://github.com/comet-ml/opik"><strong>Opik</strong></a></td>
+    <td>隔离并发任务的追踪记录，修复 LangGraph 审批提示中的乱码。</td>
   </tr>
   <tr>
-    <td align="center"><a href="https://github.com/deepset-ai/haystack-core-integrations"><img src="https://raw.githubusercontent.com/deepset-ai/haystack/4f7a1c31d2419473a26c357d4a80861ffa5b9ea9/docs-website/static/img/logo.svg" width="22" alt="Haystack Core Integrations"></a></td>
-    <td><a href="https://github.com/deepset-ai/haystack-core-integrations"><strong>Haystack Core Integrations</strong></a></td>
-    <td>让 Valkey 检索组件在 Dragonfly 上正确返回向量评分。</td>
-    <td align="center"><a href="https://github.com/deepset-ai/haystack-core-integrations/pull/4470"><img src="assets/merged.svg" width="65" align="absmiddle" alt="Merged">&nbsp;#4470</a></td>
+    <td><img src="https://raw.githubusercontent.com/deepset-ai/haystack/4f7a1c31d2419473a26c357d4a80861ffa5b9ea9/docs-website/static/img/logo.svg" width="22" align="absmiddle" alt="">&nbsp; <a href="https://github.com/deepset-ai/haystack-core-integrations"><strong>Haystack Core Integrations</strong></a></td>
+    <td>修复 Valkey 检索组件在 Dragonfly 上丢失向量评分的问题。</td>
   </tr>
   <tr>
-    <td align="center"><a href="https://github.com/langbot-app/LangBot"><img src="https://raw.githubusercontent.com/langbot-app/LangBot/1046d99885ebe4b543a7acbe021f512fca573106/res/logo-blue.png" width="22" alt="LangBot"></a></td>
-    <td><a href="https://github.com/langbot-app/LangBot"><strong>LangBot</strong></a></td>
-    <td>把本地向量推理移出事件循环，让其他对话可以及时响应。</td>
-    <td align="center"><a href="https://github.com/langbot-app/LangBot/pull/3791"><img src="assets/merged.svg" width="65" align="absmiddle" alt="Merged">&nbsp;#3791</a></td>
+    <td><img src="https://raw.githubusercontent.com/langbot-app/LangBot/1046d99885ebe4b543a7acbe021f512fca573106/res/logo-blue.png" width="22" align="absmiddle" alt="">&nbsp; <a href="https://github.com/langbot-app/LangBot"><strong>LangBot</strong></a></td>
+    <td>将本地向量推理移到独立线程，避免阻塞其他对话。</td>
   </tr>
 </table>
 
