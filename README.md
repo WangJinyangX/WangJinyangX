@@ -17,36 +17,36 @@
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/DeepResearch"><img src="assets/projects/deepresearch.svg" width="100%" alt="DeepResearch · 研究工作台"></a>
       <p>从网页和授权资料生成研究报告。读者可以逐条核对引用，针对遗漏的问题补查，再交给团队审核发布。</p>
-      <sub>LangGraph · Spring Boot · Milvus</sub>
+      <code>LangGraph</code> <code>Spring Boot</code> <code>Milvus</code>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/langchain-trip-planner"><img src="assets/projects/trip-planner.svg" width="100%" alt="langchain-trip-planner · AI 旅行规划"></a>
       <p>结合高德地图、固定预约和路程安排自由行。想调整某一天时，用自然语言提出要求，预览后再确认。</p>
-      <sub>LangGraph · 高德 MCP · Java</sub>
+      <code>LangGraph</code> <code>高德 MCP</code> <code>Java</code>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/Causelume"><img src="assets/projects/causelume.svg" width="100%" alt="Causelume · 故障诊断"></a>
       <p>值班人员从告警工单发起调查，可借助 HolmesGPT 核对指标与脱敏日志，记录处置过程并验证服务恢复情况。</p>
-      <sub>HolmesGPT · Prometheus · Loki</sub>
+      <code>HolmesGPT</code> <code>Prometheus</code> <code>Loki</code>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/TillWeave"><img src="assets/projects/tillweave.svg" width="100%" alt="TillWeave · 门店经营分析"></a>
       <p>排除数据未交齐的门店后比较同店销售。销售额下降时，助手核对收款、退款和库存，帮助定位原因。</p>
-      <sub>Spring Boot · Python · PostgreSQL</sub>
+      <code>Spring Boot</code> <code>Python</code> <code>PostgreSQL</code>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/ManuLattice"><img src="assets/projects/manulattice.svg" width="100%" alt="ManuLattice · 工厂运营"></a>
       <p>按工厂跟踪订单与备料。助手分析缺料对交期的影响，质检员可按原料批次追溯受影响的订单。</p>
-      <sub>Spring Boot · FastAPI · PostgreSQL</sub>
+      <code>Spring Boot</code> <code>FastAPI</code> <code>PostgreSQL</code>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/ShopMate-AI"><img src="assets/projects/shopmate.svg" width="100%" alt="ShopMate-AI · 商城导购"></a>
       <p>按预算、收货地区和库存推荐商品，引用商家政策解答疑问。加购、取消订单和申请售后均需顾客确认。</p>
-      <sub>TypeScript · Vue 3 · SQLite FTS5</sub>
+      <code>TypeScript</code> <code>Vue 3</code> <code>SQLite FTS5</code>
     </td>
   </tr>
 </table>
@@ -57,7 +57,7 @@
   <thead>
     <tr>
       <th colspan="2" width="36%">上游项目</th>
-      <th width="53%">我参与的修复</th>
+      <th width="500">我参与的修复</th>
       <th width="11%">已合并</th>
     </tr>
   </thead>
