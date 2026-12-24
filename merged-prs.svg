@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 312" width="1120" height="312" role="img" aria-labelledby="title">
-  <title id="title">51 merged PRs by WangJinyangX across 7 public upstream repositories</title>
+  <title id="title">57 merged PRs by WangJinyangX across 7 public upstream repositories</title>
   <style>
     @media (prefers-color-scheme: light) {
       .panel { fill: #f6f9fd; stroke: #cbd9e7; stroke-width: 2 }
@@ -23,7 +23,7 @@
   </defs>
   <rect class="panel" width="1120" height="312" fill="#081525" rx="18"/>
   <g class="labels" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#dbeaff">
-    <text class="heading" x="30" y="42" font-size="25" font-weight="700" fill="#f1f7ff"><tspan class="count" fill="#81f7df">51</tspan> Merged PRs · <tspan class="count" fill="#81f7df">7</tspan> Projects</text>
+    <text class="heading" x="30" y="42" font-size="25" font-weight="700" fill="#f1f7ff"><tspan class="count" fill="#81f7df">57</tspan> Merged PRs · <tspan class="count" fill="#81f7df">7</tspan> Projects</text>
     <path class="divider" d="M30 60H1090" stroke="#223850"/>
     <g transform="translate(30 86)">
       <title>alibaba/spring-ai-alibaba</title>
@@ -33,7 +33,7 @@
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
         <rect class="bar" y="-6" width="654.00" height="12" rx="6" fill="url(#bar)"/>
       </g>
-      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">21</text>
+      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">23</text>
     </g>
     <g transform="translate(30 118)">
       <title>infiniflow/ragflow</title>
@@ -41,9 +41,9 @@
       <text x="36" y="6" clip-path="url(#label)">RAGFlow</text>
       <g transform="translate(324 0)">
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="342.57" height="12" rx="6" fill="url(#bar)"/>
+        <rect class="bar" y="-6" width="341.22" height="12" rx="6" fill="url(#bar)"/>
       </g>
-      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">11</text>
+      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">12</text>
     </g>
     <g transform="translate(30 150)">
       <title>apache/skywalking</title>
@@ -51,7 +51,7 @@
       <text x="36" y="6" clip-path="url(#label)">Apache SkyWalking</text>
       <g transform="translate(324 0)">
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="280.29" height="12" rx="6" fill="url(#bar)"/>
+        <rect class="bar" y="-6" width="255.91" height="12" rx="6" fill="url(#bar)"/>
       </g>
       <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">9</text>
     </g>
@@ -61,9 +61,9 @@
       <text x="36" y="6" clip-path="url(#label)">AnythingLLM</text>
       <g transform="translate(324 0)">
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="155.71" height="12" rx="6" fill="url(#bar)"/>
+        <rect class="bar" y="-6" width="199.04" height="12" rx="6" fill="url(#bar)"/>
       </g>
-      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">5</text>
+      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">7</text>
     </g>
     <g transform="translate(30 214)">
       <title>comet-ml/opik</title>
@@ -71,27 +71,27 @@
       <text x="36" y="6" clip-path="url(#label)">Opik</text>
       <g transform="translate(324 0)">
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="93.43" height="12" rx="6" fill="url(#bar)"/>
+        <rect class="bar" y="-6" width="85.30" height="12" rx="6" fill="url(#bar)"/>
       </g>
       <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">3</text>
     </g>
     <g transform="translate(30 246)">
-      <title>deepset-ai/haystack-core-integrations</title>
-      <image y="-12" width="24" height="24" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAAUVBMVEVMaXElV/8kWP8qVf8kV/8lV/8kWP8lWP8kV/8kWP8eWv8fX/8lWP/////X4P/l6//B0P95mf9qjf/F0v+Mp/+Kpv81ZP+ftf+yxP/w9P9hhv+DgaBUAAAADHRSTlMAwIcS7nPC/uhiERAu36XSAAAACXBIWXMAACxLAAAsSwGlPZapAAAAyElEQVRIie3XTRNDMBSF4RNEglxFKqH//4d2+jGtWiVn0wXvzuKZmMuMCwBQ6toal5SxtW7xrqlcVlXzcoXLrniel++ca4A28z5fVSW0o9KoOahgOWiR+Pz2GTgyHBRG7ycKDiLXE7pzOMybs162DYmwl119IlxZ2Iss06eYDr3I/L0aT/jf4YQQAgV/GzNOjPPmG5YBF5GRggM9nCVuhnPzPibCpHAEaDhn+AWp5qDil8COXTvBLrr8as0v80CrVfrvg9Ldw9wBEX6S0MR5lp0AAAAASUVORK5CYII="/>
-      <text x="36" y="6" clip-path="url(#label)">Haystack Core Integrations</text>
-      <g transform="translate(324 0)">
-        <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="31.14" height="12" rx="6" fill="url(#bar)"/>
-      </g>
-      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">1</text>
-    </g>
-    <g transform="translate(30 278)">
       <title>langbot-app/LangBot</title>
       <image y="-12" width="24" height="24" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAAolBMVEVMaXFGk99Hkt5FkNpGkt5Fk99Gkd5Fkd1KgNVGkt5HleJGkt1Ik93///8+jt1Ekd5Hkt07jNz///39+vdGkdr9/v9updw+jdtCj9vY4uz49/X//vrU3+pJmOZKmumZveCrx+Kyy+Pp7O/D1eZOldpKktqQt99oott/rtzK2ed1qNthnttTl9rw8fK70OTh5+1IleJYmdqkwd+Gst1Lne1JlN1OR78MAAAAC3RSTlMApX192lNK/QT7z/CsIOIAAAAJcEhZcwAACxIAAAsSAdLdfvwAAANMSURBVEiJnZfreqIwEIZx11bczOSEkUhQAUFBRatu7//W9gm6ioit5fs1pbzMKQyj4ziO67hvvf6QvKBhv/fmOq5TyXXe+7PZxyscIR+zWf/9TLrO7+l0MBy8Bg6Gg+n0tyVd59ffV6mzBsO/vyz5Ph38iCNkMJi+O477Z/pDjpDB9I/rvM1+zBEymL05vW5gz+l/dAE/+s6zvnP+JTp02q4CAGGMAcBz+hHkwKjwR2maaSEYwKsgMJGN54twMpkUUb712ROvDZADTZcTT2IlaZJ4Ixh8DwLz872lpBcEnpGIsjxmFL4DgWWxhyiT3XK92oxP0cRDJcMN/eRfgsDSQiqZzA++oJRSIbI8NAqTsWC8mWoN5Gy0kMrsDraWZzE6mgeIyfowaqZaA8GPpPKOd3UEItYlKq8slltBeCsIdO0pcxTk7sn8U6wDVDbxpa47rXkchYgLffdYq09xCielRDS7jPFHEERusNy0lJ5rnW3me6nkYnQjb6C/QBmJtpaBPYRpbJSMfGiCnB1KDFYXh7ai5IoB2APsH43y1teI/oNAc4PhiF3+EOJyBycXG4heIBa66RHEXGJ8iVTncTSmNh1e2StrA10Ft5hqYIRyXoGgjwYxOFV+dGQUBnll2yqcb6mDfoxyaa8CHXuoFCZbxm1vrb1PGScglhIX/nNQLKVCid6Ygk1AIZ4jrJ4SjsizUEGcjFIKg40Fl0ZJheVGcxtKgJOMtRRnZ+PgLJ2gUnKngXC23Vs7tv84e9QP7Vh7uK/OFOjNokximxYBuinKJDrbrTlytk3w0l/Q+rD1z6cL6NVuryoBf3e9DMCu79bVftLHeiMb45ifXTNd2LeneeRq/WgRB2B+JDEYP5zVKlRzEvY8c3YVuYiK7c4oc3x8O6rUTS4+gQk9airbzBOp5K71fdQFmpxSsT0tJmFD+8BOgLjG1UbHKERv5Y+jxGCbzP7UOnM4yyboxYWd/tJrKkiKZSruRusNTPd2mCF6++O4qdVWP5+rukCFstzlaTXG78UePpW34tBVWIbzg29vehB/aO3NI6dZNei/+Ao/+3aQ2wn9XnfLw8sUIcPu60qv64L01nUlc7sugU7ntdPpuuh2Xa27L/Mdfz78A185slpbALOCAAAAAElFTkSuQmCC"/>
       <text x="36" y="6" clip-path="url(#label)">LangBot</text>
       <g transform="translate(324 0)">
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="31.14" height="12" rx="6" fill="url(#bar)"/>
+        <rect class="bar" y="-6" width="56.87" height="12" rx="6" fill="url(#bar)"/>
+      </g>
+      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">2</text>
+    </g>
+    <g transform="translate(30 278)">
+      <title>deepset-ai/haystack-core-integrations</title>
+      <image y="-12" width="24" height="24" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAAUVBMVEVMaXElV/8kWP8qVf8kV/8lV/8kWP8lWP8kV/8kWP8eWv8fX/8lWP/////X4P/l6//B0P95mf9qjf/F0v+Mp/+Kpv81ZP+ftf+yxP/w9P9hhv+DgaBUAAAADHRSTlMAwIcS7nPC/uhiERAu36XSAAAACXBIWXMAACxLAAAsSwGlPZapAAAAyElEQVRIie3XTRNDMBSF4RNEglxFKqH//4d2+jGtWiVn0wXvzuKZmMuMCwBQ6toal5SxtW7xrqlcVlXzcoXLrniel++ca4A28z5fVSW0o9KoOahgOWiR+Pz2GTgyHBRG7ycKDiLXE7pzOMybs162DYmwl119IlxZ2Iss06eYDr3I/L0aT/jf4YQQAgV/GzNOjPPmG5YBF5GRggM9nCVuhnPzPibCpHAEaDhn+AWp5qDil8COXTvBLrr8as0v80CrVfrvg9Ldw9wBEX6S0MR5lp0AAAAASUVORK5CYII="/>
+      <text x="36" y="6" clip-path="url(#label)">Haystack Core Integrations</text>
+      <g transform="translate(324 0)">
+        <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
+        <rect class="bar" y="-6" width="28.43" height="12" rx="6" fill="url(#bar)"/>
       </g>
       <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">1</text>
     </g>
