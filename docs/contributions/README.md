@@ -1,21 +1,23 @@
 ## 按项目查看
 
-- [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、记忆与对话压缩、工具执行、任务路由与恢复
-- [RAGFlow](#ragflow) · 工作流导入、会话恢复、检索引用与并行输出
+- [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、记忆与对话压缩、工具执行、任务路由、流式映射与恢复
+- [RAGFlow](#ragflow) · 工作流导入、会话恢复、检索引用与证据快照、并行输出
 - [Apache SkyWalking](#apache-skywalking) · 模型费用估算、AI 评估、Agent 会话记录、消息队列与数据库指标
-- [AnythingLLM](#anythingllm) · 工具调用上限、定时任务、网页引用、Excel 导出与邮件导入
+- [AnythingLLM](#anythingllm) · 模型路由、检索降级、工具调用上限、定时任务与文档处理
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
-- [LangBot](#langbot) · 本地向量推理与聊天请求的并发处理
+- [LangBot](#langbot) · 本地向量推理与聊天请求并发、长消息拆分
 - [Opik](#opik) · Haystack 并发追踪、LangGraph 审批提示与流式调用
 
 <h2 align="center">Spring AI Alibaba</h2>
 
 　　[Spring AI Alibaba](https://github.com/alibaba/spring-ai-alibaba) 是用 Java 构建智能助手和工作流的框架。以订单助手为例，它可能先调用工具查订单，再等待用户确认，最后执行下一步。框架用 Agent 协调模型与工具，用图中的节点和分支安排执行顺序，并把中间状态存为检查点，让任务暂停后能从原处继续。
 
-　　我主要改进了 **Agent 执行与对话恢复**。在任务编排中，我修复了同一问题被重复分派、检索失败后仍继续写作、并行工具超时却报告成功等问题。模型重试和循环执行时，框架会核对调用额度。处理长对话时，Agent 能读取刚搜到的记忆，压缩历史时会保留含图片的轮次。我也修复了任务恢复时误删工具结果、并发请求互相覆盖消息的问题。
+　　我主要改进了 **Agent 执行与对话恢复**。在任务编排中，我修复了同一问题被重复分派、检索失败后仍继续写作、并行工具超时却报告成功等问题，并改进了路由模型的钩子顺序和流式结果映射。模型重试和循环执行时，框架会核对调用额度。处理长对话时，Agent 能读取刚搜到的记忆，压缩历史时会保留含图片的轮次。我也修复了任务恢复时误删工具结果、并发请求互相覆盖消息的问题。
 
 | 已合并的 PR |
 | --- |
+| **让自定义流式映射真正作用到节点结果和消息**<br>　　使用 `GraphFlux.of` 为数据流设置结果和片段映射时，执行器原先只传递底层 `Flux`，跳过了两个回调，下游因此可能读到响应包装对象而非约定的业务值。`NodeExecutor` 现在在共享上游前对每个原始数据项执行映射，按配置键只保留最后一个映射值，待流式输出结束再提交状态；自定义片段用于消息和 CUSTOM 事件，原始对象仍供模型事件和聚合使用。离线回归验证了串行与并行流的最后结果、片段内容、原始数据保留，以及映射失败时不提交状态或执行后续节点。<br>🟣&nbsp;Merged · [PR #5280](https://github.com/alibaba/spring-ai-alibaba/pull/5280) · [Issue #5277](https://github.com/alibaba/spring-ai-alibaba/issues/5277) |
+| **让路由模型在模型后置钩子之前执行**<br>　　`LlmRoutingAgent` 原先在前置、后置钩子都执行完后才调用路由模型，后置处理无法观察本轮路由结果。现在 `RoutingGraphBuildingStrategy` 在路由节点执行 `RoutingNode`，将选中的子 Agent 名称及对应输入写入状态；钩子执行后，分派边消费本轮待分派标记并复用已保存的选择。回归测试确认单个和多个子 Agent 都按前置钩子、路由模型、后置钩子、子任务的顺序执行。离线恢复测试还区分新旧检查点：新检查点复用本轮决定，旧检查点仍在分派时重新决定，避免重复请求或误用上轮结果。<br>🟣&nbsp;Merged · [PR #5279](https://github.com/alibaba/spring-ai-alibaba/pull/5279) · [Issue #5276](https://github.com/alibaba/spring-ai-alibaba/issues/5276) |
 | **让并行工具的超时事件与模型收到的结果一致**<br>　　模型已收到工具超时的错误，事件流却可能迟迟没有结束事件，甚至在回调返回后报告成功。`AgentToolNode` 现在分别跟踪每个并行工具的调用尝试，重试前结束上一次尝试，最后一次的结果由外层调度决定。回归测试中，超时一旦生效，下一轮模型调用前就会发出 `TOOL_FAILED`。即使回调稍后完成，也不会再发出成功事件，其他工具的结果仍然保留。<br>🟣&nbsp;Merged · [PR #5266](https://github.com/alibaba/spring-ai-alibaba/pull/5266) · [Issue #5263](https://github.com/alibaba/spring-ai-alibaba/issues/5263) |
 | **让 Agent 读到刚刚搜出的长期记忆**<br>　　工具筛选上限设为 1 时，Agent 能搜到 `profile`，却可能找不到读取它的 `read_memory`。普通 `ChatModel` 没有提供工具调用选项时，筛选器看不到回调上的 `ContextSourceTool` 标记。现在 `AgentLlmNode` 把带标记的工具名随请求传给筛选器，缺少选项时也能保留当前允许的上下文工具。离线测试中，Agent 从 `MemoryStore` 读出了偏好 `tea`，显式排除的工具仍不可用。<br>🟣&nbsp;Merged · [PR #5274](https://github.com/alibaba/spring-ai-alibaba/pull/5274) · [Issue #5271](https://github.com/alibaba/spring-ai-alibaba/issues/5271) |
 | **避免重复分派第一个问题而遗漏后续问题**<br>　　路由模型把东京和京都的天气分两条派给同一个 Agent 时，两个分支都从 `weather_input` 读到东京，漏掉了京都。`RoutingNode` 在写入输入和分派任务前先检查目标名称，发现重复就要求路由模型合并问题后重新提交。模拟测试中，天气 Agent 只收到一次包含两座城市的请求。若重试耗尽仍有重复，框架会报错或把原始请求交给已配置的备用 Agent。<br>🟣&nbsp;Merged · [PR #5273](https://github.com/alibaba/spring-ai-alibaba/pull/5273) · [Issue #5270](https://github.com/alibaba/spring-ai-alibaba/issues/5270) |
@@ -44,10 +46,11 @@
 
 　　[RAGFlow](https://github.com/infiniflow/ragflow) 可以把一批 PDF 等资料建成可问答的知识库。它解析文档，把内容切成片段，结合关键词和语义相似度找出相关原文，让读者能从答案回查出处。开发者还可以在画布上把检索、模型和工具连成工作流，用消息节点把结果发给用户。
 
-　　我主要改进了 **Agent 工作流的执行与恢复**。导入工作流时，画布能还原循环分组和条件分支。执行检索时，Agent 可以用当前迭代项生成查询词，把答案引用的搜索结果关联到原文。我也修复了并行消息节点重复执行 Agent、旧会话覆盖已改类型的变量，以及推理内容混入最终答案等问题。
+　　我主要改进了 **Agent 工作流的执行与恢复**。导入工作流时，画布能还原循环分组和条件分支。执行检索时，Agent 可以用当前迭代项生成查询词，把答案引用的搜索结果关联到原文，后续搜索也不会改写已经返回的图片证据。我也修复了并行消息节点重复执行 Agent、旧会话覆盖已改类型的变量，以及推理内容混入最终答案等问题。
 
 | 已合并的 PR |
 | --- |
+| **让后续检索不会改写已经返回的图片证据**<br>　　同一片段再次命中并带回新的图片时，`SetRetrievalReferences` 会在旧片段映射上合并引用，先前已返回的检索片段和引用快照也随之变了。现在只有确实存在新图片引用时才复制受影响的片段映射，再把独立合并出的引用列表写入新映射，保留原文、顺序、去重和最佳名次。纯 Go 回归测试先保存两个读取结果，再合并图片，确认旧视图仍只包含 rank 2 的 image-a，新视图才包含两张图片并提升名次。该测试验证顺序读写中的快照一致性，不代表已验证并发竞态或真实检索后端。<br>🟣&nbsp;Merged · [PR #24018](https://github.com/infiniflow/ragflow/pull/24018) · [Issue #24016](https://github.com/infiniflow/ragflow/issues/24016) |
 | **让 Agent 的答案能引用搜索工具找到的原文**<br>　　混合、向量和 BM25 搜索已经把片段返回给模型，生成引用时却找不到来源。工具原先只返回 JSON，没有把命中传给引用环节。现在启用引用的顶层 Agent 会在本次调用内收集过滤后成功返回的片段，合并同一片段的不同摘录，再把答案实际引用的片段和对应文档计数写入画布。用固定检索数据测试时，三条候选中只有答案标注的那条出现在引用列表里，子 Agent 的搜索结果也没有混入。<br>🟣&nbsp;Merged · [PR #24021](https://github.com/infiniflow/ragflow/pull/24021) · [Issue #24019](https://github.com/infiniflow/ragflow/issues/24019) |
 | **保存画布时保留条件分支的去向**<br>　　导入只有组件定义的工作流时，后端把 `Switch` 的所有连线都接到默认出口 `start`。前端按分支出口保存时找不到目标，即使用户什么都没改，各条分支的去向也会被清空。现在生成画布时按原编号为每个条件和 `ELSE` 分别连线。回归测试确认，空分支不会改变后续编号，多个分支也能指向同一节点。此前已被清空的路由无法从这些连线中恢复。<br>🟣&nbsp;Merged · [PR #24024](https://github.com/infiniflow/ragflow/pull/24024) · [Issue #24022](https://github.com/infiniflow/ragflow/issues/24022) |
 | **取消知识库查询后停止后续检索**<br>　　树形导航工具在查询第二个知识库时收到取消信号，仍可能把第一个库的命中结果当作成功结果返回。现在每次搜索、内容召回、读取聚类或子节点前，以及最终返回前，工具都会检查调用方的 `ctx.Err()`。回归测试用模拟服务确认，调用方取消或超时会得到相应错误和空输出。若只是后端单次查询超时，调用方仍在等待，工具可以继续尝试内容召回。<br>🟣&nbsp;Merged · [PR #23993](https://github.com/infiniflow/ragflow/pull/23993) · [Issue #23986](https://github.com/infiniflow/ragflow/issues/23986) |
@@ -86,10 +89,12 @@
 
 　　[AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) 让用户在工作区里围绕自己的资料提问。用户可以导入文档和邮件，从回答中的引用回到原文，也可以让 Agent 将数据整理成 Excel 文件。
 
-　　我修复了 **Agent 工具调用超限**和**定时任务误报成功**的问题。处理工作区资料时，同名网页的引用现在能分别指向各自的原文，邮件归档里没有可读正文时会明确报告失败。我还修正了 Agent 导出 Excel 时部分日期提前一天的问题。
+　　我改进了 **模型路由、检索降级和 Agent 执行**，让路由按用户轮次选择模型，重排器失败后仍可返回符合条件的向量检索结果，并修复了工具调用超限和定时任务误报成功的问题。处理工作区资料时，同名网页的引用现在能分别指向各自的原文，邮件归档里没有可读正文时会明确报告失败。我还修正了 Agent 导出 Excel 时部分日期提前一天的问题。
 
 | 已合并的 PR |
 | --- |
+| **让模型路由按真正的用户轮次选择模型**<br>　　OpenAI 兼容接口把本轮用户提示单独传入，而原路由规则用历史消息总数计数，既把助手和工具消息算入，也漏了本轮提示，可能让第三轮规则错过或提前触发。同步和流式处理现在共用 `countUserTurns`，只统计历史中角色为 user 的消息，再加上本轮提示，完整历史仍供令牌计算和模型推理。离线新增 10 个用例覆盖连续用户消息和含工具的历史，两种处理路径都传递正确轮次；五套相关 Jest 测试共 48 项通过，未进行真实模型调用或全套测试。<br>🟣&nbsp;Merged · [PR #7870](https://github.com/Mintplex-Labs/anything-llm/pull/7870) · [Issue #7866](https://github.com/Mintplex-Labs/anything-llm/issues/7866) |
+| **重排模型不可用时保留向量检索结果**<br>　　LanceDB 已经找到符合阈值的片段，却因重排器无法取得模型而把结果当作空检索返回，问答失去了本可使用的文档上下文。现在重排失败会记录明确警告，并按原向量相似度从合格候选中取前 topN，再走统一的结果组装逻辑。候选过滤与成功重排路径不变。用真实 LanceDB 和重排器对照验证，模型未缓存且无网络时，由零片段恢复为最近片段；模型可用时，顺序与评分保持不变。内存数据库的回归测试另外覆盖无合格片段、成功重排和失败回退。<br>🟣&nbsp;Merged · [PR #7871](https://github.com/Mintplex-Labs/anything-llm/pull/7871) · [Issue #7867](https://github.com/Mintplex-Labs/anything-llm/issues/7867) |
 | **让 Agent 遵守每次回答的工具调用上限**<br>　　上限设为 1 时，Agent 仍可能执行两次工具。流式和非流式循环都从零开始计数，判断下一次请求能否继续使用工具时漏算了当前调用。现在两条路径都用 `depth + 1` 与上限比较，最后一次允许的调用照常执行，结果随原调用编号返回给模型，下一次请求不再提供工具。本地模拟中，上限分别设为 1、2 和 10 时，工具执行次数从 2、3 和 11 次降到各自的上限。<br>🟣&nbsp;Merged · [PR #7830](https://github.com/Mintplex-Labs/anything-llm/pull/7830) · [Issue #7826](https://github.com/Mintplex-Labs/anything-llm/issues/7826) |
 | **模型报错后，定时任务不再误发完成通知**<br>　　模型输出半段文字后中断，Agent 可能通过 `wssFailure` 通知错误，执行函数却正常返回。定时任务因此把残缺的回答保存为成功结果。现在任务处理器记录错误，交给工作线程按失败处理，只有 `ScheduledJobRun.complete()` 返回已完成的记录才发送成功通知。本地模拟验证了流式和非流式错误都不会触发成功通知，取消后迟到的回复也不会触发通知，正常返回空文本仍算成功。<br>🟣&nbsp;Merged · [PR #7828](https://github.com/Mintplex-Labs/anything-llm/pull/7828) · [Issue #7824](https://github.com/Mintplex-Labs/anything-llm/issues/7824) |
 | **让同名网页的引用分别指向各自的原文**<br>　　引用列表原先只按标题分组。用欧洲站和美国站同名的退货政策页做测试时，两个页面的三个片段都指向欧洲站。桌面端和移动端共用的 `combineLikeSources` 现在按标题和来源分组，优先取片段的 `chunkSource`，缺失时用文档 URL，两者都没有的旧记录仍按标题归组。浏览器中的模拟测试显示，两端都把欧洲站的两个片段归在一起，美国站的一个片段单独列出，各自链接到对应的页面。<br>🟣&nbsp;Merged · [PR #7792](https://github.com/Mintplex-Labs/anything-llm/pull/7792) · [Issue #7791](https://github.com/Mintplex-Labs/anything-llm/issues/7791) |
@@ -114,10 +119,11 @@
 
 　　[LangBot](https://github.com/langbot-app/LangBot) 可以把 AI 助手接入微信、飞书和 Discord 等聊天平台。团队可以让助手根据内部文档回答问题，也可以直接和它对话。使用本地向量模型时，助手会把文本转换成向量，用来查找语义相近的资料。
 
-　　我修复了**本地向量推理阻塞其他对话**的问题。Chroma 和 SeekDB 共用一个专门的工作线程，聊天请求可以在推理期间继续处理。每个工作区能占用的任务名额也有上限，防止反复提交和取消请求挤满队列。
+　　我修复了**本地向量推理阻塞其他对话**的问题。Chroma 和 SeekDB 共用一个专门的工作线程，聊天请求可以在推理期间继续处理。每个工作区能占用的任务名额也有上限，防止反复提交和取消请求挤满队列。此外，我修复了 Discord 长回复拆分时旗帜字符被分到不同消息的问题。
 
 | 已合并的 PR |
 | --- |
+| **让 Discord 长回复拆分后仍能完整显示旗帜**<br>　　当回复在第 2,000 个字符附近硬切分时，构成旗帜的两个区域指示符可能落在两条消息里。拆分器现在依据 Unicode 的配对规则从连续区域指示符的起点计数，仅在切分边界把一对指示符分开时向左移动一个字符，原消息长度限制、已有合法切分和发送顺序不变。回归测试中，两条消息的长度从 2,000 和 14 调整为 1,999 和 15，旗帜完整进入第二条消息；还核对了回复引用与附件位置，并通过 15 项相关单元测试。发送环节采用本地替身，未连接真实 Discord 平台。<br>🟣&nbsp;Merged · [PR #3786](https://github.com/langbot-app/LangBot/pull/3786) · [Issue #3785](https://github.com/langbot-app/LangBot/issues/3785) |
 | **生成文本向量时，其他对话也能及时响应**<br>　　本地推理和向量转换原先同步占用事件循环，连无需检索的对话也得等。移到单独的线程串行执行后，每个工作区最多占用 4 个名额。调用方取消请求时，排队的任务等到出队才释放名额并跳过推理，已经开始的任务则等执行结束再释放。用 Chroma 的真实 MiniLM 模型和本地模拟对话服务做了 101 次对照，推理结束前收到回复的次数从 0 次增至 101 次，向量值和顺序保持一致。<br>🟣&nbsp;Merged · [PR #3791](https://github.com/langbot-app/LangBot/pull/3791) · [Issue #3789](https://github.com/langbot-app/LangBot/issues/3789) |
 
 [返回项目目录](#按项目查看)<br><br>
