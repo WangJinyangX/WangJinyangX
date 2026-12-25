@@ -1,8 +1,8 @@
 ## 按项目查看
 
 - [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、记忆与对话压缩、工具执行、任务路由、流式映射与恢复
-- [RAGFlow](#ragflow) · 工作流导入、会话恢复、检索引用与证据快照、并行输出
-- [Apache SkyWalking](#apache-skywalking) · 模型费用估算、AI 评估、Agent 会话记录、消息队列与数据库指标
+- [RAGFlow](#ragflow) · 工作流导入、会话恢复、检索引用与证据快照、并行结果汇总
+- [Apache SkyWalking](#apache-skywalking) · GenAI 评估与费用、调用链追踪、Agent 网关与 MCP 指标、基础设施监控
 - [AnythingLLM](#anythingllm) · 模型路由、检索降级、工具调用上限、定时任务与文档处理
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
 - [LangBot](#langbot) · 本地向量推理与聊天请求并发、长消息拆分
@@ -46,10 +46,11 @@
 
 　　[RAGFlow](https://github.com/infiniflow/ragflow) 可以把一批 PDF 等资料建成可问答的知识库。它解析文档，把内容切成片段，结合关键词和语义相似度找出相关原文，让读者能从答案回查出处。开发者还可以在画布上把检索、模型和工具连成工作流，用消息节点把结果发给用户。
 
-　　我主要改进了 **Agent 工作流的执行与恢复**。导入工作流时，画布能还原循环分组和条件分支。执行检索时，Agent 可以用当前迭代项生成查询词，把答案引用的搜索结果关联到原文，后续搜索也不会改写已经返回的图片证据。我也修复了并行消息节点重复执行 Agent、旧会话覆盖已改类型的变量，以及推理内容混入最终答案等问题。
+　　我主要改进了 **Agent 工作流的执行与恢复**。导入工作流时，画布能还原循环分组和条件分支。执行检索时，Agent 可以用当前迭代项生成查询词，把答案引用的搜索结果关联到原文，后续搜索也不会改写已经返回的图片证据。在并行工作流中，我修复了消息节点重复执行 Agent、子任务的数组元素未被正确汇总的问题。我也改进了会话变量恢复和推理内容与最终答案的分离。
 
 | 已合并的 PR |
 | --- |
+| **并行工作流也能按数组下标收集子任务结果**<br>　　并行组件收集每项子任务的输出时，原有路径解析只识别对象的字段，遇到数组就停止。比如读取每项检索结果 `hits.0.title`，明明有两条标题，汇总结果却都是空值。现在 `resolveParallelItemRef` 复用普通画布变量的路径解析函数 `ValueAtPath`，不新增引用语法，也不改变缺失值的处理。编译后执行的合成工作流验证，两项输出按原输入顺序得到 `alpha` 和 `beta`，缺失的下标仍各保留一个空位。三个相关 Go 包的 484 次测试与子测试通过；本地原生构建受 Windows DLL 前置条件限制，未验证真实模型、数据库或界面。<br>🟣&nbsp;Merged · [PR #24195](https://github.com/infiniflow/ragflow/pull/24195) · [Issue #24194](https://github.com/infiniflow/ragflow/issues/24194) |
 | **让后续检索不会改写已经返回的图片证据**<br>　　同一片段再次命中并带回新的图片时，`SetRetrievalReferences` 会在旧片段映射上合并引用，先前已返回的检索片段和引用快照也随之变了。现在只有确实存在新图片引用时才复制受影响的片段映射，再把独立合并出的引用列表写入新映射，保留原文、顺序、去重和最佳名次。纯 Go 回归测试先保存两个读取结果，再合并图片，确认旧视图仍只包含 rank 2 的 image-a，新视图才包含两张图片并提升名次。该测试验证顺序读写中的快照一致性，不代表已验证并发竞态或真实检索后端。<br>🟣&nbsp;Merged · [PR #24018](https://github.com/infiniflow/ragflow/pull/24018) · [Issue #24016](https://github.com/infiniflow/ragflow/issues/24016) |
 | **让 Agent 的答案能引用搜索工具找到的原文**<br>　　混合、向量和 BM25 搜索已经把片段返回给模型，生成引用时却找不到来源。工具原先只返回 JSON，没有把命中传给引用环节。现在启用引用的顶层 Agent 会在本次调用内收集过滤后成功返回的片段，合并同一片段的不同摘录，再把答案实际引用的片段和对应文档计数写入画布。用固定检索数据测试时，三条候选中只有答案标注的那条出现在引用列表里，子 Agent 的搜索结果也没有混入。<br>🟣&nbsp;Merged · [PR #24021](https://github.com/infiniflow/ragflow/pull/24021) · [Issue #24019](https://github.com/infiniflow/ragflow/issues/24019) |
 | **保存画布时保留条件分支的去向**<br>　　导入只有组件定义的工作流时，后端把 `Switch` 的所有连线都接到默认出口 `start`。前端按分支出口保存时找不到目标，即使用户什么都没改，各条分支的去向也会被清空。现在生成画布时按原编号为每个条件和 `ELSE` 分别连线。回归测试确认，空分支不会改变后续编号，多个分支也能指向同一节点。此前已被清空的路由无法从这些连线中恢复。<br>🟣&nbsp;Merged · [PR #24024](https://github.com/infiniflow/ragflow/pull/24024) · [Issue #24022](https://github.com/infiniflow/ragflow/issues/24022) |
@@ -69,10 +70,15 @@
 
 　　[Apache SkyWalking](https://github.com/apache/skywalking) 帮助开发者监控分布式系统。一次请求经过多个服务时，开发者可以沿调用链找到最耗时的环节，再对照同一时段的消息队列和数据库指标排查原因。
 
-　　我改进了 **模型费用估算、AI 评估和 Agent 会话记录**。估算费用时，系统能区分不同供应商为同名模型设置的价格。评估时，采样器过滤已知的非模型操作，各队列分区共用等待上限，解析器跳过理由字段缺失或为 `null` 的评分。查看 Agent 会话时，读者也能分辨哪些内容被截断。我还修复了乱序样本影响瞬时速率、RabbitMQ 重投重复计数，以及 Kafka 和 PostgreSQL 部分指标漏计的问题。
+　　我改进了 **GenAI 评估、调用链追踪和 Agent 可观测性**。模型费用估算区分不同供应商的同名模型，成功率也能正确计入没有错误描述的失败调用。在线评估中，我调整了非模型操作过滤、队列等待上限、无效评分处理和自定义布尔等级。Agent 会话记录标明内容截断状态，调用链搜索保留晚启动子任务的时间；网关时延分位数和 MCP 工具失败指标也更加准确。此外，我修复了乱序样本造成的速率误算、RabbitMQ 重投重复计数，以及 Kafka 和 PostgreSQL 部分指标漏计。
 
 | 已合并的 PR |
 | --- |
+| **把 MCP 工具业务失败与协议错误分开统计**<br>　　Agent Router 的 `tools/call` 可能成功完成协议交互，却返回 `isError: true`，这种业务失败以 `failed` 状态上报。此前 SkyWalking 只有筛选 `error` 的错误次数指标，缺少这类工具失败的独立统计。服务、实例及各后端维度的 MAL 规则新增四项 `failed` 每分钟调用数指标，保留原有协议错误指标和总调用数。两组合成累计计数通过真实 OTLP 处理器及已编译的规则，验证 7 次工具失败与 2 次协议错误分别统计，后端标签隔离且调用总数仍为 27；12 项输出对照全部符合。未运行真实网关或工具，仪表板展示不在本次 PR 范围内。<br>🟣&nbsp;Merged · [PR #14425](https://github.com/apache/skywalking/pull/14425) · [Issue #14422](https://github.com/apache/skywalking/issues/14422) |
+| **让自定义布尔评估等级真正写入记录**<br>　　在 `ai-evaluation.yml` 中为布尔裁判结果指定 `supported` 和 `unsupported` 时，未加引号的 `true`、`false` 会被 SnakeYAML 解析为布尔键。配置加载器原先只查找字符串键，结果回落为 `excellent` 或 `fail`，影响最终评估记录和等级筛选。加载器现在同时识别两种键类型，保留原有默认值和数值评分规则。43 项评估模块测试通过；另用公开配置加载接口和合成裁判 JSON，核对普通、带引号、混合及缺少映射四种配置。未调用真实评估模型或存储。<br>🟣&nbsp;Merged · [PR #14416](https://github.com/apache/skywalking/pull/14416) · [Issue #14415](https://github.com/apache/skywalking/issues/14415) |
+| **恢复 Agent Router 延迟分位数的真实观测次数**<br>　　MAL 的 `histogram()` 已把直方图时延边界从秒转为毫秒，再乘 1,000 会放大每个桶的观测次数而不是改变边界，影响分位秩取整后的结果。现在 LLM 请求时延、首 Token 时延、每输出 Token 时延和 MCP 请求及初始化时延的十条服务、实例级分位数规则移除重复换算，标量平均值仍保留换算。1,608 项 MAL 脚本测试通过；用实际规则与分位数函数离线核对，25ms、750ms 桶的观测次数恢复为 2、1，对应 P75 从错误的 750ms 回到 25ms。未连接实际网关、模型或数据库。<br>🟣&nbsp;Merged · [PR #14421](https://github.com/apache/skywalking/pull/14421) · [Issue #14418](https://github.com/apache/skywalking/issues/14418) |
+| **让调用链时间范围覆盖晚启动的子任务**<br>　　Zipkin 的调用链搜索在某个子任务已记录开始时间、但没有时长时，原先会将它排除在结束时间计算之外。汇总因此可能显示整条链路已经结束，而这个子任务还没开始。`ZipkinOTLPConverter` 现在用所有带有效时间戳的 Span 计算最后的已知时间，没有时长的只贡献开始时间；其自身时长仍未知。107 项 TraceQL 模块测试通过，另用真实 HTTP 处理器及合成存储验证搜索时间范围由 2ms 修正为 10ms，未使用实际采集器或数据库。<br>🟣&nbsp;Merged · [PR #14414](https://github.com/apache/skywalking/pull/14414) · [Issue #14413](https://github.com/apache/skywalking/issues/14413) |
+| **模型调用失败不再因缺少错误描述而被算作成功**<br>　　OpenTelemetry 会用值为空的 Zipkin `error` 标签表达未附描述的错误。接收器保留了该标签，但 GenAI 分析器原先按标签的文字是否为空判断成功状态，导致模型及供应商成功率偏高。现在仅根据标签是否存在判断 Zipkin 模型调用是否失败，不改变 token、费用、时延或 Span 数量。新增对照测试区分无错误标签与空描述的错误；本地 Zipkin V2 解码检查也确认空标签保留。52 项 GenAI 分析器测试通过，使用的是合成 Span，未运行真实采集器或模型。<br>🟣&nbsp;Merged · [PR #14412](https://github.com/apache/skywalking/pull/14412) · [Issue #14411](https://github.com/apache/skywalking/issues/14411) |
 | **避免同名模型套用其他供应商的价格**<br>　　不同供应商共用模型名或别名时，匹配器只保留最后一家的价格。它还把所有名称都当作前缀，导致 `gpt-4.1-mini` 套用 `gpt-4.1` 的价格。现在分析器和原生 TAL 规则先精确匹配名称或别名，再尝试以 `*` 标明的最长前缀。若命中多家报价，只按调用记录明确标注的供应商选价。在本地 Zipkin 模拟测试中，同样输入 1,000 个 token，A 和 B 的预估费用分别为 0.001 和 0.008，调换配置顺序后结果不变。<br>🟣&nbsp;Merged · [PR #14368](https://github.com/apache/skywalking/pull/14368) · [Issue #14367](https://github.com/apache/skywalking/issues/14367) |
 | **避免把缺少理由的评分计入模型指标**<br>　　评估模型没有给出打分理由时，解析器会把缺失或为 `null` 的字段转成空字符串，分数仍可能计入统计。现在 `EvaluationResultParser` 逐项检查 `value` 和 `reason`，跳过字段缺失或为 `null` 的结果，显式返回的空字符串仍按原有类型规则处理。模拟评估时，同一批里的有效布尔结果正常写入，缺少理由的分数没有计入指标。整批结果都无效时，系统返回 `INVALID_RESPONSE`。<br>🟣&nbsp;Merged · [PR #14370](https://github.com/apache/skywalking/pull/14370) · [Issue #14369](https://github.com/apache/skywalking/issues/14369) |
 | **在 Agent 会话中标明哪些内容未能完整保存**<br>　　会话记录显示改动了两个文件，却看不到文件列表，也没有说明原因。服务端关联工作区变更和工具执行记录时只传递数据，丢掉了内容状态。现在关联记录会保留 `truncated` 等标记。回归测试中，文件列表被截断后仍能查到文件数量和所属步骤。读取整条图文消息时，截图过大会标记为 `too_large` 并保留可读文字，单独读取文字块则不受影响。<br>🟣&nbsp;Merged · [PR #14366](https://github.com/apache/skywalking/pull/14366) · [Issue #14365](https://github.com/apache/skywalking/issues/14365) |
