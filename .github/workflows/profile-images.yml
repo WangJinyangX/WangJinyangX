@@ -1,0 +1,50 @@
+name: Publish profile images
+
+on:
+  pull_request:
+    paths:
+      - 'assets/**'
+      - '.github/workflows/profile-images.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'assets/**'
+      - '.github/workflows/profile-images.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Package profile images and icon notices
+        shell: bash
+        run: |
+          mkdir site
+          git archive HEAD \
+            assets/{activity,agent-network,code,divider,projects,stack,upstream}.svg \
+            assets/nav-*.svg assets/projects/*.svg assets/stack/*.svg \
+            assets/logos/*.{png,svg} assets/logos/NOTICE.txt | tar -x -C site
+          test -z "$(find site -type l -print -quit)"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: profile-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}assets/agent-network.svg
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
