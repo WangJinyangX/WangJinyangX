@@ -1,66 +1,66 @@
-<img src="assets/agent-network.svg" width="100%" alt="Jinyang Wang · AI Application Developer · Agent 从问题规划、并行检索与工具调用到核验证据并作答">
+<img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/agent-network.svg" width="100%" alt="Jinyang Wang · AI Application Developer · Agent 从问题规划、并行检索与工具调用到核验证据并作答">
 
 <p align="center">
-  <a href="#user-content--featured-projects"><img src="assets/nav-projects.svg" width="132" alt="Featured Projects"></a>&nbsp;
-  <a href="#user-content--open-source"><img src="assets/nav-upstream.svg" width="132" alt="Open Source"></a>&nbsp;
-  <a href="#user-content--tech-stack"><img src="assets/nav-stack.svg" width="132" alt="Tech Stack"></a>
+  <a href="#user-content--featured-projects"><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/nav-projects.svg" width="132" alt="Featured Projects"></a>&nbsp;
+  <a href="#user-content--open-source"><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/nav-upstream.svg" width="132" alt="Open Source"></a>&nbsp;
+  <a href="#user-content--tech-stack"><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/nav-stack.svg" width="132" alt="Tech Stack"></a>
 </p>
 
 <p align="center">
-  <img src="assets/code.svg" width="17" align="absmiddle" alt=""> 我用 Java 和 Python 开发 <strong>AI Agent 应用</strong>，用于资料研究、行程规划和故障诊断。<br>
-  <img src="assets/stack.svg" width="17" align="absmiddle" alt=""> 开发时，我关注多智能体协作、检索结果溯源和工具调用失败后的恢复。<br>
-  <img src="assets/upstream.svg" width="17" align="absmiddle" alt=""> 在开源社区，我为 AI 框架、知识库和可观测性项目修复问题并补充回归测试。
+  <img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/code.svg" width="17" align="absmiddle" alt=""> 我用 Java 和 Python 开发 <strong>AI Agent 应用</strong>，用于资料研究、行程规划和故障诊断。<br>
+  <img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/stack.svg" width="17" align="absmiddle" alt=""> 开发时，我关注多智能体协作、检索结果溯源和工具调用失败后的恢复。<br>
+  <img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/upstream.svg" width="17" align="absmiddle" alt=""> 在开源社区，我为 AI 框架、知识库和可观测性项目修复问题并补充回归测试。
 </p>
 
-<h2><img src="assets/projects.svg" width="20" alt=""> Featured Projects</h2>
+<h2><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/projects.svg" width="20" alt=""> Featured Projects</h2>
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/WangJinyangX/DeepResearch"><img src="assets/projects/deepresearch.svg" width="100%" alt="DeepResearch · 研究工作台"></a>
+      <a href="https://github.com/WangJinyangX/DeepResearch"><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/projects/deepresearch.svg" width="100%" alt="DeepResearch · 研究工作台"></a>
       <p>从网页和授权资料生成研究报告。逐条回查引用，找出还没回答的问题，定向补查后交给团队审核发布。</p>
       <code>LangGraph</code> <code>Spring Boot</code> <code>Milvus</code>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/WangJinyangX/langchain-trip-planner"><img src="assets/projects/trip-planner.svg" width="100%" alt="langchain-trip-planner · AI 旅行规划"></a>
+      <a href="https://github.com/WangJinyangX/langchain-trip-planner"><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/projects/trip-planner.svg" width="100%" alt="langchain-trip-planner · AI 旅行规划"></a>
       <p>用高德地图查询地点，按预约和交通时间规划行程。临时改一天的计划时，先预览新路线，确认后再更新。</p>
       <code>LangGraph</code> <code>高德 MCP</code> <code>Java</code>
     </td>
   </tr>
 </table>
 
-<h3><img src="assets/projects.svg" width="19" alt=""> Selected Projects</h3>
+<h3><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/projects.svg" width="19" alt=""> Selected Projects</h3>
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/WangJinyangX/Causelume"><img src="assets/projects/causelume.svg" width="100%" alt="Causelume · 故障诊断"></a>
+      <a href="https://github.com/WangJinyangX/Causelume"><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/projects/causelume.svg" width="100%" alt="Causelume · 故障诊断"></a>
       <p>值班人员从告警工单发起调查，可借助 HolmesGPT 核对指标与脱敏日志，记录处置过程并验证服务恢复情况。</p>
       <code>HolmesGPT</code> <code>Prometheus</code> <code>Loki</code>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/WangJinyangX/TillWeave"><img src="assets/projects/tillweave.svg" width="100%" alt="TillWeave · 门店经营分析"></a>
+      <a href="https://github.com/WangJinyangX/TillWeave"><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/projects/tillweave.svg" width="100%" alt="TillWeave · 门店经营分析"></a>
       <p>排除数据未交齐的门店后比较同店销售。销售额下降时，助手核对收款、退款和库存，帮助定位原因。</p>
       <code>Spring Boot</code> <code>Python</code> <code>PostgreSQL</code>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/WangJinyangX/ManuLattice"><img src="assets/projects/manulattice.svg" width="100%" alt="ManuLattice · 工厂运营"></a>
+      <a href="https://github.com/WangJinyangX/ManuLattice"><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/projects/manulattice.svg" width="100%" alt="ManuLattice · 工厂运营"></a>
       <p>按工厂跟踪订单与备料。助手分析缺料对交期的影响，质检员可按原料批次追溯受影响的订单。</p>
       <code>Spring Boot</code> <code>FastAPI</code> <code>PostgreSQL</code>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/WangJinyangX/ShopMate-AI"><img src="assets/projects/shopmate.svg" width="100%" alt="ShopMate-AI · 商城导购"></a>
+      <a href="https://github.com/WangJinyangX/ShopMate-AI"><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/projects/shopmate.svg" width="100%" alt="ShopMate-AI · 商城导购"></a>
       <p>按预算、收货地区和库存推荐商品，引用商家政策解答疑问。加购、取消订单和申请售后均需顾客确认。</p>
       <code>TypeScript</code> <code>Vue 3</code> <code>SQLite FTS5</code>
     </td>
   </tr>
 </table>
 
-<img src="assets/divider.svg" width="100%" alt="">
+<img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/divider.svg" width="100%" alt="">
 
-<h2><img src="assets/upstream.svg" width="20" alt=""> Open Source</h2>
+<h2><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/upstream.svg" width="20" alt=""> Open Source</h2>
 
 <img src="https://raw.githubusercontent.com/alibaba/spring-ai-alibaba/5935de325a3a212da3b74c6e311e9748f6b417c3/spring-ai-alibaba-studio/agent-chat-ui/src/app/favicon.png" width="24" align="absmiddle" alt="">&nbsp; **[Spring AI Alibaba](https://github.com/alibaba/spring-ai-alibaba)** · A Java framework for building AI agents and multi-agent workflows.
 
@@ -79,42 +79,28 @@
 <img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/output/merged-prs.svg" width="100%" alt="我在公开上游项目中已合并的 PR 数量，按仓库统计，每日自动更新">
 
 <p align="center">
-  <a href="docs/contributions/README.md"><img src="assets/nav-contributions.svg" width="200" alt="查看已合并的开源贡献"></a>
+  <a href="docs/contributions/README.md"><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/nav-contributions.svg" width="200" alt="查看已合并的开源贡献"></a>
 </p>
 
-<img src="assets/divider.svg" width="100%" alt="">
+<img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/divider.svg" width="100%" alt="">
 
-<h2><img src="assets/stack.svg" width="20" alt=""> Tech Stack</h2>
+<h2><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/stack.svg" width="20" alt=""> Tech Stack</h2>
 
-**AI &amp; Agents:**&nbsp; <img src="https://img.shields.io/badge/LangGraph-114B53?style=flat-square&amp;logo=langgraph&amp;logoColor=79F8DE" align="absmiddle" alt="LangGraph">
-<img src="https://img.shields.io/badge/LangChain%20Core-114B53?style=flat-square&amp;logo=langchain&amp;logoColor=79F8DE" align="absmiddle" alt="LangChain Core">
-<img src="https://img.shields.io/badge/MCP-114B53?style=flat-square&amp;logo=modelcontextprotocol&amp;logoColor=79F8DE" align="absmiddle" alt="MCP">
-<img src="https://img.shields.io/badge/HolmesGPT-114B53?style=flat-square" align="absmiddle" alt="HolmesGPT">
+**AI &amp; Agents:**&nbsp; <img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/stack/ai-agents.svg" align="absmiddle" alt="LangGraph, LangChain Core, MCP, HolmesGPT">
 
-**RAG &amp; Data:**&nbsp; <img src="https://img.shields.io/badge/Milvus-174066?style=flat-square&amp;logo=milvus&amp;logoColor=86DDFE" align="absmiddle" alt="Milvus">
-<img src="https://img.shields.io/badge/Chroma-174066?style=flat-square" align="absmiddle" alt="Chroma">
-<img src="https://img.shields.io/badge/SQLite%20FTS5-174066?style=flat-square&amp;logo=sqlite&amp;logoColor=86DDFE" align="absmiddle" alt="SQLite FTS5">
-<img src="https://img.shields.io/badge/PostgreSQL-174066?style=flat-square&amp;logo=postgresql&amp;logoColor=86DDFE" align="absmiddle" alt="PostgreSQL">
-<img src="https://img.shields.io/badge/Redis-174066?style=flat-square&amp;logo=redis&amp;logoColor=86DDFE" align="absmiddle" alt="Redis">
+**RAG &amp; Data:**&nbsp; <img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/stack/rag-data.svg" align="absmiddle" alt="Milvus, Chroma, SQLite FTS5, PostgreSQL, Redis">
 
-**Development:**&nbsp; <img src="https://img.shields.io/badge/Java-313969?style=flat-square" align="absmiddle" alt="Java">
-<img src="https://img.shields.io/badge/Spring%20Boot-313969?style=flat-square&amp;logo=springboot&amp;logoColor=BBC7FF" align="absmiddle" alt="Spring Boot">
-<img src="https://img.shields.io/badge/Python-313969?style=flat-square&amp;logo=python&amp;logoColor=BBC7FF" align="absmiddle" alt="Python">
-<img src="https://img.shields.io/badge/FastAPI-313969?style=flat-square&amp;logo=fastapi&amp;logoColor=BBC7FF" align="absmiddle" alt="FastAPI">
-<img src="https://img.shields.io/badge/Vue%203-313969?style=flat-square&amp;logo=vuedotjs&amp;logoColor=BBC7FF" align="absmiddle" alt="Vue 3">
+**Development:**&nbsp; <img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/stack/development.svg" align="absmiddle" alt="Java, Spring Boot, Python, FastAPI, Vue 3">
 
-**Infrastructure:**&nbsp; <img src="https://img.shields.io/badge/Docker-423468?style=flat-square&amp;logo=docker&amp;logoColor=D7BDFD" align="absmiddle" alt="Docker">
-<img src="https://img.shields.io/badge/GitHub%20Actions-423468?style=flat-square&amp;logo=githubactions&amp;logoColor=D7BDFD" align="absmiddle" alt="GitHub Actions">
-<img src="https://img.shields.io/badge/Prometheus-423468?style=flat-square&amp;logo=prometheus&amp;logoColor=D7BDFD" align="absmiddle" alt="Prometheus">
-<img src="https://img.shields.io/badge/Grafana-423468?style=flat-square&amp;logo=grafana&amp;logoColor=D7BDFD" align="absmiddle" alt="Grafana">
+**Infrastructure:**&nbsp; <img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/stack/infrastructure.svg" align="absmiddle" alt="Docker, GitHub Actions, Prometheus, Grafana">
 
-**AI Coding:**&nbsp; <img src="https://img.shields.io/badge/Codex-114B53?style=flat-square" align="absmiddle" alt="Codex">
+**AI Coding:**&nbsp; <img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/stack/ai-coding.svg" align="absmiddle" alt="Codex">
 
 **评测与回归** · 用固定用例核对答案、引用和工具调用，对比耗时与费用，验证超时重试与中断恢复。
 
-<img src="assets/divider.svg" width="100%" alt="">
+<img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/divider.svg" width="100%" alt="">
 
-<h2><img src="assets/activity.svg" width="20" alt=""> Contributions</h2>
+<h2><img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/main/assets/activity.svg" width="20" alt=""> Contributions</h2>
 
 <p align="center">
   <picture>

@@ -5,7 +5,7 @@
 - [Apache SkyWalking](#apache-skywalking) · GenAI 评估与费用、调用链追踪、Agent 网关与 MCP 指标、基础设施监控
 - [AnythingLLM](#anythingllm) · 模型路由、检索降级、工具调用上限、定时任务与文档处理
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
-- [LangBot](#langbot) · 本地向量推理与聊天请求并发、长消息拆分
+- [LangBot](#langbot) · 知识库分段与问答索引、本地向量推理与聊天请求并发、流式回复与长消息拆分
 - [Opik](#opik) · Haystack 并发追踪、LangGraph 审批提示与流式调用
 
 <h2 align="center">Spring AI Alibaba</h2>
@@ -125,10 +125,13 @@
 
 　　[LangBot](https://github.com/langbot-app/LangBot) 可以把 AI 助手接入微信、飞书和 Discord 等聊天平台。团队可以让助手根据内部文档回答问题，也可以直接和它对话。使用本地向量模型时，助手会把文本转换成向量，用来查找语义相近的资料。
 
-　　我修复了**本地向量推理阻塞其他对话**的问题。Chroma 和 SeekDB 共用一个专门的工作线程，聊天请求可以在推理期间继续处理。每个工作区能占用的任务名额也有上限，防止反复提交和取消请求挤满队列。此外，我修复了 Discord 长回复拆分时旗帜字符被分到不同消息的问题。
+　　在**知识库索引**环节，我修复了零重叠设置失效、问答中带方括号就可能漏建索引的问题。Chroma 和 SeekDB 的本地向量推理移到专用线程后，其他对话可以继续响应。每个工作区能占用的任务名额也有上限，防止反复提交和取消请求挤满队列。我还修复了两处**回复格式**问题，分别涉及流式代码的开头缩进和 Discord 长消息中的旗帜字符。
 
 | 已合并的 PR |
 | --- |
+| **问答中带方括号时也能生成完整索引**<br>　　模型生成的答案里如果有 `[name]` 这样的参数名，LangRAG 原先会把其中的右方括号当成 JSON 数组的结尾，导致整段文档的问答都无法入索引。现在用 JSON 解码器读取完整数组，逐项保留问题和答案均为非空文本的记录，跳过无效项。本地模拟模型返回两组问答，修复前后均只调用一次，生成的索引记录从 0 条增加到 2 条，两条都保留了答案和原文片段。<br>🟣&nbsp;Merged · [PR #3931](https://github.com/langbot-app/LangBot/pull/3931) · [Issue #3930](https://github.com/langbot-app/LangBot/issues/3930) |
+| **流式回复保留代码开头的缩进**<br>　　模型把缩进和代码分开发送时，LocalAgent 在等待首段有效输出的过程中会丢弃只有空白的片段。现在为每个候选模型单独暂存开头的空白，选定模型后才把它的前缀并入回复。这样既不会因为一个换行就提前选定模型，也不会把失败模型的空白带进备用模型的回答。本地模拟主模型成功、抛错和空输出结束三种情况，首段回复和最终内容都保留了所选模型开头的换行与四个空格。<br>🟣&nbsp;Merged · [PR #3928](https://github.com/langbot-app/LangBot/pull/3928) · [Issue #3927](https://github.com/langbot-app/LangBot/issues/3927) |
+| **文档分段支持零重叠**<br>　　普通分段、父子分段和问答索引原先都把 0 当作未设置，仍让相邻片段重叠 50 个字符。三种策略现在共用同一段配置读取逻辑，仅在省略该参数或传入 `null` 时采用默认值。本地测试使用 256 个无分隔符的字符，每段 64 个字符，重叠长度设为 0。普通片段、子片段和问答来源片段的数量均从 15 个降至 4 个，生成问答的模拟调用也从 15 次降至 4 次。已有索引不会自动改写。<br>🟣&nbsp;Merged · [PR #3924](https://github.com/langbot-app/LangBot/pull/3924) · [Issue #3922](https://github.com/langbot-app/LangBot/issues/3922) |
 | **让 Discord 长回复拆分后仍能完整显示旗帜**<br>　　当回复在第 2,000 个字符附近硬切分时，构成旗帜的两个区域指示符可能落在两条消息里。拆分器现在依据 Unicode 的配对规则从连续区域指示符的起点计数，仅在切分边界把一对指示符分开时向左移动一个字符，原消息长度限制、已有合法切分和发送顺序不变。回归测试中，两条消息的长度从 2,000 和 14 调整为 1,999 和 15，旗帜完整进入第二条消息；还核对了回复引用与附件位置，并通过 15 项相关单元测试。发送环节采用本地替身，未连接真实 Discord 平台。<br>🟣&nbsp;Merged · [PR #3786](https://github.com/langbot-app/LangBot/pull/3786) · [Issue #3785](https://github.com/langbot-app/LangBot/issues/3785) |
 | **生成文本向量时，其他对话也能及时响应**<br>　　本地推理和向量转换原先同步占用事件循环，连无需检索的对话也得等。移到单独的线程串行执行后，每个工作区最多占用 4 个名额。调用方取消请求时，排队的任务等到出队才释放名额并跳过推理，已经开始的任务则等执行结束再释放。用 Chroma 的真实 MiniLM 模型和本地模拟对话服务做了 101 次对照，推理结束前收到回复的次数从 0 次增至 101 次，向量值和顺序保持一致。<br>🟣&nbsp;Merged · [PR #3791](https://github.com/langbot-app/LangBot/pull/3791) · [Issue #3789](https://github.com/langbot-app/LangBot/issues/3789) |
 
