@@ -5,7 +5,7 @@
 - [Apache SkyWalking](#apache-skywalking) · GenAI 评估与费用、调用链追踪、Agent 网关与 MCP 指标、基础设施监控
 - [AnythingLLM](#anythingllm) · 模型路由、检索降级、工具调用上限、定时任务与文档处理
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
-- [LangBot](#langbot) · 知识库分段与问答索引、本地向量推理与聊天请求并发、流式回复与长消息拆分
+- [LangBot](#langbot) · Agent 上下文与工具调用、知识库索引与混合检索、回复展示与工作流性能测试
 - [Opik](#opik) · Haystack 并发追踪、LangGraph 审批提示与流式调用
 
 <h2 align="center">Spring AI Alibaba</h2>
@@ -125,10 +125,17 @@
 
 　　[LangBot](https://github.com/langbot-app/LangBot) 可以把 AI 助手接入微信、飞书和 Discord 等聊天平台。团队可以让助手根据内部文档回答问题，也可以直接和它对话。使用本地向量模型时，助手会把文本转换成向量，用来查找语义相近的资料。
 
-　　在**知识库索引**环节，我修复了零重叠设置失效、问答中带方括号就可能漏建索引的问题。Chroma 和 SeekDB 的本地向量推理移到专用线程后，其他对话可以继续响应。每个工作区能占用的任务名额也有上限，防止反复提交和取消请求挤满队列。我还修复了两处**回复格式**问题，分别涉及流式代码的开头缩进和 Discord 长消息中的旗帜字符。
+　　我修复了 **LocalAgent 的上下文压缩和工具调用**问题，让助手在继续对话时能看到已执行工具的结果，也避免重复加载已写入摘要的消息。在**知识库索引与检索**方面，我修正了文档分段和问答索引，让混合检索只返回同一文档的一个版本，也让重排结果遵循模型给出的最终顺序。其他改动涉及本地向量推理与聊天请求并发、回复格式、运行日志和工作流性能测试。
 
 | 已合并的 PR |
 | --- |
+| **压缩对话时保留工具图片对应的指令和执行结果**<br>　　用户让助手保存笔记并检查图片时，工具返回的图片会以用户消息的形式传给模型。LocalAgent 曾把它当成新请求，压缩后只剩图片，模型看不到原指令和保存成功的回执。现在会追踪模型尚未处理的工具结果，沿连续的调用批次回溯，把指令、调用、回执和图片一起保留。模拟模型和工具的测试覆盖了流式和非流式请求。上下文装不下整组消息时，助手会报错，避免把残缺的记录发给模型。<br>🟣&nbsp;Merged · [PR #3959](https://github.com/langbot-app/LangBot/pull/3959) · [Issue #3957](https://github.com/langbot-app/LangBot/issues/3957) |
+| **减少工作流性能测试的偶发误报**<br>　　同一份代码有时会在前端性能测试中超出耗时增长上限，重跑却能通过。原测试分别取两种规模下的最短耗时，容易把不同负载下的结果拿来比较。现在先预热，再让两种规模的工作流相邻运行，每轮交换先后顺序，取 27 对样本耗时比的中位数。在分配了 2 个 CPU 的 Linux 容器中，原测试运行 25 次，路由检查失败 7 次。调整后 50 次全部通过，原有阈值仍能检出旧版的三处性能问题。<br>🟣&nbsp;Merged · [PR #3963](https://github.com/langbot-app/LangBot/pull/3963) · [Issue #3962](https://github.com/langbot-app/LangBot/issues/3962) |
+| **工具调用 ID 重复时，运行日志仍能显示上一次失败**<br>　　模型连续两轮都省略调用 ID 时，系统可能两次都补上 `call_0`。网页端按 ID 合并事件，第二次发送成功就可能覆盖第一次超时的记录。现在只用 ID 查找进行中的调用，调用结束后立即移出索引，时间线再用步骤位置区分同名记录。用模拟接口做浏览器回归测试时，先失败后成功能看到两次发送和超时提示，两次都成功时也能正确计数。<br>🟣&nbsp;Merged · [PR #3961](https://github.com/langbot-app/LangBot/pull/3961) · [Issue #3960](https://github.com/langbot-app/LangBot/issues/3960) |
+| **避免混合检索同时返回同一文档的新旧版本**<br>　　如果配送说明恰好在两次数据库查询之间发布了新版，向量检索和全文检索就可能分别给出周五和周四两个发货日期。向量服务仍在数据库外返回候选编号，随后用一条 SQL 读取对应段落和全文命中，两路共用相同的发布状态和元数据筛选条件。用模拟向量结果在 SQLite 和 PostgreSQL 上复测，跨越发布时刻的查询只返回旧版段落，下一次查询只返回新版，同一版本的多个段落仍可一起命中。<br>🟣&nbsp;Merged · [PR #3956](https://github.com/langbot-app/LangBot/pull/3956) · [Issue #3955](https://github.com/langbot-app/LangBot/issues/3955) |
+| **非流式响应中调用 ID 为空时，下一轮仍能收到工具结果**<br>　　工具已经执行成功，但模型返回的调用 ID 为空，LocalAgent 清理上下文时就会把无法配对的调用和结果一起删掉。现在解析响应时会为这类调用生成唯一 ID，写入助手消息和工具结果时复用同一个 ID，模型提供的有效 ID 保持不变。离线测试在一轮里模拟了三次工具调用，其中两次缺少 ID。下一次模型请求带上了全部三组调用和对应结果。<br>🟣&nbsp;Merged · [PR #3942](https://github.com/langbot-app/LangBot/pull/3942) · [Issue #3941](https://github.com/langbot-app/LangBot/issues/3941) |
+| **避免把模型推理时提到的编号当成检索排名**<br>　　模型先比较段落 0 和 1，最后把段落 2 排在首位，LangRAG 却按编号在整段回复中首次出现的顺序把段落 0 放在了最前面。现在解析排名前先去掉 `<think>` 块，包括末尾未闭合的部分。模拟回复中，无论是否附带推理过程，最终排名 `2,0,1` 都让段落 2 排在首位。只有推理内容时，仍沿用原始检索顺序。<br>🟣&nbsp;Merged · [PR #3944](https://github.com/langbot-app/LangBot/pull/3944) · [Issue #3943](https://github.com/langbot-app/LangBot/issues/3943) |
+| **恢复对话时不再重复加载已写入摘要的消息**<br>　　LocalAgent 过滤空回复和缺少对应调用的工具结果后，仍按过滤后的消息数量去查原始记录的位置，导致摘要保存的进度落后于实际内容。现在每条保留的消息都带着原始位置，写入摘要时用最后一条被概括的消息更新 `covers_until`。模拟历史记录中，第一条消息被过滤，第二条写入摘要。恢复后只读到摘要和第三条消息，第二条原文不再重复出现。<br>🟣&nbsp;Merged · [PR #3946](https://github.com/langbot-app/LangBot/pull/3946) · [Issue #3945](https://github.com/langbot-app/LangBot/issues/3945) |
 | **问答中带方括号时也能生成完整索引**<br>　　模型生成的答案里如果有 `[name]` 这样的参数名，LangRAG 原先会把其中的右方括号当成 JSON 数组的结尾，导致整段文档的问答都无法入索引。现在用 JSON 解码器读取完整数组，逐项保留问题和答案均为非空文本的记录，跳过无效项。本地模拟模型返回两组问答，修复前后均只调用一次，生成的索引记录从 0 条增加到 2 条，两条都保留了答案和原文片段。<br>🟣&nbsp;Merged · [PR #3931](https://github.com/langbot-app/LangBot/pull/3931) · [Issue #3930](https://github.com/langbot-app/LangBot/issues/3930) |
 | **流式回复保留代码开头的缩进**<br>　　模型把缩进和代码分开发送时，LocalAgent 在等待首段有效输出的过程中会丢弃只有空白的片段。现在为每个候选模型单独暂存开头的空白，选定模型后才把它的前缀并入回复。这样既不会因为一个换行就提前选定模型，也不会把失败模型的空白带进备用模型的回答。本地模拟主模型成功、抛错和空输出结束三种情况，首段回复和最终内容都保留了所选模型开头的换行与四个空格。<br>🟣&nbsp;Merged · [PR #3928](https://github.com/langbot-app/LangBot/pull/3928) · [Issue #3927](https://github.com/langbot-app/LangBot/issues/3927) |
 | **文档分段支持零重叠**<br>　　普通分段、父子分段和问答索引原先都把 0 当作未设置，仍让相邻片段重叠 50 个字符。三种策略现在共用同一段配置读取逻辑，仅在省略该参数或传入 `null` 时采用默认值。本地测试使用 256 个无分隔符的字符，每段 64 个字符，重叠长度设为 0。普通片段、子片段和问答来源片段的数量均从 15 个降至 4 个，生成问答的模拟调用也从 15 次降至 4 次。已有索引不会自动改写。<br>🟣&nbsp;Merged · [PR #3924](https://github.com/langbot-app/LangBot/pull/3924) · [Issue #3922](https://github.com/langbot-app/LangBot/issues/3922) |
