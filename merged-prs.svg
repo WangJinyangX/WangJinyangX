@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 312" width="1120" height="312" role="img" aria-labelledby="title">
-  <title id="title">66 merged PRs by WangJinyangX across 7 public upstream repositories</title>
+  <title id="title">73 merged PRs by WangJinyangX across 7 public upstream repositories</title>
   <style>
     @media (prefers-color-scheme: light) {
       .panel { fill: #f6f9fd; stroke: #cbd9e7; stroke-width: 2 }
@@ -23,7 +23,7 @@
   </defs>
   <rect class="panel" width="1120" height="312" fill="#081525" rx="18"/>
   <g class="labels" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#dbeaff">
-    <text class="heading" x="30" y="42" font-size="25" font-weight="700" fill="#f1f7ff"><tspan class="count" fill="#81f7df">66</tspan> Merged PRs · <tspan class="count" fill="#81f7df">7</tspan> Projects</text>
+    <text class="heading" x="30" y="42" font-size="25" font-weight="700" fill="#f1f7ff"><tspan class="count" fill="#81f7df">73</tspan> Merged PRs · <tspan class="count" fill="#81f7df">7</tspan> Projects</text>
     <path class="divider" d="M30 60H1090" stroke="#223850"/>
     <g transform="translate(30 86)">
       <title>alibaba/spring-ai-alibaba</title>
@@ -56,6 +56,16 @@
       <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">13</text>
     </g>
     <g transform="translate(30 182)">
+      <title>langbot-app/LangBot</title>
+      <image y="-12" width="24" height="24" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAAolBMVEVMaXFGk99Hkt5FkNpGkt5Fk99Gkd5Fkd1KgNVGkt5HleJGkt1Ik93///8+jt1Ekd5Hkt07jNz///39+vdGkdr9/v9updw+jdtCj9vY4uz49/X//vrU3+pJmOZKmumZveCrx+Kyy+Pp7O/D1eZOldpKktqQt99oott/rtzK2ed1qNthnttTl9rw8fK70OTh5+1IleJYmdqkwd+Gst1Lne1JlN1OR78MAAAAC3RSTlMApX192lNK/QT7z/CsIOIAAAAJcEhZcwAACxIAAAsSAdLdfvwAAANMSURBVEiJnZfreqIwEIZx11bczOSEkUhQAUFBRatu7//W9gm6ioit5fs1pbzMKQyj4ziO67hvvf6QvKBhv/fmOq5TyXXe+7PZxyscIR+zWf/9TLrO7+l0MBy8Bg6Gg+n0tyVd59ffV6mzBsO/vyz5Ph38iCNkMJi+O477Z/pDjpDB9I/rvM1+zBEymL05vW5gz+l/dAE/+s6zvnP+JTp02q4CAGGMAcBz+hHkwKjwR2maaSEYwKsgMJGN54twMpkUUb712ROvDZADTZcTT2IlaZJ4Ixh8DwLz872lpBcEnpGIsjxmFL4DgWWxhyiT3XK92oxP0cRDJcMN/eRfgsDSQiqZzA++oJRSIbI8NAqTsWC8mWoN5Gy0kMrsDraWZzE6mgeIyfowaqZaA8GPpPKOd3UEItYlKq8slltBeCsIdO0pcxTk7sn8U6wDVDbxpa47rXkchYgLffdYq09xCielRDS7jPFHEERusNy0lJ5rnW3me6nkYnQjb6C/QBmJtpaBPYRpbJSMfGiCnB1KDFYXh7ai5IoB2APsH43y1teI/oNAc4PhiF3+EOJyBycXG4heIBa66RHEXGJ8iVTncTSmNh1e2StrA10Ft5hqYIRyXoGgjwYxOFV+dGQUBnll2yqcb6mDfoxyaa8CHXuoFCZbxm1vrb1PGScglhIX/nNQLKVCid6Ygk1AIZ4jrJ4SjsizUEGcjFIKg40Fl0ZJheVGcxtKgJOMtRRnZ+PgLJ2gUnKngXC23Vs7tv84e9QP7Vh7uK/OFOjNokximxYBuinKJDrbrTlytk3w0l/Q+rD1z6cL6NVuryoBf3e9DMCu79bVftLHeiMb45ifXTNd2LeneeRq/WgRB2B+JDEYP5zVKlRzEvY8c3YVuYiK7c4oc3x8O6rUTS4+gQk9airbzBOp5K71fdQFmpxSsT0tJmFD+8BOgLjG1UbHKERv5Y+jxGCbzP7UOnM4yyboxYWd/tJrKkiKZSruRusNTPd2mCF6++O4qdVWP5+rukCFstzlaTXG78UePpW34tBVWIbzg29vehB/aO3NI6dZNei/+Ao/+3aQ2wn9XnfLw8sUIcPu60qv64L01nUlc7sugU7ntdPpuuh2Xa27L/Mdfz78A185slpbALOCAAAAAElFTkSuQmCC"/>
+      <text x="36" y="6" clip-path="url(#label)">LangBot</text>
+      <g transform="translate(324 0)">
+        <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
+        <rect class="bar" y="-6" width="341.22" height="12" rx="6" fill="url(#bar)"/>
+      </g>
+      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">12</text>
+    </g>
+    <g transform="translate(30 214)">
       <title>Mintplex-Labs/anything-llm</title>
       <image y="-12" width="24" height="24" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAAkFBMVEVMaXEhJSUgJSUiJighJCcgJScgJSUhJSchJichJSj///8iJigkKComKiwhJScUGBvl5eYZHiD+/v4dISMWGhwRFRjAwcI2Ojypq6v7+/vw8fH4+fmQkpPr6+usra5YW10/Q0S4ubrGx8gqLjAuMjRhZGbY2dlDR0nOz8/29/e/wMGdnp9ydHV7fX6DhYZJTE446Gf4AAAACnRSTlMANjf/fjMv/OCcB1QG3AAAAAlwSFlzAAALEwAACxMBAJqcGAAAAf9JREFUSIntl11zqjAQhnPOagM7GyIJiCkoVZRKte3//3dnwpd2DhXITO/6Xu7sA3H33SUyxtiT73GYLs9fsloLIJrBAREtak5wPueFwDkXC8b+0iyqEedL5juB5DMPnOQxNw64Kwi/4E8Xh3p9zaGh+B1IOpat9F3KLRzfh28ghUm221jtsiSkkfANpPB1iwqtFG5fuxQKX4bCX8A9pk2GSfEMQRPWosTUNGCK+wEwECtU5tkqRYMXWadQtEODVR02ClciGATxUCRJcjwZpfBkSRF/oME0PyZJUhzwe/AtDrQO4gwNbhMNQuZKGXy3UR2/PQDXUX3AcI0VZrHQyRYNbupTU7QeBckCaR6CPmBfpykgUJSXVynkxR75pankJBAoDEMRX9HYIgmYDgKBiD4rNPaXwhwQSBcl2o73BpkIgjUSlkXv64mgqHtZfUaim6VpoJAnVAavsQji1p7T2mFHwuBFCl1kedeiCWAAZ0zxoAH0Hp+bRk5yjtw0ZhVRjpV9AI2Brcnf0SiVSwH6uKp7qcdM3oxVbgfyw3aeZI5KmdPYWLWDbB2za0tStyXtB5mCkdVRCt098DyyOpyXFYyux83wevx285KWjxey+ydgntjM/F6/4AMx7gp6bpznfu1czrsed+Af96s1Y4v/XP1YRFBzjC1n/X3gnv/EGPsHOBlZ/dYTGAYAAAAASUVORK5CYII="/>
       <text x="36" y="6" clip-path="url(#label)">AnythingLLM</text>
@@ -64,16 +74,6 @@
         <rect class="bar" y="-6" width="199.04" height="12" rx="6" fill="url(#bar)"/>
       </g>
       <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">7</text>
-    </g>
-    <g transform="translate(30 214)">
-      <title>langbot-app/LangBot</title>
-      <image y="-12" width="24" height="24" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAAolBMVEVMaXFGk99Hkt5FkNpGkt5Fk99Gkd5Fkd1KgNVGkt5HleJGkt1Ik93///8+jt1Ekd5Hkt07jNz///39+vdGkdr9/v9updw+jdtCj9vY4uz49/X//vrU3+pJmOZKmumZveCrx+Kyy+Pp7O/D1eZOldpKktqQt99oott/rtzK2ed1qNthnttTl9rw8fK70OTh5+1IleJYmdqkwd+Gst1Lne1JlN1OR78MAAAAC3RSTlMApX192lNK/QT7z/CsIOIAAAAJcEhZcwAACxIAAAsSAdLdfvwAAANMSURBVEiJnZfreqIwEIZx11bczOSEkUhQAUFBRatu7//W9gm6ioit5fs1pbzMKQyj4ziO67hvvf6QvKBhv/fmOq5TyXXe+7PZxyscIR+zWf/9TLrO7+l0MBy8Bg6Gg+n0tyVd59ffV6mzBsO/vyz5Ph38iCNkMJi+O477Z/pDjpDB9I/rvM1+zBEymL05vW5gz+l/dAE/+s6zvnP+JTp02q4CAGGMAcBz+hHkwKjwR2maaSEYwKsgMJGN54twMpkUUb712ROvDZADTZcTT2IlaZJ4Ixh8DwLz872lpBcEnpGIsjxmFL4DgWWxhyiT3XK92oxP0cRDJcMN/eRfgsDSQiqZzA++oJRSIbI8NAqTsWC8mWoN5Gy0kMrsDraWZzE6mgeIyfowaqZaA8GPpPKOd3UEItYlKq8slltBeCsIdO0pcxTk7sn8U6wDVDbxpa47rXkchYgLffdYq09xCielRDS7jPFHEERusNy0lJ5rnW3me6nkYnQjb6C/QBmJtpaBPYRpbJSMfGiCnB1KDFYXh7ai5IoB2APsH43y1teI/oNAc4PhiF3+EOJyBycXG4heIBa66RHEXGJ8iVTncTSmNh1e2StrA10Ft5hqYIRyXoGgjwYxOFV+dGQUBnll2yqcb6mDfoxyaa8CHXuoFCZbxm1vrb1PGScglhIX/nNQLKVCid6Ygk1AIZ4jrJ4SjsizUEGcjFIKg40Fl0ZJheVGcxtKgJOMtRRnZ+PgLJ2gUnKngXC23Vs7tv84e9QP7Vh7uK/OFOjNokximxYBuinKJDrbrTlytk3w0l/Q+rD1z6cL6NVuryoBf3e9DMCu79bVftLHeiMb45ifXTNd2LeneeRq/WgRB2B+JDEYP5zVKlRzEvY8c3YVuYiK7c4oc3x8O6rUTS4+gQk9airbzBOp5K71fdQFmpxSsT0tJmFD+8BOgLjG1UbHKERv5Y+jxGCbzP7UOnM4yyboxYWd/tJrKkiKZSruRusNTPd2mCF6++O4qdVWP5+rukCFstzlaTXG78UePpW34tBVWIbzg29vehB/aO3NI6dZNei/+Ao/+3aQ2wn9XnfLw8sUIcPu60qv64L01nUlc7sugU7ntdPpuuh2Xa27L/Mdfz78A185slpbALOCAAAAAElFTkSuQmCC"/>
-      <text x="36" y="6" clip-path="url(#label)">LangBot</text>
-      <g transform="translate(324 0)">
-        <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="142.17" height="12" rx="6" fill="url(#bar)"/>
-      </g>
-      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">5</text>
     </g>
     <g transform="translate(30 246)">
       <title>comet-ml/opik</title>
