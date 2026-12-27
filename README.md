@@ -76,7 +76,7 @@
 
 <img src="https://wangjinyangx.github.io/WangJinyangX/assets/logos/langbot.png?v=567a2e4fcf" width="22" align="absmiddle" alt="">&nbsp; **[LangBot](https://github.com/langbot-app/LangBot)** · A platform for deploying AI assistants across messaging apps.
 
-<img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/output/merged-prs.svg" width="100%" alt="我在公开上游项目中已合并的 PR 数量，按仓库统计，每日自动更新">
+<img src="https://wangjinyangx.github.io/WangJinyangX/assets/contributions/merged-prs.svg" width="100%" alt="我在公开上游项目中已合并的 PR 数量，按仓库统计，每日自动更新">
 
 <p align="center">
   <a href="docs/contributions/README.md"><img src="https://wangjinyangx.github.io/WangJinyangX/assets/nav-contributions.svg?v=ad20e3e4a8" width="200" alt="查看已合并的开源贡献"></a>
@@ -104,7 +104,7 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/output/github-snake-dark.svg">
-    <img src="https://raw.githubusercontent.com/WangJinyangX/WangJinyangX/output/github-snake.svg" width="100%" alt="基于 GitHub 公开贡献日历生成的贪吃蛇动画">
+    <source media="(prefers-color-scheme: dark)" srcset="https://wangjinyangx.github.io/WangJinyangX/assets/contributions/github-snake-dark.svg">
+    <img src="https://wangjinyangx.github.io/WangJinyangX/assets/contributions/github-snake.svg" width="100%" alt="基于 GitHub 公开贡献日历生成的贪吃蛇动画">
   </picture>
 </p>
