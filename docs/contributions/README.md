@@ -1,21 +1,24 @@
 ## 按项目查看
 
-- [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算、记忆与对话压缩、工具执行、任务路由、流式映射与恢复
+- [Spring AI Alibaba](#spring-ai-alibaba) · 模型调用预算与重试、记忆与上下文管理、工具执行、任务路由与并行汇总、流式映射与恢复
 - [RAGFlow](#ragflow) · 工作流导入、会话恢复、检索引用与证据快照、并行结果汇总
 - [Apache SkyWalking](#apache-skywalking) · GenAI 评估与费用、调用链追踪、Agent 网关与 MCP 指标、基础设施监控
 - [AnythingLLM](#anythingllm) · 模型路由、检索降级、工具调用上限、定时任务与文档处理
 - [Haystack Core Integrations](#haystack-core-integrations) · Dragonfly 向量检索评分
-- [LangBot](#langbot) · Agent 上下文与工具调用、知识库索引与混合检索、回复展示与工作流性能测试
+- [LangBot](#langbot) · Agent 上下文与工具调用、长期记忆导入、知识库索引与混合检索、回复展示与工作流性能测试
 - [Opik](#opik) · Haystack 并发追踪、LangGraph 审批提示与流式调用
 
 <h2 align="center">Spring AI Alibaba</h2>
 
 　　[Spring AI Alibaba](https://github.com/alibaba/spring-ai-alibaba) 是用 Java 构建智能助手和工作流的框架。以订单助手为例，它可能先调用工具查订单，再等待用户确认，最后执行下一步。框架用 Agent 协调模型与工具，用图中的节点和分支安排执行顺序，并把中间状态存为检查点，让任务暂停后能从原处继续。
 
-　　我主要改进了 **Agent 执行与对话恢复**。在任务编排中，我修复了同一问题被重复分派、检索失败后仍继续写作、并行工具超时却报告成功等问题，并改进了路由模型的钩子顺序和流式结果映射。模型重试和循环执行时，框架会核对调用额度。处理长对话时，Agent 能读取刚搜到的记忆，压缩历史时会保留含图片的轮次。我也修复了任务恢复时误删工具结果、并发请求互相覆盖消息的问题。
+　　我主要改进了 **Agent 执行与对话恢复**。在任务编排中，我修复了重复分派、检索失败后继续写作、并行工具超时却报告成功以及旧状态覆盖汇总结果的问题，也调整了路由模型的钩子顺序和流式结果映射。模型重试和循环执行时，框架会核对调用额度，收到取消异常后会停止重试。处理长对话时，Agent 能读取刚搜到的记忆，压缩时保留含图片的轮次，还能在同一批工具中有选择地清理参数和结果。我也修复了恢复任务时误删工具结果、并发请求互相覆盖消息的问题。
 
 | 已合并的 PR |
 | --- |
+| **保留指定工具的记录，清理同批其他工具的长结果**<br>　　模型在同一轮调用 `lookup` 和 `report` 时，以前只要指定保留 `lookup`，整条消息就会跳过清理，长篇报告也会留在上下文里。现在组装模型输入时，拦截器逐项判断哪些调用参数和结果可以清理。对含保留项的消息，只把替换前后估算的 Token 差额计入清理目标。回归测试确认，开启参数清理后，查询内容原样保留，报告参数和长结果被替换，调用 ID 和原始历史不变。若节省的空间不足，还会继续处理后续可清理项。<br>🟣&nbsp;Merged · [PR #5317](https://github.com/alibaba/spring-ai-alibaba/pull/5317) · [Issue #5316](https://github.com/alibaba/spring-ai-alibaba/issues/5316) |
+| **模型调用已取消时停止重试**<br>　　模型调用通过异常报告取消时，错误信息里的“连接关闭”等字样仍可能触发重试，最后返回的错误也变成了重试次数耗尽。`ModelRetryInterceptor` 现在先沿异常链查找 `CancellationException`，找到后直接传递原始取消异常。离线测试将最大尝试次数设为 3，分别模拟同步调用直接抛出取消异常、流式调用在首个片段前返回被包装的取消异常。两种情况下，模型调用处理器的执行次数都从 3 次降到 1 次。<br>🟣&nbsp;Merged · [PR #5315](https://github.com/alibaba/spring-ai-alibaba/pull/5315) · [Issue #5314](https://github.com/alibaba/spring-ai-alibaba/issues/5314) |
+| **避免子任务带回的旧摘要覆盖并行汇总结果**<br>　　两个子任务都已完成，后续节点却仍读到上一轮的摘要。一个子任务继承了旧的 `summary` 字段，汇总器写完新结果后又把这个字段当作额外状态写了回去。现在汇总器收集额外状态时，会同时排除子任务的输出字段和父级 `ParallelAgent` 指定的汇总字段。用模拟状态复测，`summary` 中保留了两个分支的新结果，另一分支附带的 `detail` 字段也能继续传给下游。<br>🟣&nbsp;Merged · [PR #5313](https://github.com/alibaba/spring-ai-alibaba/pull/5313) · [Issue #5312](https://github.com/alibaba/spring-ai-alibaba/issues/5312) |
 | **让自定义流式映射真正作用到节点结果和消息**<br>　　使用 `GraphFlux.of` 为数据流设置结果和片段映射时，执行器原先只传递底层 `Flux`，跳过了两个回调，下游因此可能读到响应包装对象而非约定的业务值。`NodeExecutor` 现在在共享上游前对每个原始数据项执行映射，按配置键只保留最后一个映射值，待流式输出结束再提交状态；自定义片段用于消息和 CUSTOM 事件，原始对象仍供模型事件和聚合使用。离线回归验证了串行与并行流的最后结果、片段内容、原始数据保留，以及映射失败时不提交状态或执行后续节点。<br>🟣&nbsp;Merged · [PR #5280](https://github.com/alibaba/spring-ai-alibaba/pull/5280) · [Issue #5277](https://github.com/alibaba/spring-ai-alibaba/issues/5277) |
 | **让路由模型在模型后置钩子之前执行**<br>　　`LlmRoutingAgent` 原先在前置、后置钩子都执行完后才调用路由模型，后置处理无法观察本轮路由结果。现在 `RoutingGraphBuildingStrategy` 在路由节点执行 `RoutingNode`，将选中的子 Agent 名称及对应输入写入状态；钩子执行后，分派边消费本轮待分派标记并复用已保存的选择。回归测试确认单个和多个子 Agent 都按前置钩子、路由模型、后置钩子、子任务的顺序执行。离线恢复测试还区分新旧检查点：新检查点复用本轮决定，旧检查点仍在分派时重新决定，避免重复请求或误用上轮结果。<br>🟣&nbsp;Merged · [PR #5279](https://github.com/alibaba/spring-ai-alibaba/pull/5279) · [Issue #5276](https://github.com/alibaba/spring-ai-alibaba/issues/5276) |
 | **让并行工具的超时事件与模型收到的结果一致**<br>　　模型已收到工具超时的错误，事件流却可能迟迟没有结束事件，甚至在回调返回后报告成功。`AgentToolNode` 现在分别跟踪每个并行工具的调用尝试，重试前结束上一次尝试，最后一次的结果由外层调度决定。回归测试中，超时一旦生效，下一轮模型调用前就会发出 `TOOL_FAILED`。即使回调稍后完成，也不会再发出成功事件，其他工具的结果仍然保留。<br>🟣&nbsp;Merged · [PR #5266](https://github.com/alibaba/spring-ai-alibaba/pull/5266) · [Issue #5263](https://github.com/alibaba/spring-ai-alibaba/issues/5263) |
@@ -70,10 +73,11 @@
 
 　　[Apache SkyWalking](https://github.com/apache/skywalking) 帮助开发者监控分布式系统。一次请求经过多个服务时，开发者可以沿调用链找到最耗时的环节，再对照同一时段的消息队列和数据库指标排查原因。
 
-　　我改进了 **GenAI 评估、调用链追踪和 Agent 可观测性**。模型费用估算区分不同供应商的同名模型，成功率也能正确计入没有错误描述的失败调用。在线评估中，我调整了非模型操作过滤、队列等待上限、无效评分处理和自定义布尔等级。Agent 会话记录标明内容截断状态，调用链搜索保留晚启动子任务的时间；网关时延分位数和 MCP 工具失败指标也更加准确。此外，我修复了乱序样本造成的速率误算、RabbitMQ 重投重复计数，以及 Kafka 和 PostgreSQL 部分指标漏计。
+　　我改进了 **GenAI 评估、调用链追踪和 Agent 可观测性**。模型费用估算区分不同供应商的同名模型，成功率也能正确计入没有错误描述的失败调用。在线评估中，我调整了非模型操作过滤、队列等待上限和自定义布尔等级，修复了无效评分和类型错误的文本结果被采纳的问题。Agent 会话记录标明内容截断状态，调用链搜索保留晚启动子任务的时间。网关时延分位数和 MCP 工具失败指标也更加准确。此外，我修复了乱序样本造成的速率误算、RabbitMQ 重投重复计数，以及 Kafka 和 PostgreSQL 部分指标漏计。
 
 | 已合并的 PR |
 | --- |
+| **避免把布尔值和数字误当成文本评估结果**<br>　　当 `STRING` 任务只允许字符串 `"true"` 时，评估模型返回的布尔值 `true` 也曾被接受，因为解析器在校验前就把它转成了文本。现在解析器先检查原始 JSON 值的类型，遇到非字符串只跳过对应任务。回归测试确认，布尔值、数字和对象都会被跳过，符合要求的字符串仍能通过。用模拟评估模型和记录接收端复测，同一响应中的有效评分仍会写入，只有无效结果时则报告 `INVALID_RESPONSE`。<br>🟣&nbsp;Merged · [PR #14436](https://github.com/apache/skywalking/pull/14436) · [Issue #14434](https://github.com/apache/skywalking/issues/14434) |
 | **把 MCP 工具业务失败与协议错误分开统计**<br>　　Agent Router 的 `tools/call` 可能成功完成协议交互，却返回 `isError: true`，这种业务失败以 `failed` 状态上报。此前 SkyWalking 只有筛选 `error` 的错误次数指标，缺少这类工具失败的独立统计。服务、实例及各后端维度的 MAL 规则新增四项 `failed` 每分钟调用数指标，保留原有协议错误指标和总调用数。两组合成累计计数通过真实 OTLP 处理器及已编译的规则，验证 7 次工具失败与 2 次协议错误分别统计，后端标签隔离且调用总数仍为 27；12 项输出对照全部符合。未运行真实网关或工具，仪表板展示不在本次 PR 范围内。<br>🟣&nbsp;Merged · [PR #14425](https://github.com/apache/skywalking/pull/14425) · [Issue #14422](https://github.com/apache/skywalking/issues/14422) |
 | **让自定义布尔评估等级真正写入记录**<br>　　在 `ai-evaluation.yml` 中为布尔裁判结果指定 `supported` 和 `unsupported` 时，未加引号的 `true`、`false` 会被 SnakeYAML 解析为布尔键。配置加载器原先只查找字符串键，结果回落为 `excellent` 或 `fail`，影响最终评估记录和等级筛选。加载器现在同时识别两种键类型，保留原有默认值和数值评分规则。43 项评估模块测试通过；另用公开配置加载接口和合成裁判 JSON，核对普通、带引号、混合及缺少映射四种配置。未调用真实评估模型或存储。<br>🟣&nbsp;Merged · [PR #14416](https://github.com/apache/skywalking/pull/14416) · [Issue #14415](https://github.com/apache/skywalking/issues/14415) |
 | **恢复 Agent Router 延迟分位数的真实观测次数**<br>　　MAL 的 `histogram()` 已把直方图时延边界从秒转为毫秒，再乘 1,000 会放大每个桶的观测次数而不是改变边界，影响分位秩取整后的结果。现在 LLM 请求时延、首 Token 时延、每输出 Token 时延和 MCP 请求及初始化时延的十条服务、实例级分位数规则移除重复换算，标量平均值仍保留换算。1,608 项 MAL 脚本测试通过；用实际规则与分位数函数离线核对，25ms、750ms 桶的观测次数恢复为 2、1，对应 P75 从错误的 750ms 回到 25ms。未连接实际网关、模型或数据库。<br>🟣&nbsp;Merged · [PR #14421](https://github.com/apache/skywalking/pull/14421) · [Issue #14418](https://github.com/apache/skywalking/issues/14418) |
@@ -125,10 +129,11 @@
 
 　　[LangBot](https://github.com/langbot-app/LangBot) 可以把 AI 助手接入微信、飞书和 Discord 等聊天平台。团队可以让助手根据内部文档回答问题，也可以直接和它对话。使用本地向量模型时，助手会把文本转换成向量，用来查找语义相近的资料。
 
-　　我修复了 **LocalAgent 的上下文压缩和工具调用**问题，让助手在继续对话时能看到已执行工具的结果，也避免重复加载已写入摘要的消息。在**知识库索引与检索**方面，我修正了文档分段和问答索引，让混合检索只返回同一文档的一个版本，也让重排结果遵循模型给出的最终顺序。其他改动涉及本地向量推理与聊天请求并发、回复格式、运行日志和工作流性能测试。
+　　我修复了 **LocalAgent 的上下文压缩和工具调用**问题，让助手在继续对话时能看到已执行工具的结果，也避免重复加载已写入摘要的消息。导入**长期记忆**时，系统会在写入前检查整批记录，避免无效时间戳导致部分导入。在**知识库索引与检索**方面，我修正了文档分段和问答索引，让混合检索只返回同一文档的一个版本，也让重排结果遵循模型给出的最终顺序。其他改动涉及本地向量推理与聊天请求并发、回复格式、运行日志和工作流性能测试。
 
 | 已合并的 PR |
 | --- |
+| **无效时间戳导致导入失败时，不再写入部分长期记忆**<br>　　导入 33 条记忆时，如果最后一条的时间戳无效，系统虽然报告失败，前 32 条却已经写入了记忆库。从知识库文档导入和为指定用户导入时，系统原先都边校验边写入。现在先校验整批记录，全部通过后才按原有方式分批或逐条生成向量并写入。使用模拟向量服务和内存存储复测，两种入口遇到无效时间戳时都没有调用向量模型，也没有新增记录。修正后重试，33 条记忆各写入一次。这项改动不处理外部存储写入失败后的回滚。<br>🟣&nbsp;Merged · [PR #3979](https://github.com/langbot-app/LangBot/pull/3979) · [Issue #3978](https://github.com/langbot-app/LangBot/issues/3978) |
 | **压缩对话时保留工具图片对应的指令和执行结果**<br>　　用户让助手保存笔记并检查图片时，工具返回的图片会以用户消息的形式传给模型。LocalAgent 曾把它当成新请求，压缩后只剩图片，模型看不到原指令和保存成功的回执。现在会追踪模型尚未处理的工具结果，沿连续的调用批次回溯，把指令、调用、回执和图片一起保留。模拟模型和工具的测试覆盖了流式和非流式请求。上下文装不下整组消息时，助手会报错，避免把残缺的记录发给模型。<br>🟣&nbsp;Merged · [PR #3959](https://github.com/langbot-app/LangBot/pull/3959) · [Issue #3957](https://github.com/langbot-app/LangBot/issues/3957) |
 | **减少工作流性能测试的偶发误报**<br>　　同一份代码有时会在前端性能测试中超出耗时增长上限，重跑却能通过。原测试分别取两种规模下的最短耗时，容易把不同负载下的结果拿来比较。现在先预热，再让两种规模的工作流相邻运行，每轮交换先后顺序，取 27 对样本耗时比的中位数。在分配了 2 个 CPU 的 Linux 容器中，原测试运行 25 次，路由检查失败 7 次。调整后 50 次全部通过，原有阈值仍能检出旧版的三处性能问题。<br>🟣&nbsp;Merged · [PR #3963](https://github.com/langbot-app/LangBot/pull/3963) · [Issue #3962](https://github.com/langbot-app/LangBot/issues/3962) |
 | **工具调用 ID 重复时，运行日志仍能显示上一次失败**<br>　　模型连续两轮都省略调用 ID 时，系统可能两次都补上 `call_0`。网页端按 ID 合并事件，第二次发送成功就可能覆盖第一次超时的记录。现在只用 ID 查找进行中的调用，调用结束后立即移出索引，时间线再用步骤位置区分同名记录。用模拟接口做浏览器回归测试时，先失败后成功能看到两次发送和超时提示，两次都成功时也能正确计数。<br>🟣&nbsp;Merged · [PR #3961](https://github.com/langbot-app/LangBot/pull/3961) · [Issue #3960](https://github.com/langbot-app/LangBot/issues/3960) |
