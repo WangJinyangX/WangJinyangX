@@ -5,29 +5,32 @@ on:
     - cron: "43 0 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
   generate:
+    if: github.ref == 'refs/heads/main'
+    concurrency: profile-contribution-generation
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
           sparse-checkout: .github/scripts
-      - name: Test merged PR discovery and rendering
+      - name: Test contribution images
         run: python3 -B -m unittest discover -s .github/scripts
       - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?color_snake=#3156ba&color_dots=#e8f1f8,#a4eee1,#4ad4c3,#1699ae,#086885
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#a8abff&color_dots=#172437,#134565,#137c99,#22bdbe,#70f4cf
+            generated/github-snake.svg?color_snake=#3156ba&color_dots=#e8f1f8,#a4eee1,#4ad4c3,#1699ae,#086885
+            generated/github-snake-dark.svg?palette=github-dark&color_snake=#a8abff&color_dots=#172437,#134565,#137c99,#22bdbe,#70f4cf
       - name: Draw merged PRs for public upstream projects
-        run: python3 .github/scripts/merged_prs.py > dist/merged-prs.svg
+        run: python3 .github/scripts/merged_prs.py > generated/merged-prs.svg
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Validate the complete set before updating output
+        run: python3 .github/scripts/stage_contributions.py generated dist
       - uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
@@ -35,3 +38,11 @@ jobs:
           build_dir: dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish:
+    needs: generate
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/profile-images.yml
