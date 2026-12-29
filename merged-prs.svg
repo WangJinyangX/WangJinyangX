@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 312" width="1120" height="312" role="img" aria-labelledby="title">
-  <title id="title">89 merged PRs by WangJinyangX across 7 public upstream repositories</title>
+  <title id="title">101 merged PRs by WangJinyangX across 7 public upstream repositories</title>
   <style>
     @media (prefers-color-scheme: light) {
       .panel { fill: #f6f9fd; stroke: #cbd9e7; stroke-width: 2 }
@@ -23,7 +23,7 @@
   </defs>
   <rect class="panel" width="1120" height="312" fill="#081525" rx="18"/>
   <g class="labels" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#dbeaff">
-    <text class="heading" x="30" y="42" font-size="25" font-weight="700" fill="#f1f7ff"><tspan class="count" fill="#81f7df">89</tspan> Merged PRs · <tspan class="count" fill="#81f7df">7</tspan> Projects</text>
+    <text class="heading" x="30" y="42" font-size="25" font-weight="700" fill="#f1f7ff"><tspan class="count" fill="#81f7df">101</tspan> Merged PRs · <tspan class="count" fill="#81f7df">7</tspan> Projects</text>
     <path class="divider" d="M30 60H1090" stroke="#223850"/>
     <g transform="translate(30 86)">
       <title>alibaba/spring-ai-alibaba</title>
@@ -33,7 +33,7 @@
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
         <rect class="bar" y="-6" width="654.00" height="12" rx="6" fill="url(#bar)"/>
       </g>
-      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">31</text>
+      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">35</text>
     </g>
     <g transform="translate(30 118)">
       <title>infiniflow/ragflow</title>
@@ -41,29 +41,29 @@
       <text x="36" y="6" clip-path="url(#label)">RAGFlow</text>
       <g transform="translate(324 0)">
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="358.65" height="12" rx="6" fill="url(#bar)"/>
+        <rect class="bar" y="-6" width="373.71" height="12" rx="6" fill="url(#bar)"/>
       </g>
-      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">17</text>
+      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">20</text>
     </g>
     <g transform="translate(30 150)">
-      <title>apache/skywalking</title>
-      <image y="-12" width="24" height="24" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAA6lBMVEVMaXEAgf/Z1tbY2NgYkP8AgP8Xj/9Ir/IYkP8An//Z2dkUlP0Tjv8Xj/8Xj/8XkP8Xkf8Wj/8XjP8XkP8XkP8Vjv8XkP8Wj/8Vi/8XkP8WkP8WkP8Xkf8Ti/8XkP8ZmP8Wjv/Y2NgWkP8Xj/8Xjv8XkP8Wj/8WkP8XkP8Xkf8Vj/8XkP/Z2dkXjv8Xj/8Wjf/X19cYkf/Y2NjQ0NDX19fa2trY2NjU1NTc3NzX19cWjv/W1tbW1tbY2NjX19fT09PY2NjX19cZmf8ZmP8Ylf8Ykf8Ykv8Zlv/m5ubj4+ManP/g4OAbov/z8/NF1a4xAAAAQnRSTlMABAP8/gL5AfwD/gUZXJ7v6TsIavUk0H0TdsuV2Q3h/EiTpVIzw0FijbkugemHr0+AyCAXi0tqP8BYbwy32zApLnPku/0MAAAACXBIWXMAAAsTAAALEwEAmpwYAAADy0lEQVRIie1V2XLjNhBsiiABiKIu65as+7Au3/baeyUFAgQlOf//O6khLcexna3KU/LgfhFIsTGDnpkG8IlP/G+RS8H/NY2/XaTghF/QeA789/vR6PLxhtbPLx35vPKk8w/sHL58zydJkuw2oxtkTI8D/LTValW9X4S83SVuinyy+ZIyPZyGxU6/XCr3G8tiu4APYnJcuj82hyTv5vOue8gT08OwHykdx3GsrR08NeF8lOn1t2/XdyN35xL1sLkBcKGtEL5gjAnh1/THxBQc198zZjICTntaGBZZw0ys7eBp/TGRc86phpc7IuY3N5hYYQwrDleraWU4WTRX4NJxXnT+C57jOEEOtylzd4e1EiI6w/sPPwTnuYeDm3eTS3SVYHqIqud5UkrH8Tgumu3mJBOX3klaeais282Fl8NdShzhjCK2EbzUkOPqabDvV4mZVSYjLp8G+3ILPPfj4LrJLRaRYKZ2AZ5uDECia2usVocH8Mrk4mJeJW7Qi2t6Ru02Slw3uUehHDMW62IBXkZ1cELZzyElJtbawX4N6aFQin3VhczhPnHz+Z/A171gTKhS8xQe5StRiZmIFnAkxsoXvm54kJjGTKgTODk87tzdAyWxVVowEat+6JC4HC3afIsA1Z5mjJlaHQFCK1hcoYiPO/dwlx47LCshmNBRp5KVpWP96BwBpsaYGhM2RBVN5cepNrjcJbdpl0sUisJSvla3QWkVlW872WHjbcmoLgLK2l6lc/nwx+hZbslRuVJaGCFUEx4R0t0xjlit3tC6wTlm1ldFyvTn5v7FBDwJ56QcCcOEniMgdYyoo9qLdQNFxfw6TvvaJ204frt+bR6k99gyI6IlpV6KhR5iyoTqYhH5NkS9ZlJt6OOjc2TdIT2ckXAlmuSO9dVXnES+nWAliD7XIvsL76xJolWOmTFTBKSO6mIcmVIBAR0yjXv1tuOPvwGNZkzEr4rq0YvtDA66EfNb632NtHlLTQcjPUdW7bkWtrPymdqiitD60ZByOPn7jAfV57itcyuYbkhQYxrda2tSKEC9xtTZMhJHbY44L3eW5+NicVm2zPj7NpUVDW38viE5PKCjTbmUPrzWRfaUtVGkVBQL4e9nNIcS40iYWNhl+tBVfsyE7rwRs2f9DMJoNUt3lVjsfeGLPZ1KYm7JAPdv/aUo4kgRItE4CSg1cJzO1GBgz4PMBs60HUT9dLRfwSvMw/Z6u22HKye9DjLmMAwrzyJyTMNw8s7iXz3ylysna49jk6SR3l9mHpkbWenrTDjZ2+tPjpb0iU/8R/gTDTx7YuVczVUAAAAASUVORK5CYII="/>
-      <text x="36" y="6" clip-path="url(#label)">Apache SkyWalking</text>
-      <g transform="translate(324 0)">
-        <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="316.45" height="12" rx="6" fill="url(#bar)"/>
-      </g>
-      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">15</text>
-    </g>
-    <g transform="translate(30 182)">
       <title>langbot-app/LangBot</title>
       <image y="-12" width="24" height="24" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAAolBMVEVMaXFGk99Hkt5FkNpGkt5Fk99Gkd5Fkd1KgNVGkt5HleJGkt1Ik93///8+jt1Ekd5Hkt07jNz///39+vdGkdr9/v9updw+jdtCj9vY4uz49/X//vrU3+pJmOZKmumZveCrx+Kyy+Pp7O/D1eZOldpKktqQt99oott/rtzK2ed1qNthnttTl9rw8fK70OTh5+1IleJYmdqkwd+Gst1Lne1JlN1OR78MAAAAC3RSTlMApX192lNK/QT7z/CsIOIAAAAJcEhZcwAACxIAAAsSAdLdfvwAAANMSURBVEiJnZfreqIwEIZx11bczOSEkUhQAUFBRatu7//W9gm6ioit5fs1pbzMKQyj4ziO67hvvf6QvKBhv/fmOq5TyXXe+7PZxyscIR+zWf/9TLrO7+l0MBy8Bg6Gg+n0tyVd59ffV6mzBsO/vyz5Ph38iCNkMJi+O477Z/pDjpDB9I/rvM1+zBEymL05vW5gz+l/dAE/+s6zvnP+JTp02q4CAGGMAcBz+hHkwKjwR2maaSEYwKsgMJGN54twMpkUUb712ROvDZADTZcTT2IlaZJ4Ixh8DwLz872lpBcEnpGIsjxmFL4DgWWxhyiT3XK92oxP0cRDJcMN/eRfgsDSQiqZzA++oJRSIbI8NAqTsWC8mWoN5Gy0kMrsDraWZzE6mgeIyfowaqZaA8GPpPKOd3UEItYlKq8slltBeCsIdO0pcxTk7sn8U6wDVDbxpa47rXkchYgLffdYq09xCielRDS7jPFHEERusNy0lJ5rnW3me6nkYnQjb6C/QBmJtpaBPYRpbJSMfGiCnB1KDFYXh7ai5IoB2APsH43y1teI/oNAc4PhiF3+EOJyBycXG4heIBa66RHEXGJ8iVTncTSmNh1e2StrA10Ft5hqYIRyXoGgjwYxOFV+dGQUBnll2yqcb6mDfoxyaa8CHXuoFCZbxm1vrb1PGScglhIX/nNQLKVCid6Ygk1AIZ4jrJ4SjsizUEGcjFIKg40Fl0ZJheVGcxtKgJOMtRRnZ+PgLJ2gUnKngXC23Vs7tv84e9QP7Vh7uK/OFOjNokximxYBuinKJDrbrTlytk3w0l/Q+rD1z6cL6NVuryoBf3e9DMCu79bVftLHeiMb45ifXTNd2LeneeRq/WgRB2B+JDEYP5zVKlRzEvY8c3YVuYiK7c4oc3x8O6rUTS4+gQk9airbzBOp5K71fdQFmpxSsT0tJmFD+8BOgLjG1UbHKERv5Y+jxGCbzP7UOnM4yyboxYWd/tJrKkiKZSruRusNTPd2mCF6++O4qdVWP5+rukCFstzlaTXG78UePpW34tBVWIbzg29vehB/aO3NI6dZNei/+Ao/+3aQ2wn9XnfLw8sUIcPu60qv64L01nUlc7sugU7ntdPpuuh2Xa27L/Mdfz78A185slpbALOCAAAAAElFTkSuQmCC"/>
       <text x="36" y="6" clip-path="url(#label)">LangBot</text>
       <g transform="translate(324 0)">
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="316.45" height="12" rx="6" fill="url(#bar)"/>
+        <rect class="bar" y="-6" width="355.03" height="12" rx="6" fill="url(#bar)"/>
       </g>
-      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">15</text>
+      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">19</text>
+    </g>
+    <g transform="translate(30 182)">
+      <title>apache/skywalking</title>
+      <image y="-12" width="24" height="24" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAA6lBMVEVMaXEAgf/Z1tbY2NgYkP8AgP8Xj/9Ir/IYkP8An//Z2dkUlP0Tjv8Xj/8Xj/8XkP8Xkf8Wj/8XjP8XkP8XkP8Vjv8XkP8Wj/8Vi/8XkP8WkP8WkP8Xkf8Ti/8XkP8ZmP8Wjv/Y2NgWkP8Xj/8Xjv8XkP8Wj/8WkP8XkP8Xkf8Vj/8XkP/Z2dkXjv8Xj/8Wjf/X19cYkf/Y2NjQ0NDX19fa2trY2NjU1NTc3NzX19cWjv/W1tbW1tbY2NjX19fT09PY2NjX19cZmf8ZmP8Ylf8Ykf8Ykv8Zlv/m5ubj4+ManP/g4OAbov/z8/NF1a4xAAAAQnRSTlMABAP8/gL5AfwD/gUZXJ7v6TsIavUk0H0TdsuV2Q3h/EiTpVIzw0FijbkugemHr0+AyCAXi0tqP8BYbwy32zApLnPku/0MAAAACXBIWXMAAAsTAAALEwEAmpwYAAADy0lEQVRIie1V2XLjNhBsiiABiKIu65as+7Au3/baeyUFAgQlOf//O6khLcexna3KU/LgfhFIsTGDnpkG8IlP/G+RS8H/NY2/XaTghF/QeA789/vR6PLxhtbPLx35vPKk8w/sHL58zydJkuw2oxtkTI8D/LTValW9X4S83SVuinyy+ZIyPZyGxU6/XCr3G8tiu4APYnJcuj82hyTv5vOue8gT08OwHykdx3GsrR08NeF8lOn1t2/XdyN35xL1sLkBcKGtEL5gjAnh1/THxBQc198zZjICTntaGBZZw0ys7eBp/TGRc86phpc7IuY3N5hYYQwrDleraWU4WTRX4NJxXnT+C57jOEEOtylzd4e1EiI6w/sPPwTnuYeDm3eTS3SVYHqIqud5UkrH8Tgumu3mJBOX3klaeais282Fl8NdShzhjCK2EbzUkOPqabDvV4mZVSYjLp8G+3ILPPfj4LrJLRaRYKZ2AZ5uDECia2usVocH8Mrk4mJeJW7Qi2t6Ru02Slw3uUehHDMW62IBXkZ1cELZzyElJtbawX4N6aFQin3VhczhPnHz+Z/A171gTKhS8xQe5StRiZmIFnAkxsoXvm54kJjGTKgTODk87tzdAyWxVVowEat+6JC4HC3afIsA1Z5mjJlaHQFCK1hcoYiPO/dwlx47LCshmNBRp5KVpWP96BwBpsaYGhM2RBVN5cepNrjcJbdpl0sUisJSvla3QWkVlW872WHjbcmoLgLK2l6lc/nwx+hZbslRuVJaGCFUEx4R0t0xjlit3tC6wTlm1ldFyvTn5v7FBDwJ56QcCcOEniMgdYyoo9qLdQNFxfw6TvvaJ204frt+bR6k99gyI6IlpV6KhR5iyoTqYhH5NkS9ZlJt6OOjc2TdIT2ckXAlmuSO9dVXnES+nWAliD7XIvsL76xJolWOmTFTBKSO6mIcmVIBAR0yjXv1tuOPvwGNZkzEr4rq0YvtDA66EfNb632NtHlLTQcjPUdW7bkWtrPymdqiitD60ZByOPn7jAfV57itcyuYbkhQYxrda2tSKEC9xtTZMhJHbY44L3eW5+NicVm2zPj7NpUVDW38viE5PKCjTbmUPrzWRfaUtVGkVBQL4e9nNIcS40iYWNhl+tBVfsyE7rwRs2f9DMJoNUt3lVjsfeGLPZ1KYm7JAPdv/aUo4kgRItE4CSg1cJzO1GBgz4PMBs60HUT9dLRfwSvMw/Z6u22HKye9DjLmMAwrzyJyTMNw8s7iXz3ylysna49jk6SR3l9mHpkbWenrTDjZ2+tPjpb0iU/8R/gTDTx7YuVczVUAAAAASUVORK5CYII="/>
+      <text x="36" y="6" clip-path="url(#label)">Apache SkyWalking</text>
+      <g transform="translate(324 0)">
+        <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
+        <rect class="bar" y="-6" width="298.97" height="12" rx="6" fill="url(#bar)"/>
+      </g>
+      <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">16</text>
     </g>
     <g transform="translate(30 214)">
       <title>Mintplex-Labs/anything-llm</title>
@@ -71,7 +71,7 @@
       <text x="36" y="6" clip-path="url(#label)">AnythingLLM</text>
       <g transform="translate(324 0)">
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="147.68" height="12" rx="6" fill="url(#bar)"/>
+        <rect class="bar" y="-6" width="130.80" height="12" rx="6" fill="url(#bar)"/>
       </g>
       <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">7</text>
     </g>
@@ -81,7 +81,7 @@
       <text x="36" y="6" clip-path="url(#label)">Opik</text>
       <g transform="translate(324 0)">
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="63.29" height="12" rx="6" fill="url(#bar)"/>
+        <rect class="bar" y="-6" width="56.06" height="12" rx="6" fill="url(#bar)"/>
       </g>
       <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">3</text>
     </g>
@@ -91,7 +91,7 @@
       <text x="36" y="6" clip-path="url(#label)">Haystack Core Integrations</text>
       <g transform="translate(324 0)">
         <rect class="track" y="-6" width="654" height="12" rx="6" fill="#1a3048"/>
-        <rect class="bar" y="-6" width="21.10" height="12" rx="6" fill="url(#bar)"/>
+        <rect class="bar" y="-6" width="18.69" height="12" rx="6" fill="url(#bar)"/>
       </g>
       <text class="count" x="1058" y="6" text-anchor="end" font-weight="700" fill="#81f7df">1</text>
     </g>
