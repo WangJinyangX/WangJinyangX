@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <img src="https://wangjinyangx.github.io/WangJinyangX/assets/code.svg?v=077909cb16" width="17" align="absmiddle" alt=""> 我用 Java 和 Python 开发 <strong>AI Agent 应用</strong>，用于资料研究、行程规划和故障诊断。<br>
-  <img src="https://wangjinyangx.github.io/WangJinyangX/assets/stack.svg?v=66f3574ddf" width="17" align="absmiddle" alt=""> 开发时，我关注多智能体协作、检索结果溯源和工具调用失败后的恢复。<br>
-  <img src="https://wangjinyangx.github.io/WangJinyangX/assets/upstream.svg?v=3b1bf2a5e3" width="17" align="absmiddle" alt=""> 在开源社区，我为 AI 框架、知识库和可观测性项目修复问题并补充回归测试。
+  <img src="https://wangjinyangx.github.io/WangJinyangX/assets/code.svg?v=077909cb16" width="17" align="absmiddle" alt=""> 我用 Java 和 Python 开发 <strong>AI Agent 应用</strong>，覆盖深度研究、行程规划和故障诊断。<br>
+  <img src="https://wangjinyangx.github.io/WangJinyangX/assets/stack.svg?v=66f3574ddf" width="17" align="absmiddle" alt=""> 我关注多智能体协作、RAG 证据溯源，以及工具调用失败后的恢复与重试。<br>
+  <img src="https://wangjinyangx.github.io/WangJinyangX/assets/upstream.svg?v=3b1bf2a5e3" width="17" align="absmiddle" alt=""> 我持续参与 AI 框架、知识库与可观测性项目的开源贡献，改进 Agent 执行可靠性。
 </p>
 
 <h2><img src="https://wangjinyangx.github.io/WangJinyangX/assets/projects.svg?v=ee11989929" width="20" alt=""> Featured Projects</h2>
@@ -18,12 +18,12 @@
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/DeepResearch"><img src="https://wangjinyangx.github.io/WangJinyangX/assets/projects/deepresearch.svg?v=df04d76cdc" width="100%" alt="DeepResearch · 研究工作台"></a>
-      <p>从网页和授权资料生成研究报告。逐条回查引用，找出还没回答的问题，定向补查后交给团队审核发布。</p>
+      <p>从公开网页和授权资料生成带引用的报告。核对原文、补查遗漏，独立审核后冻结报告与证据。</p>
       <code>LangGraph</code> <code>Spring Boot</code> <code>Milvus</code>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/WangJinyangX/langchain-trip-planner"><img src="https://wangjinyangx.github.io/WangJinyangX/assets/projects/trip-planner.svg?v=43a2b3771d" width="100%" alt="langchain-trip-planner · AI 旅行规划"></a>
-      <p>用高德地图查询地点，按预约和交通时间规划行程。临时改一天的计划时，先预览新路线，确认后再更新。</p>
+      <p>用高德 MCP 查询地点，按预约和交通约束求解行程。用自然语言局部改排，预览确认后生效。</p>
       <code>LangGraph</code> <code>高德 MCP</code> <code>Java</code>
     </td>
   </tr>
@@ -70,11 +70,11 @@
 
 <img src="https://wangjinyangx.github.io/WangJinyangX/assets/logos/anything-llm.png?v=2dab536501" width="22" align="absmiddle" alt="">&nbsp; **[AnythingLLM](https://github.com/Mintplex-Labs/anything-llm)** · An AI workspace for chatting with documents and automating tasks with agents.
 
+<img src="https://wangjinyangx.github.io/WangJinyangX/assets/logos/langbot.png?v=567a2e4fcf" width="22" align="absmiddle" alt="">&nbsp; **[LangBot](https://github.com/langbot-app/LangBot)** · A platform for deploying AI assistants across messaging apps.
+
 <img src="https://wangjinyangx.github.io/WangJinyangX/assets/logos/opik.svg?v=1b3a57c1ca" width="22" align="absmiddle" alt="">&nbsp; **[Opik](https://github.com/comet-ml/opik)** · A platform for tracing and evaluating LLM applications and AI agents.
 
 <img src="https://wangjinyangx.github.io/WangJinyangX/assets/logos/haystack.svg?v=adc4e1a7b2" width="22" align="absmiddle" alt="">&nbsp; **[Haystack Core Integrations](https://github.com/deepset-ai/haystack-core-integrations)** · Python packages that connect Haystack to models, vector databases, and tools.
-
-<img src="https://wangjinyangx.github.io/WangJinyangX/assets/logos/langbot.png?v=567a2e4fcf" width="22" align="absmiddle" alt="">&nbsp; **[LangBot](https://github.com/langbot-app/LangBot)** · A platform for deploying AI assistants across messaging apps.
 
 <img src="https://wangjinyangx.github.io/WangJinyangX/assets/contributions/merged-prs.svg" width="100%" alt="我在公开上游项目中已合并的 PR 数量，按仓库统计，每日自动更新">
 
